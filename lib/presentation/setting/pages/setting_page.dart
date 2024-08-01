@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/presentation/setting/widgets/setting_content_gap.dart';
@@ -25,7 +26,9 @@ class _SettingPageState extends State<SettingPage> {
             SettingMenu(
               icon: 'assets/bottomnav/userbox.svg',
               title: 'Edit Profile',
-              onTap: () {},
+              onTap: () {
+                context.push('/edit-profile');
+              },
             ),
             SettingMenu(
               icon: 'assets/icons/home-outlined.svg',

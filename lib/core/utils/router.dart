@@ -5,6 +5,7 @@ import 'package:secondhand_ecommerce/presentation/add_product/pages/add_product_
 import 'package:secondhand_ecommerce/presentation/chat_detail/pages/chat_detail_page.dart';
 import 'package:secondhand_ecommerce/presentation/delivery_address/pages/delivery_address_page.dart';
 import 'package:secondhand_ecommerce/presentation/earning_history/pages/earning_history_page.dart';
+import 'package:secondhand_ecommerce/presentation/edit_profile/pages/edit_profile_page.dart';
 import 'package:secondhand_ecommerce/presentation/gallery_picker/gallery_picker_page.dart';
 import 'package:secondhand_ecommerce/presentation/my_earnings/pages/my_earnings_page.dart';
 import 'package:secondhand_ecommerce/presentation/my_order/pages/my_order_page.dart';
@@ -107,6 +108,12 @@ final GoRouter router = GoRouter(
           path: 'earning-history',
           builder: (BuildContext context, GoRouterState state) {
             return const EarningHistoryPage();
+          },
+        ),
+        GoRoute(
+          path: 'edit-profile',
+          builder: (BuildContext context, GoRouterState state) {
+            return const EditProfilePage();
           },
         ),
       ],

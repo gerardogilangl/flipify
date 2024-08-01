@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/order_dummies/order_dummies.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_search_form_field.dart';
+import 'package:secondhand_ecommerce/presentation/new_order/widgets/order_card.dart';
 
 class MyOrderPage extends StatefulWidget {
   const MyOrderPage({super.key});
@@ -17,6 +19,7 @@ class _MyOrderPageState extends State<MyOrderPage> {
     return DefaultTabController(
       length: 5,
       child: Scaffold(
+        backgroundColor: MainColors.gray50,
         appBar: AppBar(
           backgroundColor: Colors.white,
           surfaceTintColor: Colors.white,
@@ -82,6 +85,14 @@ class _MyOrderPageState extends State<MyOrderPage> {
               ],
             ),
           ),
+        ),
+        body: ListView.builder(
+          itemCount: OrderDummies.listOrderDummies().length,
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          itemBuilder: (context, index) {
+            var data = OrderDummies.listOrderDummies()[index];
+            return OrderCard(data: data);
+          },
         ),
       ),
     );
