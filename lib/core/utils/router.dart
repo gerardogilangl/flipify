@@ -1,0 +1,115 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:secondhand_ecommerce/presentation/add_delivery_address/pages/add_delivery_address_page.dart';
+import 'package:secondhand_ecommerce/presentation/add_product/pages/add_product_page.dart';
+import 'package:secondhand_ecommerce/presentation/chat_detail/pages/chat_detail_page.dart';
+import 'package:secondhand_ecommerce/presentation/delivery_address/pages/delivery_address_page.dart';
+import 'package:secondhand_ecommerce/presentation/earning_history/pages/earning_history_page.dart';
+import 'package:secondhand_ecommerce/presentation/gallery_picker/gallery_picker_page.dart';
+import 'package:secondhand_ecommerce/presentation/my_earnings/pages/my_earnings_page.dart';
+import 'package:secondhand_ecommerce/presentation/my_order/pages/my_order_page.dart';
+import 'package:secondhand_ecommerce/presentation/new_order/pages/new_order_page.dart';
+import 'package:secondhand_ecommerce/presentation/on_boarding/pages/onboarding_page.dart';
+import 'package:secondhand_ecommerce/presentation/product_detail/pages/product_detail_page.dart';
+import 'package:secondhand_ecommerce/presentation/setting/pages/setting_page.dart';
+import 'package:secondhand_ecommerce/presentation/shop/pages/shop_page.dart';
+import 'package:secondhand_ecommerce/presentation/signin/pages/signin_page.dart';
+import 'package:secondhand_ecommerce/presentation/signup/pages/signup_page.dart';
+import 'package:secondhand_ecommerce/presentation/wishlist/pages/wishlist_page.dart';
+
+final GoRouter router = GoRouter(
+  routes: <RouteBase>[
+    GoRoute(
+      path: '/',
+      builder: (BuildContext context, GoRouterState state) {
+        return const OnboardingPage();
+      },
+      routes: <RouteBase>[
+        GoRoute(
+          path: 'sign-up',
+          builder: (BuildContext context, GoRouterState state) {
+            return const SignupPage();
+          },
+        ),
+        GoRoute(
+          path: 'shop-now',
+          builder: (BuildContext context, GoRouterState state) {
+            return const ShopPage();
+          },
+        ),
+        GoRoute(
+          path: 'sign-in',
+          builder: (BuildContext context, GoRouterState state) {
+            return const SigninPage();
+          },
+        ),
+        GoRoute(
+          path: 'wishlist',
+          builder: (BuildContext context, GoRouterState state) {
+            return const WishlistPage();
+          },
+        ),
+        GoRoute(
+          path: 'product-detail',
+          builder: (BuildContext context, GoRouterState state) {
+            return const ProductDetailPage();
+          },
+        ),
+        GoRoute(
+          path: 'add-product',
+          builder: (BuildContext context, GoRouterState state) {
+            return const AddProductPage();
+          },
+        ),
+        GoRoute(
+          path: 'setting',
+          builder: (BuildContext context, GoRouterState state) {
+            return const SettingPage();
+          },
+        ),
+        GoRoute(
+          path: 'new-order',
+          builder: (BuildContext context, GoRouterState state) {
+            return const NewOrderPage();
+          },
+        ),
+        GoRoute(
+          path: 'my-order',
+          builder: (BuildContext context, GoRouterState state) {
+            return const MyOrderPage();
+          },
+        ),
+        GoRoute(
+          path: 'chat-detail',
+          builder: (BuildContext context, GoRouterState state) {
+            return const ChatDetailPage();
+          },
+        ),
+        GoRoute(
+          path: 'delivery-address',
+          builder: (BuildContext context, GoRouterState state) {
+            return const DeliveryAddressPage();
+          },
+        ),
+        GoRoute(
+          path: 'add-delivery-address',
+          builder: (BuildContext context, GoRouterState state) {
+            return const AddDeliveryAddressPage();
+          },
+        ),
+        GoRoute(
+          path: 'my-earnings',
+          builder: (BuildContext context, GoRouterState state) {
+            return const MyEarningsPage();
+          },
+        ),
+        GoRoute(
+          path: 'earning-history',
+          builder: (BuildContext context, GoRouterState state) {
+            return const EarningHistoryPage();
+          },
+        ),
+      ],
+    ),
+  ],
+);

@@ -1,0 +1,69 @@
+name: secondhand_ecommerce
+description: "A new Flutter project."
+
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.4.1 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Router
+  go_router: ^14.2.1
+
+  # Views
+  flutter_svg: ^2.0.10+1
+
+  # State Management
+  flutter_bloc: ^8.1.2
+
+  # Permission
+  permission_handler: ^11.3.1
+
+  # Media
+  photo_manager: ^3.2.2
+
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.0
+
+# The following section is specific to Flutter packages.
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/onboarding/
+    - assets/icons/
+    - assets/shop/
+    - assets/bottomnav/
+    - assets/wishlist/
+
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: fonts/inter/Inter-Thin.ttf
+          weight: 100
+        - asset: fonts/inter/Inter-ExtraLight.ttf
+          weight: 200
+        - asset: fonts/inter/Inter-Light.ttf
+          weight: 300
+        - asset: fonts/inter/Inter-Regular.ttf
+          weight: 400
+        - asset: fonts/inter/Inter-Medium.ttf
+          weight: 500
+        - asset: fonts/inter/Inter-SemiBold.ttf
+          weight: 600
+        - asset: fonts/inter/Inter-Bold.ttf
+          weight: 700
+        - asset: fonts/inter/Inter-ExtraBold.ttf
+          weight: 800
+        - asset: fonts/inter/Inter-Black.ttf
+          weight: 900

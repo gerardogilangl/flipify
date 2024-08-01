@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+
+class MainColors {
+  static const primaryPurple = Color(0xFF7E49FF);
+  static const darkenGray = Color(0xFF1F1F1F);
+  static const strokeGray = Color(0xFFE2E2E2);
+  static const primaryGray = Color(0xFF757575);
+  static const lightenGray = Color(0xFFF6F6F6);
+  static const gray50 = Color(0xFFF9FAFB);
+  static const gray100 = Color(0xFFF4F5F7);
+  static const gray200 = Color(0xFFE5E7EB);
+  static const gray300 = Color(0xFFD2D6DC);
+  static const gray400 = Color(0xFF9FA6B2);
+  static const gray500 = Color(0xFF6B7280);
+  static const gray600 = Color(0xFF4B5563);
+  static const gray700 = Color(0xFF374151);
+  static const gray800 = Color(0xFF252F3F);
+  static const gray900 = Color(0xFF161E2E);
+  static const green400 = Color(0xFF00DD00);
+  static const green500 = Color(0xFF0E9F6E);
+  static const green700 = Color(0xFF046C4E);
+  static const green100 = Color(0xFFDEF7EC);
+  static const green50 = Color(0xFFF3FAF7);
+  static const neutral600 = Color(0xFF616161);
+  static const borderGray = Color(0xFFD9D9D9);
+  static const gray60 = Color(0xFFE0E0E0);
+  static const red500 = Color(0xFFFF2C20);
+  static const red700 = Color(0xFFC81E1E);
+  static const blue50 = Color(0xFFEBF5FF);
+  static const blue100 = Color(0xFFE1EFFE);
+  static const blue700 = Color(0xFF1A56DB);
+  static const yellow50 = Color(0xFFFDFDEA);
+  static const yellow700 = Color(0XFF8E4B10);
+  static const cupertinoBlue = Color(0xFF007AFF);
+  static const inactiveSwitchGray = Color(0xFF787880);
+  static const activeSwitchGreen = Color(0xFF34C759);
+  static const teal50 = Color(0xFFEDFAFA);
+  static const teal100 = Color(0xFFD5F5F6);
+  static const teal700 = Color(0xFF036672);
+  static const purple500 = Color(0xFF9061F9);
+  static const purple600 = Color(0xFF7E3AF2);
+  static const purple700 = Color(0xFF6C2BD9);
+}

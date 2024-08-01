@@ -1,0 +1,105 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
+import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/presentation/setting/widgets/setting_content_gap.dart';
+import 'package:secondhand_ecommerce/presentation/setting/widgets/setting_header.dart';
+import 'package:secondhand_ecommerce/presentation/setting/widgets/setting_menu.dart';
+
+class SettingPage extends StatefulWidget {
+  const SettingPage({super.key});
+
+  @override
+  State<SettingPage> createState() => _SettingPageState();
+}
+
+class _SettingPageState extends State<SettingPage> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: MainColors.gray50,
+      appBar: const SettingHeader(),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            SettingMenu(
+              icon: 'assets/bottomnav/userbox.svg',
+              title: 'Edit Profile',
+              onTap: () {},
+            ),
+            SettingMenu(
+              icon: 'assets/icons/home-outlined.svg',
+              title: 'My Address List',
+              onTap: () {},
+            ),
+            SettingMenu(
+              icon: 'assets/icons/notifications.svg',
+              title: 'Notifications',
+              onTap: () {},
+            ),
+            const SettingContentGap(),
+            SettingMenu(
+              icon: 'assets/icons/lock-keyhole.svg',
+              title: 'Change Password',
+              onTap: () {},
+            ),
+            SettingMenu(
+              icon: 'assets/icons/slash-circle.svg',
+              title: 'Blocked',
+              onTap: () {},
+              desc: '8 users',
+            ),
+            SettingMenu(
+              icon: 'assets/icons/trash.svg',
+              title: 'Request account deletion',
+              onTap: () {},
+              hideArrow: true,
+            ),
+            const SettingContentGap(),
+            SettingMenu(
+              icon: 'assets/icons/annotation-info.svg',
+              title: 'Help Center',
+              onTap: () {},
+            ),
+            SettingMenu(
+              icon: 'assets/icons/annotation-question.svg',
+              title: 'FAQ',
+              onTap: () {},
+            ),
+            SettingMenu(
+              icon: 'assets/icons/headphones.svg',
+              title: 'Our Customer Service',
+              onTap: () {},
+            ),
+            const SettingContentGap(),
+            Container(
+              margin: const EdgeInsets.only(bottom: 24),
+              width: MediaQuery.of(context).size.width,
+              height: 50,
+              decoration: const BoxDecoration(
+                color: Colors.white,
+              ),
+              child: Center(
+                child: Text(
+                  'Sign Out',
+                  style: MainFonts.mainFonts.copyWith(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: MainColors.red500,
+                  ),
+                ),
+              ),
+            ),
+            Text(
+              'App version 1.0',
+              style: MainFonts.mainFonts.copyWith(
+                fontSize: 14,
+                color: MainColors.gray700,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

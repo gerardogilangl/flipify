@@ -1,0 +1,44 @@
+import 'package:bloc/bloc.dart';
+import 'package:meta/meta.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:photo_manager/photo_manager.dart';
+
+part 'add_product_event.dart';
+part 'add_product_state.dart';
+
+class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
+  AddProductBloc() : super(AddProductInitial()) {
+    on<OpenGalleryEvent>(mapOpenGalleryEventToState);
+
+    on<BackToInitial>(mapBackToInitialToState);
+  }
+
+  void mapOpenGalleryEventToState(OpenGalleryEvent event, emit) async {
+    emit(OpenGalleryLoading());
+    try {
+      if (await Permission.photos.request().isGranted) {
+        final List<AssetPathEntity> paths =
+            await PhotoManager.getAssetPathList();
+        List<AssetEntity> listAsset = [];
+
+        for (var e in paths) {
+          var listStaged = await e.getAssetListPaged(page: 0, size: 80);
+          listAsset.addAll(listStaged);
+        }
+
+        emit(OpenGallerySuccess(
+          listPaths: listAsset,
+        ));
+      } else {
+        openAppSettings();
+        emit(OpenGalleryFailure(message: 'Please give app media permissions'));
+      }
+    } catch (e) {
+      emit(OpenGalleryFailure(message: e.toString()));
+    }
+  }
+
+  void mapBackToInitialToState(BackToInitial event, emit) {
+    emit(AddProductInitial());
+  }
+}

@@ -1,0 +1,79 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
+import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/chat_detail_dummies/chat_detail_dummies.dart';
+import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/chat_bubble_widget.dart';
+import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/chat_detail_bottom_widget.dart';
+import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/chat_detail_header.dart';
+import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/chat_write_form_widget.dart';
+import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/make_offer_widget.dart';
+
+class ChatDetailPage extends StatefulWidget {
+  const ChatDetailPage({super.key});
+
+  @override
+  State<ChatDetailPage> createState() => _ChatDetailPageState();
+}
+
+class _ChatDetailPageState extends State<ChatDetailPage> {
+  int bottomIndex = 0;
+
+  TextEditingController priceController = TextEditingController();
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: 2,
+      child: Scaffold(
+          backgroundColor: MainColors.teal50,
+          appBar: const ChatDetailHeader(),
+          body: SingleChildScrollView(
+            child: Container(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Center(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 4),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(200),
+                        color: MainColors.gray500,
+                      ),
+                      child: Text(
+                        'Today',
+                        style: MainFonts.mainFonts.copyWith(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Column(
+                    children: ChatDetailDummies.chatDetailList().map((e) {
+                      return ChatBubbleWidget(e: e);
+                    }).toList(),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          bottomNavigationBar: ChatDetailBottomWidget(
+            index: bottomIndex,
+            onTabChanged: (val) {
+              setState(() {
+                bottomIndex = val;
+              });
+            },
+            priceController: priceController,
+            onSelectedPrice: (String val) {
+              setState(() {
+                priceController.text = val;
+              });
+            },
+          )),
+    );
+  }
+}

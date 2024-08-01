@@ -1,0 +1,85 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
+import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/bottom_nav_menu/bottom_nav_menu.dart';
+import 'package:secondhand_ecommerce/data/entities/product_dummies/product_dummies.dart';
+import 'package:secondhand_ecommerce/presentation/chat/pages/chat_page.dart';
+import 'package:secondhand_ecommerce/presentation/chat/widgets/chat_header.dart';
+import 'package:secondhand_ecommerce/presentation/main_widgets/main_search_form_field.dart';
+import 'package:secondhand_ecommerce/presentation/profile/pages/profile_page.dart';
+import 'package:secondhand_ecommerce/presentation/profile/widgets/profile_header.dart';
+import 'package:secondhand_ecommerce/presentation/shop/widgets/shop_bottom_navbar_widget.dart';
+import 'package:secondhand_ecommerce/presentation/shop/widgets/product_card.dart';
+import 'package:secondhand_ecommerce/presentation/shop/widgets/shop_header.dart';
+import 'package:secondhand_ecommerce/presentation/update/pages/update_page.dart';
+
+class ShopPage extends StatefulWidget {
+  const ShopPage({super.key});
+
+  @override
+  State<ShopPage> createState() => _ShopPageState();
+}
+
+class _ShopPageState extends State<ShopPage> {
+  List<String> data = ['1', '2', '3', '4', '5', '6'];
+  BottomNavMenu activeBottomNav = BottomNavMenu.bottomNavList().first;
+  PageController pageController = PageController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        backgroundColor: Colors.white,
+        appBar: activeBottomNav.title == 'Chat'
+            ? const ChatHeader()
+            : activeBottomNav.title == 'Profile'
+                ? const ProfileHeader()
+                : activeBottomNav.title == 'Updates'
+                    ? null
+                    : const ShopHeader(),
+        body: PageView(
+          controller: pageController,
+          physics: const NeverScrollableScrollPhysics(),
+          children: [
+            SingleChildScrollView(
+              padding: const EdgeInsets.only(bottom: 20),
+              child: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 16),
+                child: Wrap(
+                  runAlignment: WrapAlignment.start,
+                  alignment: WrapAlignment.start,
+                  verticalDirection: VerticalDirection.down,
+                  crossAxisAlignment: WrapCrossAlignment.start,
+                  spacing: 16,
+                  runSpacing: 16,
+                  children: ProductDummies.productList().map((e) {
+                    return ProductCard(
+                      product: e,
+                    );
+                  }).toList(),
+                ),
+              ),
+            ),
+            const ChatPage(),
+            const UpdatePage(),
+            const ProfilePage(),
+          ],
+        ),
+        bottomNavigationBar: ShopBottomNavbarWidget(
+          activeBottomNav: activeBottomNav,
+          onBottomNavTap: (val) {
+            if (val.title == 'Upload') {
+              context.push('/add-product');
+            } else {
+              setState(() {
+                activeBottomNav = val;
+                pageController.animateToPage(val.index,
+                    duration: const Duration(milliseconds: 200),
+                    curve: Curves.easeIn);
+              });
+            }
+          },
+        ));
+  }
+}

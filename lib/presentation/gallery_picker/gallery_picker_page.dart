@@ -1,0 +1,220 @@
+import 'dart:io';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:photo_manager/photo_manager.dart';
+import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
+import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/presentation/add_product/blocs/add_product_bloc.dart';
+
+class GalleryPickerPage extends StatefulWidget {
+  final List<AssetEntity> listPaths;
+  final List<File> selectedFiles;
+  final Function(File file) onFileSelected;
+  const GalleryPickerPage({
+    super.key,
+    required this.listPaths,
+    required this.selectedFiles,
+    required this.onFileSelected,
+  });
+
+  @override
+  State<GalleryPickerPage> createState() => _GalleryPickerPageState();
+}
+
+class _GalleryPickerPageState extends State<GalleryPickerPage> {
+  List<File?> files = [];
+
+  @override
+  void initState() {
+    super.initState();
+    extract();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return DefaultTabController(
+      length: 3,
+      child: Scaffold(
+        backgroundColor: MainColors.gray50,
+        appBar: AppBar(
+          backgroundColor: Colors.white,
+          surfaceTintColor: Colors.white,
+          leading: InkWell(
+            onTap: () {
+              context.read<AddProductBloc>().add(BackToInitial());
+            },
+            child: const Icon(
+              Icons.arrow_back_ios,
+              size: 16,
+              color: Colors.black,
+            ),
+          ),
+          centerTitle: true,
+          titleSpacing: 0,
+          title: Text(
+            'Recents',
+            style: MainFonts.mainFonts.copyWith(
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+        body: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              TabBar(
+                onTap: (val) {},
+                indicatorSize: TabBarIndicatorSize.tab,
+                indicatorColor: MainColors.green500,
+                dividerColor: MainColors.gray300,
+                unselectedLabelStyle: MainFonts.mainFonts.copyWith(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w400,
+                ),
+                labelStyle: MainFonts.mainFonts.copyWith(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.black),
+                tabs: const [
+                  Tab(
+                    text: 'All',
+                  ),
+                  Tab(
+                    text: 'Photos',
+                  ),
+                  Tab(
+                    text: 'Videos',
+                  ),
+                ],
+              ),
+              const SizedBox(
+                height: 16,
+              ),
+              Wrap(
+                children: files.map((e) {
+                  return InkWell(
+                    onTap: () {
+                      widget.onFileSelected(e!);
+                    },
+                    child: Container(
+                      width: 115,
+                      height: 115,
+                      decoration: BoxDecoration(
+                        image: e != null
+                            ? DecorationImage(
+                                image: FileImage(
+                                  File.fromUri(e.uri),
+                                ),
+                                fit: BoxFit.cover,
+                              )
+                            : null,
+                      ),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Container(
+                            margin: const EdgeInsets.all(8),
+                            width: 24,
+                            height: 24,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: widget.selectedFiles
+                                          .where((el) => el.path == e?.path)
+                                          .firstOrNull !=
+                                      null
+                                  ? MainColors.primaryPurple
+                                  : Colors.black.withOpacity(.3),
+                              border: Border.all(
+                                color: MainColors.primaryPurple,
+                              ),
+                            ),
+                            child: widget.selectedFiles
+                                        .where((el) => el.path == e?.path)
+                                        .firstOrNull !=
+                                    null
+                                ? Center(
+                                    child: Text(
+                                      (widget.selectedFiles.indexOf(e!) + 1)
+                                          .toString(),
+                                      style: MainFonts.mainFonts.copyWith(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w700,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  )
+                                : null,
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
+        ),
+        bottomNavigationBar: Row(
+          children: [
+            Container(
+              width: MediaQuery.of(context).size.width,
+              height: 100,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(20),
+                  topRight: Radius.circular(20),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    offset: const Offset(0, -2),
+                    blurRadius: 10,
+                    color: Colors.black.withOpacity(.12),
+                  )
+                ],
+              ),
+              child: Column(
+                children: [
+                  ElevatedButton(
+                    onPressed: () {
+                      context.read<AddProductBloc>().add(BackToInitial());
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: MainColors.primaryPurple,
+                      minimumSize: Size(MediaQuery.of(context).size.width, 45),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    child: Text(
+                      'Next (${widget.selectedFiles.length})',
+                      style: MainFonts.mainFonts.copyWith(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void extract() async {
+    for (var e in widget.listPaths) {
+      var file = await e.file;
+      setState(() {
+        files.add(file);
+      });
+    }
+  }
+}
