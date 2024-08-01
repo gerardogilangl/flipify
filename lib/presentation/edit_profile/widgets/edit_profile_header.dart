@@ -6,7 +6,7 @@ class EditProfileHeader extends StatelessWidget implements PreferredSizeWidget {
   const EditProfileHeader({super.key});
 
   @override
-  Size get preferredSize => const Size.fromHeight(70);
+  Size get preferredSize => const Size.fromHeight(60);
 
   @override
   Widget build(BuildContext context) {

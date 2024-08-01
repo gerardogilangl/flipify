@@ -37,7 +37,7 @@ class MainFormfieldWidget extends StatelessWidget {
         obscureText: isObscure ?? false,
         onChanged: onChanged,
         decoration: InputDecoration(
-          labelText: label,
+          hintText: label,
           prefixIcon: prefixIcon,
           labelStyle: MainFonts.mainFonts.copyWith(
             fontSize: 14,
