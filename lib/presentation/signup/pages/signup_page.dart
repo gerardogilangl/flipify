@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/core/utils/form_helper.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_submit_button.dart';
+import 'package:secondhand_ecommerce/presentation/signup/blocs/signup_bloc.dart';
 import 'package:secondhand_ecommerce/presentation/signup/widgets/password_strength_indicator.dart';
 import 'package:secondhand_ecommerce/presentation/signup/widgets/password_valid_indicator.dart';
 import 'package:secondhand_ecommerce/presentation/signup/widgets/signup_appbar.dart';
@@ -32,128 +34,152 @@ class _SignupPageState extends State<SignupPage> {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
 
+  var signupBloc = SignupBloc();
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: const SignupAppbar(),
-      body: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Column(
-              children: [
-                MainFormfieldWidget(
-                  label: 'First Name',
-                  type: TextInputType.name,
-                  controller: firstNameController,
-                ),
-                MainFormfieldWidget(
-                  label: 'Last Name',
-                  type: TextInputType.name,
-                  controller: lastNameController,
-                ),
-                MainFormfieldWidget(
-                  label: 'Email',
-                  type: TextInputType.name,
-                  controller: emailController,
-                ),
-                MainFormfieldWidget(
-                  label: 'Password',
-                  onChanged: (val) {
-                    is8charChecker(val);
-                    isContainsEmailNameChecker(val);
-                    isContainsSymbolNumberChecker(val);
-                    isContainSpaceChecker(val);
-
-                    if (isPassword8Char &&
-                        isNotIncludeNameEmail &&
-                        isContainSymbolNumber &&
-                        isNotContainSpace) {
-                      setState(() {
-                        isPasswordStrong = true;
-                      });
-                    } else {
-                      isPasswordStrong = false;
-                    }
-                  },
-                  controller: passwordController,
-                  type: TextInputType.visiblePassword,
-                  isObscure: isObscure,
-                  onObscureTap: () {
-                    setState(() {
-                      isObscure = !isObscure;
-                    });
-                  },
-                ),
-                PasswordStrengthIndicator(
-                  isPasswordStrong: isPasswordStrong,
-                ),
-                if (!isPasswordStrong)
+    return BlocProvider(
+      create: (context) => signupBloc,
+      child: BlocConsumer<SignupBloc, SignupState>(
+        listener: (context, state) {
+          print(state);
+        },
+        builder: (context, state) {
+          return Scaffold(
+            backgroundColor: Colors.white,
+            appBar: const SignupAppbar(),
+            body: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   Column(
                     children: [
-                      PasswordValidIndicator(
-                        title: 'Must be at least 8 characters',
-                        isValid: isPassword8Char,
+                      MainFormfieldWidget(
+                        label: 'First Name',
+                        type: TextInputType.name,
+                        controller: firstNameController,
                       ),
-                      PasswordValidIndicator(
-                        title: 'Can not include your name or email address',
-                        isValid: isNotIncludeNameEmail,
+                      MainFormfieldWidget(
+                        label: 'Last Name',
+                        type: TextInputType.name,
+                        controller: lastNameController,
                       ),
-                      PasswordValidIndicator(
-                        title: 'Must have at least one symbol or number',
-                        isValid: isContainSymbolNumber,
+                      MainFormfieldWidget(
+                        label: 'Email',
+                        type: TextInputType.name,
+                        controller: emailController,
                       ),
-                      PasswordValidIndicator(
-                        title: 'Can not contain spaces',
-                        isValid: isNotContainSpace,
+                      MainFormfieldWidget(
+                        label: 'Password',
+                        onChanged: (val) {
+                          is8charChecker(val);
+                          isContainsEmailNameChecker(val);
+                          isContainsSymbolNumberChecker(val);
+                          isContainSpaceChecker(val);
+
+                          if (isPassword8Char &&
+                              isNotIncludeNameEmail &&
+                              isContainSymbolNumber &&
+                              isNotContainSpace) {
+                            setState(() {
+                              isPasswordStrong = true;
+                            });
+                          } else {
+                            isPasswordStrong = false;
+                          }
+                        },
+                        controller: passwordController,
+                        type: TextInputType.visiblePassword,
+                        isObscure: isObscure,
+                        onObscureTap: () {
+                          setState(() {
+                            isObscure = !isObscure;
+                          });
+                        },
                       ),
+                      PasswordStrengthIndicator(
+                        isPasswordStrong: isPasswordStrong,
+                      ),
+                      if (!isPasswordStrong)
+                        Column(
+                          children: [
+                            PasswordValidIndicator(
+                              title: 'Must be at least 8 characters',
+                              isValid: isPassword8Char,
+                            ),
+                            PasswordValidIndicator(
+                              title:
+                                  'Can not include your name or email address',
+                              isValid: isNotIncludeNameEmail,
+                            ),
+                            PasswordValidIndicator(
+                              title: 'Must have at least one symbol or number',
+                              isValid: isContainSymbolNumber,
+                            ),
+                            PasswordValidIndicator(
+                              title: 'Can not contain spaces',
+                              isValid: isNotContainSpace,
+                            ),
+                          ],
+                        )
                     ],
-                  )
-              ],
-            ),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SignupTermsText(),
-                const SizedBox(
-                  height: 16,
-                ),
-                MainSubmitButton(
-                  isEnabled: false,
-                  title: 'Agree and continue',
-                  onPressed: () {},
-                ),
-                Container(
-                  margin: const EdgeInsets.only(top: 16, bottom: 45),
-                  child: Center(
-                    child: RichText(
-                      text: TextSpan(
-                        text: 'Have an account? ',
-                        style: MainFonts.mainFonts.copyWith(
-                          fontSize: 14,
-                          color: Colors.black,
-                        ),
-                        children: <TextSpan>[
-                          TextSpan(
-                              text: 'Login',
-                              style: MainFonts.mainFonts.copyWith(
-                                fontSize: 12,
-                                color: MainColors.primaryPurple,
-                                decoration: TextDecoration.underline,
-                                fontWeight: FontWeight.bold,
-                              )),
-                        ],
-                      ),
-                    ),
                   ),
-                )
-              ],
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const SignupTermsText(),
+                      const SizedBox(
+                        height: 16,
+                      ),
+                      MainSubmitButton(
+                        isEnabled: firstNameController.text.isNotEmpty &&
+                            lastNameController.text.isNotEmpty &&
+                            emailController.text.isNotEmpty &&
+                            passwordController.text.isNotEmpty &&
+                            isPasswordStrong,
+                        title: 'Agree and continue',
+                        onPressed: () {
+                          signupBloc.add(RequestSignup(
+                            firstName: firstNameController.text,
+                            lastName: lastNameController.text,
+                            email: emailController.text,
+                            password: passwordController.text,
+                          ));
+                        },
+                      ),
+                      Container(
+                        margin: const EdgeInsets.only(top: 16, bottom: 45),
+                        child: Center(
+                          child: RichText(
+                            text: TextSpan(
+                              text: 'Have an account? ',
+                              style: MainFonts.mainFonts.copyWith(
+                                fontSize: 14,
+                                color: Colors.black,
+                              ),
+                              children: <TextSpan>[
+                                TextSpan(
+                                    text: 'Login',
+                                    style: MainFonts.mainFonts.copyWith(
+                                      fontSize: 12,
+                                      color: MainColors.primaryPurple,
+                                      decoration: TextDecoration.underline,
+                                      fontWeight: FontWeight.bold,
+                                    )),
+                              ],
+                            ),
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ],
-        ),
+          );
+        },
       ),
     );
   }

@@ -27,6 +27,13 @@ dependencies:
   # Media
   photo_manager: ^3.2.2
 
+  # Injection Container
+  get_it: ^7.6.7
+  injectable: ^2.4.1
+
+  # Remote
+  http: ^1.0.0
+
   cupertino_icons: ^1.0.6
 
 dev_dependencies:

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/utils/router.dart';
+import 'package:secondhand_ecommerce/injection/injection_container.dart';
 import 'package:secondhand_ecommerce/presentation/on_boarding/pages/onboarding_page.dart';
 
 void main() {
+  init();
   runApp(const MyApp());
 }
 
