@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/utils/router.dart';
+import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
 import 'package:secondhand_ecommerce/injection/injection_container.dart';
 import 'package:secondhand_ecommerce/presentation/on_boarding/pages/onboarding_page.dart';
 
@@ -14,12 +16,18 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      routerConfig: router,
-      title: 'Secondhand Ecommerce',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: MainColors.primaryPurple),
-        useMaterial3: true,
+    return MultiRepositoryProvider(
+      providers: [
+        RepositoryProvider<LocalDatasource>(create: (_) => LocalDatasource()),
+      ],
+      child: MaterialApp.router(
+        routerConfig: router,
+        title: 'Secondhand Ecommerce',
+        theme: ThemeData(
+          colorScheme:
+              ColorScheme.fromSeed(seedColor: MainColors.primaryPurple),
+          useMaterial3: true,
+        ),
       ),
     );
   }

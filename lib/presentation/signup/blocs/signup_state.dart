@@ -16,3 +16,15 @@ class RequestSignupFailure extends SignupState {
 }
 
 class RequestSignupSuccess extends SignupState {}
+
+class SignupRequestSigninLoading extends SignupState {}
+
+class SignupRequestSigninFailure extends SignupState {
+  final String message;
+
+  SignupRequestSigninFailure({
+    required this.message,
+  });
+}
+
+class SignupRequestSigninSuccess extends SignupState {}

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/core/utils/form_helper.dart';
+import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_submit_button.dart';
 import 'package:secondhand_ecommerce/presentation/signup/blocs/signup_bloc.dart';
 import 'package:secondhand_ecommerce/presentation/signup/widgets/password_strength_indicator.dart';
@@ -34,7 +36,15 @@ class _SignupPageState extends State<SignupPage> {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
 
-  var signupBloc = SignupBloc();
+  late SignupBloc signupBloc;
+
+  @override
+  void initState() {
+    setState(() {
+      signupBloc = SignupBloc(localDatasource: context.read<LocalDatasource>());
+    });
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +52,9 @@ class _SignupPageState extends State<SignupPage> {
       create: (context) => signupBloc,
       child: BlocConsumer<SignupBloc, SignupState>(
         listener: (context, state) {
-          print(state);
+          if (state is SignupRequestSigninSuccess) {
+            context.push('/shop-now');
+          }
         },
         builder: (context, state) {
           return Scaffold(

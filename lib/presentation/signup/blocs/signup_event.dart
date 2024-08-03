@@ -16,3 +16,13 @@ class RequestSignup extends SignupEvent {
     required this.password,
   });
 }
+
+class SignupRequestSignin extends SignupEvent {
+  final String email;
+  final String password;
+
+  SignupRequestSignin({
+    required this.email,
+    required this.password,
+  });
+}
