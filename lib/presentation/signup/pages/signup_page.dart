@@ -52,6 +52,7 @@ class _SignupPageState extends State<SignupPage> {
       create: (context) => signupBloc,
       child: BlocConsumer<SignupBloc, SignupState>(
         listener: (context, state) {
+          print(state);
           if (state is SignupRequestSigninSuccess) {
             context.push('/shop-now');
           }

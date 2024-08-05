@@ -18,7 +18,7 @@ class LocalDatasource {
       Hive.registerAdapter(LoginModelsImplAdapter());
     }
 
-    if (Hive.isBoxOpen('login')) {
+    if (!Hive.isBoxOpen('login')) {
       login = Hive.box('login');
     } else {
       login = await Hive.openBox<LoginModels>('login',
@@ -35,6 +35,7 @@ class LocalDatasource {
     try {
       await login.add(logind);
     } catch (e) {
+      print(e);
       throw RemoteException(message: e.toString());
     }
   }
