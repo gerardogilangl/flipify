@@ -41,6 +41,7 @@ class LocalDatasource {
 
   Future<void> deleteLoginData() async {
     try {
+      await login.clear();
       await login.delete(0);
     } catch (e) {
       throw RemoteException(message: e.toString());

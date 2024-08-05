@@ -162,26 +162,31 @@ class _SignupPageState extends State<SignupPage> {
                           ));
                         },
                       ),
-                      Container(
-                        margin: const EdgeInsets.only(top: 16, bottom: 45),
-                        child: Center(
-                          child: RichText(
-                            text: TextSpan(
-                              text: 'Have an account? ',
-                              style: MainFonts.mainFonts.copyWith(
-                                fontSize: 14,
-                                color: Colors.black,
+                      InkWell(
+                        onTap: () {
+                          context.push('/sign-in');
+                        },
+                        child: Container(
+                          margin: const EdgeInsets.only(top: 16, bottom: 45),
+                          child: Center(
+                            child: RichText(
+                              text: TextSpan(
+                                text: 'Have an account? ',
+                                style: MainFonts.mainFonts.copyWith(
+                                  fontSize: 14,
+                                  color: Colors.black,
+                                ),
+                                children: <TextSpan>[
+                                  TextSpan(
+                                      text: 'Login',
+                                      style: MainFonts.mainFonts.copyWith(
+                                        fontSize: 12,
+                                        color: MainColors.primaryPurple,
+                                        decoration: TextDecoration.underline,
+                                        fontWeight: FontWeight.bold,
+                                      )),
+                                ],
                               ),
-                              children: <TextSpan>[
-                                TextSpan(
-                                    text: 'Login',
-                                    style: MainFonts.mainFonts.copyWith(
-                                      fontSize: 12,
-                                      color: MainColors.primaryPurple,
-                                      decoration: TextDecoration.underline,
-                                      fontWeight: FontWeight.bold,
-                                    )),
-                              ],
                             ),
                           ),
                         ),

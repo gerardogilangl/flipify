@@ -2,9 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
 
 class ProfileInformationWidget extends StatelessWidget {
-  const ProfileInformationWidget({super.key});
+  final LoginModels? login;
+  const ProfileInformationWidget({
+    super.key,
+    required this.login,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +23,9 @@ class ProfileInformationWidget extends StatelessWidget {
             child: Row(
               children: [
                 Text(
-                  'Ben',
+                  login != null
+                      ? '${login!.firstName} ${login!.lastName}'
+                      : 'Ben',
                   style: MainFonts.mainFonts.copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,

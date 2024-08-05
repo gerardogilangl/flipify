@@ -22,12 +22,6 @@ class SigninRemoteDatasourceImpl implements SigninRemoteDatasource {
     required String password,
   }) async {
     try {
-      print(
-        {
-          "email": email,
-          "password": password,
-        },
-      );
       final response = await http.post(
         Uri.parse(ApiClients.loginUrl),
         headers: {
@@ -40,6 +34,8 @@ class SigninRemoteDatasourceImpl implements SigninRemoteDatasource {
           },
         ),
       );
+
+      print(response.body);
 
       if (response.statusCode == 200) {
         return json.decode(response.body);

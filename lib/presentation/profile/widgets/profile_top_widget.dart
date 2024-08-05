@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
 
 class ProfileTopWidget extends StatefulWidget {
-  const ProfileTopWidget({super.key});
+  final LoginModels? login;
+  const ProfileTopWidget({
+    super.key,
+    required this.login,
+  });
 
   @override
   State<ProfileTopWidget> createState() => _ProfileTopWidgetState();
