@@ -31,6 +31,11 @@ dependencies:
   get_it: ^7.6.7
   injectable: ^2.4.1
 
+  # Video Thumbnail
+  video_thumbnail: ^0.5.3
+  mime: ^1.0.5
+  path_provider: ^2.1.4
+
   # Remote
   http: ^1.0.0
 
