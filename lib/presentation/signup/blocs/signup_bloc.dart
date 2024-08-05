@@ -41,10 +41,13 @@ class SignupBloc extends Bloc<SignupEvent, SignupState> {
   void mapSignupRequestSigninToState(SignupRequestSignin event, emit) async {
     emit(SignupRequestSigninLoading());
     try {
+      // final verify = await signinRemoteDatasource.verifyUser(token: event.)
       final response = await signinRemoteDatasource.requestLogin(
         email: event.email,
         password: event.password,
       );
+
+      print(response);
 
       var responseLogin = LoginModels.fromJson(response);
       localDatasource.insertLoginData(responseLogin);

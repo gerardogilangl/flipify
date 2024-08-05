@@ -1,4 +1,5 @@
 import 'package:get_it/get_it.dart';
+import 'package:secondhand_ecommerce/injection/features/product_features.dart';
 import 'package:secondhand_ecommerce/injection/features/signin_features.dart';
 import 'package:secondhand_ecommerce/injection/features/signup_features.dart';
 
@@ -7,4 +8,5 @@ GetIt sl = GetIt.instance;
 void init() {
   initSignupFeatures();
   initSigninFeatues();
+  initProductFeatures();
 }
