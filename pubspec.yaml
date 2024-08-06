@@ -22,6 +22,9 @@ dependencies:
   flutter_bloc: ^8.1.2
   equatable: ^2.0.5
 
+  # Geolocator
+  geolocator: ^13.0.0
+
   # Permission
   permission_handler: ^11.3.1
 

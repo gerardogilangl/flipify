@@ -19,14 +19,20 @@ class RadioButtonWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Container(
-          margin: const EdgeInsets.only(right: 4),
-          width: 20,
-          height: 20,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: MainColors.purple600,
+        InkWell(
+          onTap: () {
+            onSelected(val);
+          },
+          child: Container(
+            margin: const EdgeInsets.only(right: 4),
+            width: 20,
+            height: 20,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: MainColors.purple600,
+                width: selectedVal == val ? 5 : 1,
+              ),
             ),
           ),
         ),
