@@ -22,4 +22,13 @@ class FetchShopResourcesFailure extends ShopState {
   List<Object> get props => [message];
 }
 
-class FetchShopResourcesSuccess extends ShopState {}
+class FetchShopResourcesSuccess extends ShopState {
+  final LoginModels? login;
+
+  const FetchShopResourcesSuccess({
+    required this.login,
+  });
+
+  @override
+  List<Object> get props => [];
+}

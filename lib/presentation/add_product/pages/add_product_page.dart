@@ -32,7 +32,7 @@ class _AddProductPageState extends State<AddProductPage> {
   bool isMailDelivery = false;
   bool isMeetup = false;
   String selectedInstant = '';
-  List<File> selectedFiles = [];
+  List<Map<String, dynamic>> selectedFiles = [];
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -46,13 +46,11 @@ class _AddProductPageState extends State<AddProductPage> {
             return GalleryPickerPage(
               listPaths: state.listPaths,
               selectedFiles: selectedFiles,
-              onFileSelected: (File file) {
+              onFileSelected: (Map<String, dynamic> file) {
                 setState(() {
-                  if (selectedFiles
-                          .where((e) => e.path == file.path)
-                          .firstOrNull !=
+                  if (selectedFiles.where((e) => e == file).firstOrNull !=
                       null) {
-                    selectedFiles.removeWhere((e) => e.path == file.path);
+                    selectedFiles.removeWhere((e) => e == file);
                   } else {
                     selectedFiles.add(file);
                   }

@@ -4,7 +4,9 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
 import 'package:secondhand_ecommerce/data/entities/bottom_nav_menu/bottom_nav_menu.dart';
+import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
 import 'package:secondhand_ecommerce/data/entities/product_dummies/product_dummies.dart';
 import 'package:secondhand_ecommerce/presentation/chat/pages/chat_page.dart';
 import 'package:secondhand_ecommerce/presentation/chat/widgets/chat_header.dart';
@@ -25,18 +27,32 @@ class ShopPage extends StatefulWidget {
 }
 
 class _ShopPageState extends State<ShopPage> {
-  ShopBloc shopBloc = ShopBloc();
+  late ShopBloc shopBloc;
   List<String> data = ['1', '2', '3', '4', '5', '6'];
   BottomNavMenu activeBottomNav = BottomNavMenu.bottomNavList().first;
   PageController pageController = PageController();
+  LoginModels? login;
+
+  @override
+  void initState() {
+    super.initState();
+    setState(() {
+      shopBloc = ShopBloc(localDatasource: context.read<LocalDatasource>())
+        ..add(FetchShopResources());
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => shopBloc..add(FetchShopResources()),
+      create: (context) => shopBloc,
       child: BlocConsumer<ShopBloc, ShopState>(
         listener: (context, state) {
-          // TODO: implement listener
+          if (state is FetchShopResourcesSuccess) {
+            setState(() {
+              login = state.login;
+            });
+          }
         },
         builder: (context, state) {
           return Scaffold(
@@ -79,7 +95,18 @@ class _ShopPageState extends State<ShopPage> {
               bottomNavigationBar: ShopBottomNavbarWidget(
                 activeBottomNav: activeBottomNav,
                 onBottomNavTap: (val) {
-                  if (val.title == 'Upload') {
+                  if (val.title != 'Home') {
+                    if (login == null) {
+                      context.push('/sign-in');
+                    } else {
+                      setState(() {
+                        activeBottomNav = val;
+                        pageController.animateToPage(val.index,
+                            duration: const Duration(milliseconds: 200),
+                            curve: Curves.easeIn);
+                      });
+                    }
+                  } else if (val.title == 'Upload') {
                     context.push('/add-product');
                   } else {
                     setState(() {

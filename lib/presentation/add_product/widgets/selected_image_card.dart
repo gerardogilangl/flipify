@@ -6,7 +6,7 @@ import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 
 class SelectedImageCard extends StatelessWidget {
   final int index;
-  final File data;
+  final Map<String, dynamic> data;
   final Function() onRemoveTap;
   const SelectedImageCard({
     super.key,
@@ -42,7 +42,7 @@ class SelectedImageCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(8),
             image: DecorationImage(
               image: FileImage(
-                File.fromUri(data.uri),
+                File.fromUri(Uri.parse(data['thumbnail'])),
               ),
               fit: BoxFit.cover,
             ),

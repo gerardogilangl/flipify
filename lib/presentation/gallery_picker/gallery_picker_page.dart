@@ -12,8 +12,8 @@ import 'package:video_thumbnail/video_thumbnail.dart';
 
 class GalleryPickerPage extends StatefulWidget {
   final List<AssetEntity> listPaths;
-  final List<File> selectedFiles;
-  final Function(File file) onFileSelected;
+  final List<Map<String, dynamic>> selectedFiles;
+  final Function(Map<String, dynamic> file) onFileSelected;
   const GalleryPickerPage({
     super.key,
     required this.listPaths,
@@ -102,20 +102,18 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
                   children: filesExtract.map((e) {
                     return InkWell(
                       onTap: () {
-                        widget.onFileSelected(e['file']);
+                        widget.onFileSelected(e);
                       },
                       child: Container(
                         width: 115,
                         height: 115,
                         decoration: BoxDecoration(
-                          image: e != null
-                              ? DecorationImage(
-                                  image: FileImage(
-                                    File.fromUri(Uri.parse(e['thumbnail'])),
-                                  ),
-                                  fit: BoxFit.cover,
-                                )
-                              : null,
+                          image: DecorationImage(
+                            image: FileImage(
+                              File.fromUri(Uri.parse(e['thumbnail'])),
+                            ),
+                            fit: BoxFit.cover,
+                          ),
                         ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,8 +126,9 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: widget.selectedFiles
-                                            .where((el) =>
-                                                el.path == e['file'].path)
+                                            .where((elems) =>
+                                                elems['thumbnail'] ==
+                                                e['thumbnail'])
                                             .firstOrNull !=
                                         null
                                     ? MainColors.primaryPurple
@@ -139,14 +138,19 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
                                 ),
                               ),
                               child: widget.selectedFiles
-                                          .where(
-                                              (el) => el.path == e['file'].path)
+                                          .where((elems) =>
+                                              elems['thumbnail'] ==
+                                              e['thumbnail'])
                                           .firstOrNull !=
                                       null
                                   ? Center(
                                       child: Text(
-                                        (widget.selectedFiles
-                                                    .indexOf(e['file']) +
+                                        (widget.selectedFiles.indexOf(widget
+                                                    .selectedFiles
+                                                    .where((elems) =>
+                                                        elems['thumbnail'] ==
+                                                        e['thumbnail'])
+                                                    .firstOrNull!) +
                                                 1)
                                             .toString(),
                                         style: MainFonts.mainFonts.copyWith(
@@ -243,6 +247,7 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
             filesExtract.add({
               'thumbnail': path,
               'file': d,
+              'type': 'video',
             });
           });
         });
@@ -251,6 +256,7 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
           filesExtract.add({
             'thumbnail': d.uri.toString(),
             'file': d,
+            'type': 'photo',
           });
         });
       }

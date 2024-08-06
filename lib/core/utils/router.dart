@@ -17,6 +17,7 @@ import 'package:secondhand_ecommerce/presentation/shop/pages/shop_page.dart';
 import 'package:secondhand_ecommerce/presentation/signin/pages/signin_page.dart';
 import 'package:secondhand_ecommerce/presentation/signup/pages/signup_page.dart';
 import 'package:secondhand_ecommerce/presentation/wishlist/pages/wishlist_page.dart';
+import 'package:secondhand_ecommerce/presentation/withdrawl/pages/withdrawl_page.dart';
 
 final GoRouter router = GoRouter(
   routes: <RouteBase>[
@@ -114,6 +115,12 @@ final GoRouter router = GoRouter(
           path: 'edit-profile',
           builder: (BuildContext context, GoRouterState state) {
             return const EditProfilePage();
+          },
+        ),
+        GoRoute(
+          path: 'withdrawl',
+          builder: (BuildContext context, GoRouterState state) {
+            return const WithdrawlPage();
           },
         ),
       ],

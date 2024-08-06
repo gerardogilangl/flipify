@@ -38,6 +38,10 @@ class MainFormfieldWidget extends StatelessWidget {
         onChanged: onChanged,
         decoration: InputDecoration(
           hintText: label,
+          hintStyle: MainFonts.mainFonts.copyWith(
+            fontSize: 14,
+            color: MainColors.gray500,
+          ),
           prefixIcon: prefixIcon,
           labelStyle: MainFonts.mainFonts.copyWith(
             fontSize: 14,

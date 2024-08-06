@@ -4,7 +4,13 @@ import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 
 class ProductDetailBottomNavbar extends StatelessWidget {
-  const ProductDetailBottomNavbar({super.key});
+  final Function() onChatTap;
+  final Function() onAddcartTap;
+  const ProductDetailBottomNavbar({
+    super.key,
+    required this.onChatTap,
+    required this.onAddcartTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +35,7 @@ class ProductDetailBottomNavbar extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           ElevatedButton(
-            onPressed: () {},
+            onPressed: onChatTap,
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.white,
               surfaceTintColor: Colors.white,
@@ -60,7 +66,7 @@ class ProductDetailBottomNavbar extends StatelessWidget {
             ),
           ),
           ElevatedButton(
-            onPressed: () {},
+            onPressed: onAddcartTap,
             style: ElevatedButton.styleFrom(
               backgroundColor: MainColors.primaryPurple,
               surfaceTintColor: Colors.white,

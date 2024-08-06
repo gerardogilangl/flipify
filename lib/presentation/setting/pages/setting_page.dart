@@ -56,7 +56,9 @@ class _SettingPageState extends State<SettingPage> {
                   SettingMenu(
                     icon: 'assets/icons/home-outlined.svg',
                     title: 'My Address List',
-                    onTap: () {},
+                    onTap: () {
+                      context.push('/delivery-address');
+                    },
                   ),
                   SettingMenu(
                     icon: 'assets/icons/notifications.svg',

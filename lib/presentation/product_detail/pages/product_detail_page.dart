@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
+import 'package:secondhand_ecommerce/presentation/product_detail/blocs/product_detail_bloc.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/delivery_method_section.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/delivery_method_section_item.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/play_button_widget.dart';
@@ -23,9 +26,22 @@ class ProductDetailPage extends StatefulWidget {
 }
 
 class _ProductDetailPageState extends State<ProductDetailPage> {
+  late ProductDetailBloc productDetailBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    setState(() {
+      productDetailBloc =
+          ProductDetailBloc(localDatasource: context.read<LocalDatasource>());
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return BlocProvider(
+      create: (context) => productDetailBloc,
+      child: Scaffold(
         backgroundColor: Colors.white,
         appBar: AppBar(
           backgroundColor: Colors.white,
@@ -106,6 +122,11 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
             ],
           ),
         ),
-        bottomNavigationBar: const ProductDetailBottomNavbar());
+        bottomNavigationBar: ProductDetailBottomNavbar(
+          onAddcartTap: () {},
+          onChatTap: () {},
+        ),
+      ),
+    );
   }
 }

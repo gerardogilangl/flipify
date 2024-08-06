@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 
@@ -8,7 +9,9 @@ class WithdrawlButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ElevatedButton(
-      onPressed: () {},
+      onPressed: () {
+        context.push('/withdrawl');
+      },
       style: ElevatedButton.styleFrom(
         shadowColor: Colors.transparent,
         minimumSize: Size(MediaQuery.of(context).size.width / 4, 45),
