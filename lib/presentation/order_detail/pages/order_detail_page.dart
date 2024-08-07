@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/presentation/product_detail/widgets/seller_profile_section.dart';
 
 class OrderDetailPage extends StatefulWidget {
   const OrderDetailPage({super.key});
@@ -206,9 +207,11 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
               ),
             ),
             Container(
+              margin: const EdgeInsets.only(bottom: 16),
               padding: const EdgeInsets.all(16),
               color: Colors.white,
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
                     children: [
@@ -230,11 +233,260 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
                       ),
                     ],
                   ),
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 4, top: 16),
+                    child: Text(
+                      '+628123456789',
+                      style: MainFonts.mainFonts.copyWith(
+                        fontSize: 14,
+                        color: MainColors.gray900,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 4),
+                    child: Text(
+                      'johndoe@gmail.com',
+                      style: MainFonts.mainFonts.copyWith(
+                        fontSize: 14,
+                        color: MainColors.gray900,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 4),
+                    child: Text(
+                      'Sesame street 12',
+                      style: MainFonts.mainFonts.copyWith(
+                        fontSize: 14,
+                        color: MainColors.gray900,
+                      ),
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 4),
+                    child: Text(
+                      'Taman Sari, Jakarta Barat, DKI Jakarta 11110',
+                      style: MainFonts.mainFonts.copyWith(
+                        fontSize: 14,
+                        color: MainColors.gray900,
+                      ),
+                    ),
+                  ),
+                  Text(
+                    'Note: Pagar hitam',
+                    style: MainFonts.mainFonts.copyWith(
+                      fontSize: 14,
+                      color: MainColors.gray900,
+                    ),
+                  ),
                 ],
               ),
             ),
+            Container(
+              margin: const EdgeInsets.only(bottom: 16),
+              width: MediaQuery.of(context).size.width,
+              padding: const EdgeInsets.all(16),
+              color: Colors.white,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Order summary',
+                    style: MainFonts.mainFonts.copyWith(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.black,
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.symmetric(vertical: 16),
+                    child: Row(
+                      children: [
+                        Image.asset(
+                          'assets/shop/racket.png',
+                          width: 60,
+                          height: 60,
+                        ),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Product name',
+                              style: MainFonts.mainFonts.copyWith(
+                                fontSize: 14,
+                                color: Colors.black,
+                              ),
+                            ),
+                            const SizedBox(
+                              height: 4,
+                            ),
+                            Text(
+                              'Rp 5.000.000',
+                              style: MainFonts.mainFonts.copyWith(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 16),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Subtotal',
+                          style: MainFonts.mainFonts.copyWith(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.black,
+                          ),
+                        ),
+                        Text(
+                          'Rp5.000.000',
+                          style: MainFonts.mainFonts.copyWith(
+                            fontSize: 14,
+                            color: MainColors.gray900,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 16),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(
+                          'Delivery fee',
+                          style: MainFonts.mainFonts.copyWith(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.black,
+                          ),
+                        ),
+                        Text(
+                          'Rp10.000',
+                          style: MainFonts.mainFonts.copyWith(
+                            fontSize: 14,
+                            color: MainColors.gray900,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.only(bottom: 16),
+                    width: MediaQuery.of(context).size.width,
+                    height: 1,
+                    color: MainColors.gray200,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text(
+                        'Total',
+                        style: MainFonts.mainFonts.copyWith(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.black,
+                        ),
+                      ),
+                      Text(
+                        'Rp5.010.000',
+                        style: MainFonts.mainFonts.copyWith(
+                          fontSize: 14,
+                          color: MainColors.gray900,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              color: Colors.white,
+              padding: const EdgeInsets.only(bottom: 16),
+              child: SellerProfileSection(),
+            ),
           ],
         ),
+      ),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            width: MediaQuery.of(context).size.width,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: const BorderRadius.only(
+                topLeft: Radius.circular(20),
+                topRight: Radius.circular(20),
+              ),
+              boxShadow: [
+                BoxShadow(
+                  offset: const Offset(0, -2),
+                  color: Colors.black.withOpacity(.12),
+                  blurRadius: 10,
+                )
+              ],
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                ElevatedButton(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    minimumSize:
+                        Size(MediaQuery.of(context).size.width / 2.3, 50),
+                    backgroundColor: Colors.white,
+                    shadowColor: Colors.transparent,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                      side: const BorderSide(
+                        color: Colors.black,
+                      ),
+                    ),
+                  ),
+                  child: Text(
+                    'Cancel order',
+                    style: MainFonts.mainFonts.copyWith(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
+                ElevatedButton(
+                  onPressed: () {},
+                  style: ElevatedButton.styleFrom(
+                    minimumSize:
+                        Size(MediaQuery.of(context).size.width / 2.3, 50),
+                    backgroundColor: MainColors.primaryPurple,
+                    shadowColor: Colors.transparent,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                  child: Text(
+                    'How to pay',
+                    style: MainFonts.mainFonts.copyWith(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
