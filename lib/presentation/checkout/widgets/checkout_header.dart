@@ -2,9 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 
-class MeetupCheckoutHeader extends StatelessWidget
-    implements PreferredSizeWidget {
-  const MeetupCheckoutHeader({super.key});
+class CheckoutHeader extends StatelessWidget implements PreferredSizeWidget {
+  const CheckoutHeader({super.key});
 
   @override
   Size get preferredSize => const Size.fromHeight(60);
