@@ -40,4 +40,5 @@ class MainColors {
   static const purple500 = Color(0xFF9061F9);
   static const purple600 = Color(0xFF7E3AF2);
   static const purple700 = Color(0xFF6C2BD9);
+  static const circlePurple = Color(0xFF4F55A5);
 }
