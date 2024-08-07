@@ -8,6 +8,7 @@ import 'package:secondhand_ecommerce/presentation/earning_history/pages/earning_
 import 'package:secondhand_ecommerce/presentation/edit_profile/pages/edit_profile_page.dart';
 import 'package:secondhand_ecommerce/presentation/gallery_picker/gallery_picker_page.dart';
 import 'package:secondhand_ecommerce/presentation/checkout/pages/checkout_page.dart';
+import 'package:secondhand_ecommerce/presentation/how_to_pay/pages/how_to_pay_page.dart';
 import 'package:secondhand_ecommerce/presentation/meetup_location/pages/meetup_location_page.dart';
 import 'package:secondhand_ecommerce/presentation/my_earnings/pages/my_earnings_page.dart';
 import 'package:secondhand_ecommerce/presentation/my_order/pages/my_order_page.dart';
@@ -142,6 +143,12 @@ final GoRouter router = GoRouter(
           path: 'meetup-location',
           builder: (BuildContext context, GoRouterState state) {
             return const MeetupLocationPage();
+          },
+        ),
+        GoRoute(
+          path: 'how-to-pay',
+          builder: (BuildContext context, GoRouterState state) {
+            return const HowToPayPage();
           },
         ),
       ],
