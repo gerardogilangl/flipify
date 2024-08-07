@@ -161,7 +161,7 @@ class CheckoutBottomSheet {
                     ElevatedButton(
                       onPressed: () {
                         if (selectedMethod == 'mu') {
-                          context.push('/meetup-checkout');
+                          context.push('/checkout');
                         } else {
                           context.push('/delivery-address');
                         }

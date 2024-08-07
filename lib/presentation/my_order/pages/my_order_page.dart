@@ -91,7 +91,12 @@ class _MyOrderPageState extends State<MyOrderPage> {
           padding: const EdgeInsets.symmetric(vertical: 12),
           itemBuilder: (context, index) {
             var data = OrderDummies.listOrderDummies()[index];
-            return OrderCard(data: data);
+            return OrderCard(
+              data: data,
+              onTap: () {
+                context.push('/order-detail');
+              },
+            );
           },
         ),
       ),
