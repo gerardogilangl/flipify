@@ -40,6 +40,7 @@ dependencies:
   video_thumbnail: ^0.5.3
   mime: ^1.0.5
   path_provider: ^2.1.4
+  camera: ^0.11.0+2
 
   # Remote
   http: ^1.0.0

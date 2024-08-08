@@ -6,3 +6,5 @@ sealed class AddProductEvent {}
 class OpenGalleryEvent extends AddProductEvent {}
 
 class BackToInitial extends AddProductEvent {}
+
+class OpenCameraEvent extends AddProductEvent {}

@@ -104,6 +104,8 @@ class _ShopPageState extends State<ShopPage> {
                     if (val.title != 'Home') {
                       if (login == null) {
                         context.push('/sign-in');
+                      } else if (login != null && val.title == 'Upload') {
+                        context.push('/add-product');
                       } else {
                         setState(() {
                           activeBottomNav = val;
@@ -112,8 +114,6 @@ class _ShopPageState extends State<ShopPage> {
                               curve: Curves.easeIn);
                         });
                       }
-                    } else if (val.title == 'Upload') {
-                      context.push('/add-product');
                     } else {
                       setState(() {
                         activeBottomNav = val;

@@ -11,6 +11,7 @@ import 'package:secondhand_ecommerce/presentation/add_product/widgets/add_produc
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/add_product_header.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/product_media_button.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/selected_image_card.dart';
+import 'package:secondhand_ecommerce/presentation/camera_picker/camera_picker_page.dart';
 import 'package:secondhand_ecommerce/presentation/gallery_picker/gallery_picker_page.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/attachment_action_sheet.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_checkbox_widget.dart';
@@ -42,6 +43,9 @@ class _AddProductPageState extends State<AddProductPage> {
           if (state is OpenGalleryFailure) {}
         },
         builder: (context, state) {
+          if (state is OpenCameraSuccess) {
+            return CameraPickerPage();
+          }
           if (state is OpenGallerySuccess) {
             return GalleryPickerPage(
               listPaths: state.listPaths,
@@ -99,7 +103,9 @@ class _AddProductPageState extends State<AddProductPage> {
                             onTap: () {
                               AttachmentActionSheet.showAttachmentActionSheet(
                                 context,
-                                onCameraTap: () {},
+                                onCameraTap: () {
+                                  addProductBloc.add(OpenCameraEvent());
+                                },
                                 onGalleryTap: () {
                                   addProductBloc.add(OpenGalleryEvent());
                                 },

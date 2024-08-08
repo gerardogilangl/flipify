@@ -26,6 +26,10 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>This apps require camera permission to use this features.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>This apps require microphone permission to use this features</string>
 	<key>NSAppleMusicUsageDescription</key>
 	<string>This apps requires apple music permission</string>
 	<key>NSMotionUsageDescription</key>

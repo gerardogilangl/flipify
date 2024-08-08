@@ -11,6 +11,7 @@ import 'package:secondhand_ecommerce/presentation/on_boarding/pages/onboarding_p
 void main() async {
   init();
   await Hive.initFlutter();
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(const MyApp());
 }
 

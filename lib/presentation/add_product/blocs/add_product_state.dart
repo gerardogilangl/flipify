@@ -22,3 +22,18 @@ class OpenGallerySuccess extends AddProductState {
     required this.listPaths,
   });
 }
+
+class OpenCameraLoading extends AddProductState {}
+
+class OpenCameraFailure extends AddProductState {
+  final String message;
+
+  OpenCameraFailure({
+    required this.message,
+  });
+
+  @override
+  List<Object> get props => [message];
+}
+
+class OpenCameraSuccess extends AddProductState {}

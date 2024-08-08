@@ -10,6 +10,8 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
   AddProductBloc() : super(AddProductInitial()) {
     on<OpenGalleryEvent>(mapOpenGalleryEventToState);
 
+    on<OpenCameraEvent>(mapOpenCameraEventToState);
+
     on<BackToInitial>(mapBackToInitialToState);
   }
 
@@ -35,6 +37,19 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
       }
     } catch (e) {
       emit(OpenGalleryFailure(message: e.toString()));
+    }
+  }
+
+  void mapOpenCameraEventToState(OpenCameraEvent event, emit) async {
+    emit(OpenCameraLoading());
+    try {
+      if (await Permission.camera.request().isGranted) {
+        emit(OpenCameraSuccess());
+      } else {
+        emit(OpenCameraFailure(message: 'Camera permission is denied'));
+      }
+    } catch (e) {
+      emit(OpenCameraFailure(message: e.toString()));
     }
   }
 
