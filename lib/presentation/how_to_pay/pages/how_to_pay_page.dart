@@ -98,7 +98,7 @@ class _HowToPayPageState extends State<HowToPayPage> {
                     padding: EdgeInsets.zero,
                     itemCount: listStep.length,
                     shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
+                    physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
                       var step = listStep[index];
                       return Container(

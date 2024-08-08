@@ -1,6 +1,11 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:geocoding/geocoding.dart';
+import 'package:geolocator/geolocator.dart';
+
+// import 'package:geocoding/geocoding.dart';
+
+import 'package:permission_handler/permission_handler.dart';
 import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
 import 'package:secondhand_ecommerce/data/datasource/product_remote_datasource.dart';
 import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
@@ -21,11 +26,29 @@ class ShopBloc extends Bloc<ShopEvent, ShopState> {
   void mapFetchShopResourcesToState(FetchShopResources event, emit) async {
     emit(FetchShopResourcesLoading());
     try {
+      var location = '-';
+      if (await Permission.location.isDenied) {
+        var request = await Permission.location.request();
+        print(request);
+        if (request.isGranted) {
+          var currentLocation = await Geolocator.getCurrentPosition();
+          var data = await placemarkFromCoordinates(
+              currentLocation.latitude, currentLocation.longitude);
+          location = '${data.first.locality}, ${data.first.country}';
+          print(location);
+        }
+      } else {
+        var currentLocation = await Geolocator.getCurrentPosition();
+        var data = await placemarkFromCoordinates(
+            currentLocation.latitude, currentLocation.longitude);
+        location = '${data.first.locality}, ${data.first.country}';
+        print(location);
+      }
       final response = await productRemoteDatasource.fetchProducts();
       final login =
           !localDatasource.loginDataIsEmpty ? localDatasource.loginData : null;
-      print(response);
-      emit(FetchShopResourcesSuccess(login: login));
+
+      emit(FetchShopResourcesSuccess(login: login, location: location));
     } catch (e) {
       emit(FetchShopResourcesFailure(message: e.toString()));
     }

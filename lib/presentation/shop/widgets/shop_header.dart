@@ -8,7 +8,11 @@ import 'package:secondhand_ecommerce/presentation/main_widgets/main_search_form_
 import 'package:secondhand_ecommerce/presentation/shop/widgets/shop_filter_menu.dart';
 
 class ShopHeader extends StatelessWidget implements PreferredSizeWidget {
-  const ShopHeader({super.key});
+  final String location;
+  const ShopHeader({
+    super.key,
+    required this.location,
+  });
 
   @override
   Size get preferredSize => const Size.fromHeight(150);
@@ -34,7 +38,7 @@ class ShopHeader extends StatelessWidget implements PreferredSizeWidget {
             ),
           ),
           Text(
-            'Jakarta, Indonesia',
+            location,
             style: MainFonts.mainFonts.copyWith(
               fontSize: 16,
               fontWeight: FontWeight.bold,

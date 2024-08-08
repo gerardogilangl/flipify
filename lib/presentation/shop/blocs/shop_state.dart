@@ -24,9 +24,11 @@ class FetchShopResourcesFailure extends ShopState {
 
 class FetchShopResourcesSuccess extends ShopState {
   final LoginModels? login;
+  final String location;
 
   const FetchShopResourcesSuccess({
     required this.login,
+    required this.location,
   });
 
   @override

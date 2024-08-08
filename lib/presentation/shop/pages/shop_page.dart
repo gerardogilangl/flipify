@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
@@ -48,6 +50,7 @@ class _ShopPageState extends State<ShopPage> {
       create: (context) => shopBloc,
       child: BlocConsumer<ShopBloc, ShopState>(
         listener: (context, state) {
+          log(state.toString());
           if (state is FetchShopResourcesSuccess) {
             setState(() {
               login = state.login;
@@ -55,49 +58,62 @@ class _ShopPageState extends State<ShopPage> {
           }
         },
         builder: (context, state) {
-          return Scaffold(
-              backgroundColor: Colors.white,
-              appBar: activeBottomNav.title == 'Chat'
-                  ? const ChatHeader()
-                  : activeBottomNav.title == 'Profile'
-                      ? const ProfileHeader()
-                      : activeBottomNav.title == 'Updates'
-                          ? null
-                          : const ShopHeader(),
-              body: PageView(
-                controller: pageController,
-                physics: const NeverScrollableScrollPhysics(),
-                children: [
-                  SingleChildScrollView(
-                    padding: const EdgeInsets.only(bottom: 20),
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Wrap(
-                        runAlignment: WrapAlignment.start,
-                        alignment: WrapAlignment.start,
-                        verticalDirection: VerticalDirection.down,
-                        crossAxisAlignment: WrapCrossAlignment.start,
-                        spacing: 16,
-                        runSpacing: 16,
-                        children: ProductDummies.productList().map((e) {
-                          return ProductCard(
-                            product: e,
-                          );
-                        }).toList(),
+          if (state is FetchShopResourcesSuccess) {
+            return Scaffold(
+                backgroundColor: Colors.white,
+                appBar: activeBottomNav.title == 'Chat'
+                    ? const ChatHeader()
+                    : activeBottomNav.title == 'Profile'
+                        ? const ProfileHeader()
+                        : activeBottomNav.title == 'Updates'
+                            ? null
+                            : ShopHeader(
+                                location: state.location,
+                              ),
+                body: PageView(
+                  controller: pageController,
+                  physics: const NeverScrollableScrollPhysics(),
+                  children: [
+                    SingleChildScrollView(
+                      padding: const EdgeInsets.only(bottom: 20),
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 16),
+                        child: Wrap(
+                          runAlignment: WrapAlignment.start,
+                          alignment: WrapAlignment.start,
+                          verticalDirection: VerticalDirection.down,
+                          crossAxisAlignment: WrapCrossAlignment.start,
+                          spacing: 16,
+                          runSpacing: 16,
+                          children: ProductDummies.productList().map((e) {
+                            return ProductCard(
+                              product: e,
+                            );
+                          }).toList(),
+                        ),
                       ),
                     ),
-                  ),
-                  const ChatPage(),
-                  const UpdatePage(),
-                  const ProfilePage(),
-                ],
-              ),
-              bottomNavigationBar: ShopBottomNavbarWidget(
-                activeBottomNav: activeBottomNav,
-                onBottomNavTap: (val) {
-                  if (val.title != 'Home') {
-                    if (login == null) {
-                      context.push('/sign-in');
+                    const ChatPage(),
+                    const UpdatePage(),
+                    const ProfilePage(),
+                  ],
+                ),
+                bottomNavigationBar: ShopBottomNavbarWidget(
+                  activeBottomNav: activeBottomNav,
+                  onBottomNavTap: (val) {
+                    if (val.title != 'Home') {
+                      if (login == null) {
+                        context.push('/sign-in');
+                      } else {
+                        setState(() {
+                          activeBottomNav = val;
+                          pageController.animateToPage(val.index,
+                              duration: const Duration(milliseconds: 200),
+                              curve: Curves.easeIn);
+                        });
+                      }
+                    } else if (val.title == 'Upload') {
+                      context.push('/add-product');
                     } else {
                       setState(() {
                         activeBottomNav = val;
@@ -106,18 +122,16 @@ class _ShopPageState extends State<ShopPage> {
                             curve: Curves.easeIn);
                       });
                     }
-                  } else if (val.title == 'Upload') {
-                    context.push('/add-product');
-                  } else {
-                    setState(() {
-                      activeBottomNav = val;
-                      pageController.animateToPage(val.index,
-                          duration: const Duration(milliseconds: 200),
-                          curve: Curves.easeIn);
-                    });
-                  }
-                },
-              ));
+                  },
+                ));
+          }
+
+          return Scaffold(
+            backgroundColor: Colors.white,
+            body: Center(
+              child: CircularProgressIndicator(),
+            ),
+          );
         },
       ),
     );
