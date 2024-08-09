@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/presentation/add_delivery_address/pages/add_delivery_address_page.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/pages/add_product_page.dart';
+import 'package:secondhand_ecommerce/presentation/camera_picker/camera_picker_page.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/pages/chat_detail_page.dart';
 import 'package:secondhand_ecommerce/presentation/delivery_address/pages/delivery_address_page.dart';
 import 'package:secondhand_ecommerce/presentation/earning_history/pages/earning_history_page.dart';

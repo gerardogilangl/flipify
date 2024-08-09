@@ -1,7 +1,12 @@
+import 'dart:developer';
+import 'dart:io';
+
 import 'package:camera/camera.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/blocs/add_product_bloc.dart';
@@ -17,18 +22,27 @@ class _CameraPickerPageState extends State<CameraPickerPage> {
   List<CameraDescription> availableCamera = [];
   late CameraController cameraController;
   List<XFile> capturedImages = [];
+
   @override
   void initState() {
     super.initState();
     availableCamerasCheck();
   }
 
+  @override
+  void dispose() {
+    cameraController.dispose();
+    super.dispose();
+  }
+
   void availableCamerasCheck() async {
     final cameras = await availableCameras();
     setState(() {
       availableCamera = cameras;
+      print(cameras);
       if (cameras.isNotEmpty) {
-        cameraController = CameraController(cameras[0], ResolutionPreset.max);
+        cameraController =
+            CameraController(cameras[0], ResolutionPreset.medium);
       }
     });
     cameraController.initialize().then((_) {
@@ -124,10 +138,26 @@ class _CameraPickerPageState extends State<CameraPickerPage> {
                       ],
                     ),
                   ),
-                  SizedBox(
+                  Listener(
+                    child: SizedBox(
                       width: MediaQuery.of(context).size.width,
                       height: MediaQuery.of(context).size.height / 1.838,
-                      child: CameraPreview(cameraController)),
+                      child: CameraPreview(
+                        cameraController,
+                        child: Row(
+                          children: capturedImages.map((img) {
+                            return Text(
+                              img.toString(),
+                              style: MainFonts.mainFonts.copyWith(
+                                fontSize: 16,
+                                color: Colors.white,
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                      ),
+                    ),
+                  ),
                   Container(
                     padding: const EdgeInsets.symmetric(
                         horizontal: 16, vertical: 40),
@@ -136,17 +166,6 @@ class _CameraPickerPageState extends State<CameraPickerPage> {
                     color: Colors.black,
                     child: Column(
                       children: [
-                        Row(
-                          children: capturedImages.map((img) {
-                            return Text(
-                              img.path,
-                              style: MainFonts.mainFonts.copyWith(
-                                fontSize: 16,
-                                color: Colors.white,
-                              ),
-                            );
-                          }).toList(),
-                        ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -170,11 +189,38 @@ class _CameraPickerPageState extends State<CameraPickerPage> {
                               ),
                               child: InkWell(
                                 onTap: () async {
-                                  final image =
-                                      await cameraController.takePicture();
-                                  setState(() {
-                                    capturedImages.add(image);
-                                  });
+                                  if (!cameraController.value.isInitialized) {
+                                    debugPrint(
+                                        'camera is taking not initialized');
+                                  }
+                                  if (cameraController.value.isTakingPicture) {
+                                    debugPrint('camera is taking a picture');
+                                  }
+
+                                  try {
+                                    await cameraController
+                                        .setFocusMode(FocusMode.locked);
+
+                                    await cameraController
+                                        .setExposureMode(ExposureMode.locked);
+
+                                    await cameraController
+                                        .takePicture()
+                                        .then((file) {
+                                      if (mounted) {
+                                        setState(() {
+                                          capturedImages.add(file);
+                                        });
+                                      }
+                                    });
+                                    await cameraController
+                                        .setFocusMode(FocusMode.auto);
+                                    await cameraController
+                                        .setExposureMode(ExposureMode.auto);
+                                  } on CameraException catch (e) {
+                                    debugPrint(
+                                        'Error occured while taking picture: $e');
+                                  }
                                 },
                                 child: Center(
                                   child: Container(
@@ -219,5 +265,22 @@ class _CameraPickerPageState extends State<CameraPickerPage> {
               ),
             ),
     );
+  }
+
+  // #docregion AppLifecycle
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final CameraController? cameraControllers = cameraController;
+    log(state.toString());
+    // App state changed before we got the chance to initialize.
+    if (cameraControllers == null || !cameraControllers.value.isInitialized) {
+      return;
+    }
+
+    if (state == AppLifecycleState.inactive) {
+      cameraController.dispose();
+    } else if (state == AppLifecycleState.resumed) {
+      availableCamerasCheck();
+    }
   }
 }
