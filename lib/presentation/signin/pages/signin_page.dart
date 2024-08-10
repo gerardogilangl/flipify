@@ -30,6 +30,12 @@ class _SigninPageState extends State<SigninPage> {
     super.initState();
     setState(() {
       signinBloc = SigninBloc(localDatasource: context.read<LocalDatasource>());
+      emailController.addListener(() {
+        setState(() {});
+      });
+      passwordController.addListener(() {
+        setState(() {});
+      });
     });
   }
 

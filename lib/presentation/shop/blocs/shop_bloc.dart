@@ -31,19 +31,21 @@ class ShopBloc extends Bloc<ShopEvent, ShopState> {
         var request = await Permission.location.request();
 
         if (request.isGranted) {
-          var currentLocation = await Geolocator.getCurrentPosition();
-          var data = await placemarkFromCoordinates(
-              currentLocation.latitude, currentLocation.longitude);
-          location = '${data.first.locality}, ${data.first.country}';
+          // var currentLocation = await Geolocator.getCurrentPosition();
+          // var data = await placemarkFromCoordinates(
+          //         currentLocation.latitude, currentLocation.longitude)
+          //     .catchError((e) {});
+          // location = '${data.first.locality}, ${data.first.country}';
         }
       } else {
-        var currentLocation = await Geolocator.getCurrentPosition();
-        var data = await placemarkFromCoordinates(
-            currentLocation.latitude, currentLocation.longitude);
-        location = '${data.first.locality}, ${data.first.country}';
+        // var currentLocation = await Geolocator.getCurrentPosition();
+        // var data = await placemarkFromCoordinates(
+        //         currentLocation.latitude, currentLocation.longitude)
+        //     .catchError((e) {});
+        // location = '${data.first.locality}, ${data.first.country}';
       }
 
-      final response = await productRemoteDatasource.fetchProducts();
+      // final response = await productRemoteDatasource.fetchProducts();
       final login =
           !localDatasource.loginDataIsEmpty ? localDatasource.loginData : null;
 

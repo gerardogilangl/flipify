@@ -18,19 +18,24 @@ class CameraPickerPage extends StatefulWidget {
   State<CameraPickerPage> createState() => _CameraPickerPageState();
 }
 
-class _CameraPickerPageState extends State<CameraPickerPage> {
+class _CameraPickerPageState extends State<CameraPickerPage>
+    with WidgetsBindingObserver, TickerProviderStateMixin {
   List<CameraDescription> availableCamera = [];
   late CameraController cameraController;
   List<XFile> capturedImages = [];
+  late Future<void> _initializeControllerFuture;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+
     availableCamerasCheck();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     cameraController.dispose();
     super.dispose();
   }
@@ -39,12 +44,17 @@ class _CameraPickerPageState extends State<CameraPickerPage> {
     final cameras = await availableCameras();
     setState(() {
       availableCamera = cameras;
-      print(cameras);
+
       if (cameras.isNotEmpty) {
-        cameraController =
-            CameraController(cameras[0], ResolutionPreset.medium);
+        cameraController = CameraController(
+          cameras[0],
+          ResolutionPreset.medium,
+          enableAudio: false,
+          imageFormatGroup: ImageFormatGroup.jpeg,
+        );
       }
     });
+    _initializeControllerFuture = cameraController.initialize();
     cameraController.initialize().then((_) {
       if (!mounted) {
         return;
@@ -64,9 +74,16 @@ class _CameraPickerPageState extends State<CameraPickerPage> {
     });
   }
 
+  void setFlashMode() {
+    setState(() {
+      cameraController.setFlashMode(FlashMode.always);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.white,
@@ -95,6 +112,7 @@ class _CameraPickerPageState extends State<CameraPickerPage> {
               width: MediaQuery.of(context).size.width,
               height: MediaQuery.of(context).size.height,
               child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -138,25 +156,31 @@ class _CameraPickerPageState extends State<CameraPickerPage> {
                       ],
                     ),
                   ),
-                  Listener(
-                    child: SizedBox(
-                      width: MediaQuery.of(context).size.width,
-                      height: MediaQuery.of(context).size.height / 1.838,
-                      child: CameraPreview(
-                        cameraController,
-                        child: Row(
-                          children: capturedImages.map((img) {
-                            return Text(
-                              img.toString(),
-                              style: MainFonts.mainFonts.copyWith(
-                                fontSize: 16,
-                                color: Colors.white,
-                              ),
-                            );
-                          }).toList(),
-                        ),
-                      ),
-                    ),
+                  FutureBuilder<void>(
+                    future: _initializeControllerFuture,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.done) {
+                        return SizedBox(
+                          width: MediaQuery.of(context).size.width,
+                          height: MediaQuery.of(context).size.height / 1.838,
+                          child: CameraPreview(
+                            cameraController,
+                            child: Row(
+                              children: capturedImages.map((img) {
+                                return Text(
+                                  img.toString(),
+                                  style: MainFonts.mainFonts.copyWith(
+                                    fontSize: 16,
+                                    color: Colors.white,
+                                  ),
+                                );
+                              }).toList(),
+                            ),
+                          ),
+                        );
+                      }
+                      return Container();
+                    },
                   ),
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -193,30 +217,24 @@ class _CameraPickerPageState extends State<CameraPickerPage> {
                                     debugPrint(
                                         'camera is taking not initialized');
                                   }
-                                  if (cameraController.value.isTakingPicture) {
-                                    debugPrint('camera is taking a picture');
-                                  }
 
                                   try {
-                                    await cameraController
-                                        .setFocusMode(FocusMode.locked);
-
-                                    await cameraController
-                                        .setExposureMode(ExposureMode.locked);
-
-                                    await cameraController
-                                        .takePicture()
-                                        .then((file) {
-                                      if (mounted) {
-                                        setState(() {
-                                          capturedImages.add(file);
-                                        });
-                                      }
-                                    });
-                                    await cameraController
-                                        .setFocusMode(FocusMode.auto);
-                                    await cameraController
-                                        .setExposureMode(ExposureMode.auto);
+                                    if (cameraController
+                                        .value.isTakingPicture) {
+                                      log('camera is taking a picture');
+                                    } else {
+                                      await _initializeControllerFuture;
+                                      await cameraController
+                                          .takePicture()
+                                          .then((file) {
+                                        if (mounted) {
+                                          log(file.name.toString());
+                                          setState(() {
+                                            capturedImages.add(file);
+                                          });
+                                        }
+                                      });
+                                    }
                                   } on CameraException catch (e) {
                                     debugPrint(
                                         'Error occured while taking picture: $e');
@@ -267,12 +285,11 @@ class _CameraPickerPageState extends State<CameraPickerPage> {
     );
   }
 
-  // #docregion AppLifecycle
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     final CameraController? cameraControllers = cameraController;
     log(state.toString());
-    // App state changed before we got the chance to initialize.
+
     if (cameraControllers == null || !cameraControllers.value.isInitialized) {
       return;
     }
