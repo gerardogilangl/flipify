@@ -46,8 +46,25 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
   void mapOpenCameraEventToState(OpenCameraEvent event, emit) async {
     emit(OpenCameraLoading());
     try {
+      List<AssetEntity> listPath = [];
+      if (await Permission.photos.request().isGranted) {
+        final List<AssetPathEntity> paths =
+            await PhotoManager.getAssetPathList();
+
+        print(paths);
+        List<AssetEntity> listAsset = [];
+
+        for (var e in paths) {
+          var listStaged = await e.getAssetListPaged(page: 0, size: 80);
+          listAsset.addAll(listStaged);
+        }
+
+        listPath = listAsset;
+      }
       if (await Permission.camera.request().isGranted) {
-        emit(OpenCameraSuccess());
+        emit(OpenCameraSuccess(
+          listPaths: listPath,
+        ));
       } else {
         emit(OpenCameraFailure(message: 'Camera permission is denied'));
       }

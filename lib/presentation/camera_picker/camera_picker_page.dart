@@ -6,13 +6,20 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:mime/mime.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:photo_manager/photo_manager.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/blocs/add_product_bloc.dart';
+import 'package:video_thumbnail/video_thumbnail.dart' as vt;
 
 class CameraPickerPage extends StatefulWidget {
-  const CameraPickerPage({super.key});
+  final List<AssetEntity> listPaths;
+  const CameraPickerPage({
+    super.key,
+    required this.listPaths,
+  });
 
   @override
   State<CameraPickerPage> createState() => _CameraPickerPageState();
@@ -25,6 +32,10 @@ class _CameraPickerPageState extends State<CameraPickerPage>
   List<XFile> capturedImages = [];
   late Future<void> _initializeControllerFuture;
 
+  // Gallery Preview
+  List<Map<String, dynamic>> filesExtract = [];
+  List<File?> files = [];
+
   bool isFlashMode = false;
 
   @override
@@ -33,6 +44,7 @@ class _CameraPickerPageState extends State<CameraPickerPage>
     WidgetsBinding.instance.addObserver(this);
 
     availableCamerasCheck();
+    extract();
   }
 
   @override
@@ -213,12 +225,28 @@ class _CameraPickerPageState extends State<CameraPickerPage>
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Container(
-                              width: 48,
-                              height: 48,
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(9),
-                                color: MainColors.gray600,
+                            InkWell(
+                              onTap: () {
+                                context
+                                    .read<AddProductBloc>()
+                                    .add(OpenGalleryEvent());
+                              },
+                              child: Container(
+                                width: 48,
+                                height: 48,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(9),
+                                  color: MainColors.gray600,
+                                  image: filesExtract.isNotEmpty
+                                      ? DecorationImage(
+                                          image: FileImage(File.fromUri(
+                                              Uri.parse(filesExtract
+                                                  .first['thumbnail']
+                                                  .toString()))),
+                                          fit: BoxFit.cover,
+                                        )
+                                      : null,
+                                ),
                               ),
                             ),
                             Container(
@@ -318,6 +346,50 @@ class _CameraPickerPageState extends State<CameraPickerPage>
       cameraController.dispose();
     } else if (state == AppLifecycleState.resumed) {
       availableCamerasCheck();
+    }
+  }
+
+  void extract() async {
+    for (var e in widget.listPaths) {
+      var file = await e.file;
+      setState(() {
+        files.add(file);
+      });
+    }
+
+    for (var d in files) {
+      var path = '';
+      if (filesExtract
+              .where((e) => e['thumbnail'] == d!.uri.toString())
+              .firstOrNull ==
+          null) {
+        if (lookupMimeType(d!.path).toString().contains('video')) {
+          vt.VideoThumbnail.thumbnailFile(
+            video: d.uri.toFilePath(),
+            imageFormat: vt.ImageFormat.PNG,
+            thumbnailPath: (await getTemporaryDirectory()).path,
+            maxWidth: 128,
+            quality: 25,
+          ).then((e) {
+            path = e ?? '';
+            setState(() {
+              filesExtract.add({
+                'thumbnail': path,
+                'file': d,
+                'type': 'video',
+              });
+            });
+          });
+        } else {
+          setState(() {
+            filesExtract.add({
+              'thumbnail': d.uri.toString(),
+              'file': d,
+              'type': 'photo',
+            });
+          });
+        }
+      }
     }
   }
 }

@@ -45,7 +45,9 @@ class _AddProductPageState extends State<AddProductPage> {
         },
         builder: (context, state) {
           if (state is OpenCameraSuccess) {
-            return CameraPickerPage();
+            return CameraPickerPage(
+              listPaths: state.listPaths,
+            );
           }
           if (state is OpenGallerySuccess) {
             return GalleryPickerPage(

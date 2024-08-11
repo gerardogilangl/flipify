@@ -36,4 +36,15 @@ class OpenCameraFailure extends AddProductState {
   List<Object> get props => [message];
 }
 
-class OpenCameraSuccess extends AddProductState {}
+class OpenCameraSuccess extends AddProductState {
+  final List<AssetEntity> listPaths;
+
+  OpenCameraSuccess({
+    required this.listPaths,
+  });
+
+  @override
+  List<Object> get props => [
+        listPaths,
+      ];
+}
