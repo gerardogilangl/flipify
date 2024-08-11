@@ -18,9 +18,12 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
   void mapOpenGalleryEventToState(OpenGalleryEvent event, emit) async {
     emit(OpenGalleryLoading());
     try {
+      await Permission.storage.request();
       if (await Permission.photos.request().isGranted) {
         final List<AssetPathEntity> paths =
             await PhotoManager.getAssetPathList();
+
+        print(paths);
         List<AssetEntity> listAsset = [];
 
         for (var e in paths) {
@@ -32,7 +35,7 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
           listPaths: listAsset,
         ));
       } else {
-        openAppSettings();
+        // openAppSettings();
         emit(OpenGalleryFailure(message: 'Please give app media permissions'));
       }
     } catch (e) {

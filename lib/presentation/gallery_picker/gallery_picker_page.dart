@@ -68,7 +68,7 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: SingleChildScrollView(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 TabBar(
                   onTap: (val) {},
@@ -99,6 +99,8 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
                   height: 16,
                 ),
                 Wrap(
+                  runAlignment: WrapAlignment.start,
+                  alignment: WrapAlignment.start,
                   children: filesExtract.map((e) {
                     return InkWell(
                       onTap: () {
@@ -233,32 +235,36 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
 
     for (var d in files) {
       var path = '';
-
-      if (lookupMimeType(d!.path).toString().contains('video')) {
-        VideoThumbnail.thumbnailFile(
-          video: d.uri.toFilePath(),
-          imageFormat: ImageFormat.PNG,
-          thumbnailPath: (await getTemporaryDirectory()).path,
-          maxWidth: 128,
-          quality: 25,
-        ).then((e) {
-          path = e ?? '';
-          setState(() {
-            filesExtract.add({
-              'thumbnail': path,
-              'file': d,
-              'type': 'video',
+      if (filesExtract
+              .where((e) => e['thumbnail'] == d!.uri.toString())
+              .firstOrNull ==
+          null) {
+        if (lookupMimeType(d!.path).toString().contains('video')) {
+          VideoThumbnail.thumbnailFile(
+            video: d.uri.toFilePath(),
+            imageFormat: ImageFormat.PNG,
+            thumbnailPath: (await getTemporaryDirectory()).path,
+            maxWidth: 128,
+            quality: 25,
+          ).then((e) {
+            path = e ?? '';
+            setState(() {
+              filesExtract.add({
+                'thumbnail': path,
+                'file': d,
+                'type': 'video',
+              });
             });
           });
-        });
-      } else {
-        setState(() {
-          filesExtract.add({
-            'thumbnail': d.uri.toString(),
-            'file': d,
-            'type': 'photo',
+        } else {
+          setState(() {
+            filesExtract.add({
+              'thumbnail': d.uri.toString(),
+              'file': d,
+              'type': 'photo',
+            });
           });
-        });
+        }
       }
     }
   }
