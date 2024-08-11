@@ -67,6 +67,7 @@ class _ReceiveOfferBottomSheetState extends State<ReceiveOfferBottomSheet> {
                           borderRadius: BorderRadius.circular(4),
                           border: Border.all(
                             color: MainColors.gray500,
+                            width: .1,
                           ),
                           image: const DecorationImage(
                             image: AssetImage(

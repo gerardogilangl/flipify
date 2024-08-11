@@ -1,3 +1,4 @@
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -17,6 +18,7 @@ import 'package:secondhand_ecommerce/presentation/product_detail/widgets/product
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/product_information_section.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/seller_profile_card.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/seller_profile_section.dart';
+import 'package:video_player/video_player.dart';
 
 class ProductDetailPage extends StatefulWidget {
   const ProductDetailPage({super.key});
@@ -27,6 +29,7 @@ class ProductDetailPage extends StatefulWidget {
 
 class _ProductDetailPageState extends State<ProductDetailPage> {
   late ProductDetailBloc productDetailBloc;
+  VideoPlayerController? videoController;
 
   @override
   void initState() {
@@ -69,42 +72,75 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding: const EdgeInsets.all(16),
-                width: MediaQuery.of(context).size.width,
-                height: MediaQuery.of(context).size.height / 2.5,
-                decoration: const BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage(
-                      'assets/shop/example-1.png',
-                    ),
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const SizedBox(),
-                    const PlayButtonWidget(),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 8, vertical: 4),
-                      decoration: BoxDecoration(
-                        color: MainColors.gray500.withOpacity(.6),
-                        borderRadius: BorderRadius.circular(200),
-                      ),
-                      child: Text(
-                        '1/3',
-                        style: MainFonts.mainFonts.copyWith(
-                          fontSize: 12,
-                          color: Colors.white,
+              CarouselSlider.builder(
+                  itemCount: 4,
+                  itemBuilder: (context, index, realIdx) {
+                    if (videoController != null) {
+                      return AspectRatio(
+                        aspectRatio: videoController!.value.aspectRatio,
+                        child: VideoPlayer(videoController!),
+                      );
+                    }
+                    return Container(
+                      padding: const EdgeInsets.all(16),
+                      width: MediaQuery.of(context).size.width,
+                      height: MediaQuery.of(context).size.height / 2.5,
+                      decoration: const BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage(
+                            'assets/shop/example-1.png',
+                          ),
+                          fit: BoxFit.cover,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(),
+                          PlayButtonWidget(
+                            onTap: () {
+                              setState(() {
+                                videoController =
+                                    VideoPlayerController.networkUrl(
+                                  Uri.parse(
+                                      'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4'),
+                                  videoPlayerOptions: VideoPlayerOptions(),
+                                )..initialize().then((_) {
+                                        setState(() {});
+                                      });
+                              });
+                            },
+                          ),
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 8, vertical: 4),
+                            decoration: BoxDecoration(
+                              color: MainColors.gray500.withOpacity(.6),
+                              borderRadius: BorderRadius.circular(200),
+                            ),
+                            child: Text(
+                              '${(index + 1)}/4',
+                              style: MainFonts.mainFonts.copyWith(
+                                fontSize: 12,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
+                  options: CarouselOptions(
+                    aspectRatio: 1,
+                    viewportFraction: 1,
+                    enableInfiniteScroll: false,
+                    onScrolled: (val) {
+                      setState(() {
+                        videoController = null;
+                      });
+                    },
+                  )),
               const ProductInformationSection(),
               Container(
                 margin: const EdgeInsets.only(top: 16, bottom: 24),

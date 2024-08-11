@@ -2,10 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/chat_dummies/chat_dummies.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/checkout_bottom_sheet.dart';
 
 class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
-  const ChatDetailHeader({super.key});
+  final ChatDummies chat;
+  const ChatDetailHeader({
+    super.key,
+    required this.chat,
+  });
 
   @override
   Size get preferredSize => const Size.fromHeight(140);
@@ -134,30 +139,31 @@ class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
                         ),
                       ],
                     ),
-                    ElevatedButton(
-                      onPressed: () {
-                        CheckoutBottomSheet.showCheckoutBottomSheet(context);
-                      },
-                      style: ElevatedButton.styleFrom(
-                        minimumSize: const Size(75, 32),
-                        shadowColor: Colors.transparent,
-                        backgroundColor: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(100),
-                          side: const BorderSide(
+                    if (chat.type == 'make-offer')
+                      ElevatedButton(
+                        onPressed: () {
+                          CheckoutBottomSheet.showCheckoutBottomSheet(context);
+                        },
+                        style: ElevatedButton.styleFrom(
+                          minimumSize: const Size(75, 32),
+                          shadowColor: Colors.transparent,
+                          backgroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(100),
+                            side: const BorderSide(
+                              color: Colors.black,
+                            ),
+                          ),
+                        ),
+                        child: Text(
+                          'Buy Now',
+                          style: MainFonts.mainFonts.copyWith(
+                            fontSize: 12,
                             color: Colors.black,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                       ),
-                      child: Text(
-                        'Buy Now',
-                        style: MainFonts.mainFonts.copyWith(
-                          fontSize: 12,
-                          color: Colors.black,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ),
                   ],
                 ),
               ),

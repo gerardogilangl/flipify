@@ -32,7 +32,9 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
       length: 2,
       child: Scaffold(
         backgroundColor: MainColors.teal50,
-        appBar: const ChatDetailHeader(),
+        appBar: ChatDetailHeader(
+          chat: widget.chatDummies,
+        ),
         body: SingleChildScrollView(
           child: Container(
             padding: const EdgeInsets.all(16),
