@@ -47,6 +47,18 @@ class _AddProductPageState extends State<AddProductPage> {
           if (state is OpenCameraSuccess) {
             return CameraPickerPage(
               listPaths: state.listPaths,
+              onFinishedCapture: (results) {
+                for (var e in results) {
+                  setState(() {
+                    selectedFiles.add({
+                      'thumbnail': e.path.toString(),
+                      'file': File.fromUri(Uri.parse(e.path)),
+                      'type': 'photo',
+                    });
+                  });
+                }
+                addProductBloc.add(BackToInitial());
+              },
             );
           }
           if (state is OpenGallerySuccess) {

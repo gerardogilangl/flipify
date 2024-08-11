@@ -16,9 +16,11 @@ import 'package:video_thumbnail/video_thumbnail.dart' as vt;
 
 class CameraPickerPage extends StatefulWidget {
   final List<AssetEntity> listPaths;
+  final Function(List<XFile> results) onFinishedCapture;
   const CameraPickerPage({
     super.key,
     required this.listPaths,
+    required this.onFinishedCapture,
   });
 
   @override
@@ -140,7 +142,7 @@ class _CameraPickerPageState extends State<CameraPickerPage>
         ),
       ),
       body: availableCamera.isNotEmpty
-          ? Container(
+          ? SizedBox(
               width: MediaQuery.of(context).size.width,
               height: MediaQuery.of(context).size.height,
               child: Column(
@@ -197,17 +199,6 @@ class _CameraPickerPageState extends State<CameraPickerPage>
                           height: MediaQuery.of(context).size.height / 1.838,
                           child: CameraPreview(
                             cameraController,
-                            child: Row(
-                              children: capturedImages.map((img) {
-                                return Text(
-                                  img.toString(),
-                                  style: MainFonts.mainFonts.copyWith(
-                                    fontSize: 16,
-                                    color: Colors.white,
-                                  ),
-                                );
-                              }).toList(),
-                            ),
                           ),
                         );
                       }
@@ -221,7 +212,58 @@ class _CameraPickerPageState extends State<CameraPickerPage>
                     height: MediaQuery.of(context).size.height / 4,
                     color: Colors.black,
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
+                        Row(
+                          children: capturedImages.map((e) {
+                            return Stack(
+                              clipBehavior: Clip.none,
+                              children: [
+                                Container(
+                                  width: 48,
+                                  height: 48,
+                                  decoration: BoxDecoration(
+                                    color: MainColors.gray300,
+                                    borderRadius: BorderRadius.circular(8),
+                                    image: DecorationImage(
+                                      image: FileImage(
+                                        File.fromUri(
+                                          Uri.parse(e.path),
+                                        ),
+                                      ),
+                                      fit: BoxFit.cover,
+                                    ),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        offset: const Offset(0, 5),
+                                        color: Colors.black.withOpacity(.1),
+                                        blurRadius: 10,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Positioned(
+                                  top: -5,
+                                  right: -5,
+                                  child: Container(
+                                    width: 16,
+                                    height: 16,
+                                    decoration: const BoxDecoration(
+                                      shape: BoxShape.circle,
+                                      color: MainColors.gray300,
+                                    ),
+                                    child: const Icon(
+                                      Icons.close,
+                                      size: 7,
+                                      color: MainColors.gray50,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            );
+                          }).toList(),
+                        ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -300,17 +342,22 @@ class _CameraPickerPageState extends State<CameraPickerPage>
                                 ),
                               ),
                             ),
-                            Container(
-                              width: 48,
-                              height: 48,
-                              decoration: const BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: MainColors.gray600,
-                              ),
-                              child: const Center(
-                                child: Icon(
-                                  Icons.arrow_forward,
-                                  color: Colors.white,
+                            InkWell(
+                              onTap: () {
+                                widget.onFinishedCapture(capturedImages);
+                              },
+                              child: Container(
+                                width: 48,
+                                height: 48,
+                                decoration: const BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  color: MainColors.gray600,
+                                ),
+                                child: const Center(
+                                  child: Icon(
+                                    Icons.arrow_forward,
+                                    color: Colors.white,
+                                  ),
                                 ),
                               ),
                             ),
