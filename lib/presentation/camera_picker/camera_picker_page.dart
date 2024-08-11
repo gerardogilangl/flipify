@@ -25,6 +25,8 @@ class _CameraPickerPageState extends State<CameraPickerPage>
   List<XFile> capturedImages = [];
   late Future<void> _initializeControllerFuture;
 
+  bool isFlashMode = false;
+
   @override
   void initState() {
     super.initState();
@@ -47,7 +49,7 @@ class _CameraPickerPageState extends State<CameraPickerPage>
 
       if (cameras.isNotEmpty) {
         cameraController = CameraController(
-          cameras[0],
+          cameras.first,
           ResolutionPreset.medium,
           enableAudio: false,
           imageFormatGroup: ImageFormatGroup.jpeg,
@@ -76,8 +78,26 @@ class _CameraPickerPageState extends State<CameraPickerPage>
 
   void setFlashMode() {
     setState(() {
-      cameraController.setFlashMode(FlashMode.always);
+      if (!isFlashMode) {
+        cameraController.setFlashMode(FlashMode.always);
+        isFlashMode = true;
+      } else {
+        cameraController.setFlashMode(FlashMode.off);
+        isFlashMode = false;
+      }
     });
+  }
+
+  void switchCamera() {
+    if (availableCamera.isNotEmpty) {
+      setState(() {
+        if (cameraController.description == availableCamera.first) {
+          cameraController.setDescription(availableCamera.last);
+        } else {
+          cameraController.setDescription(availableCamera.first);
+        }
+      });
+    }
   }
 
   @override
@@ -137,14 +157,14 @@ class _CameraPickerPageState extends State<CameraPickerPage>
                             Container(
                               margin: const EdgeInsets.only(right: 16),
                               child: InkWell(
-                                onTap: () {},
+                                onTap: setFlashMode,
                                 child: SvgPicture.asset(
                                   'assets/icons/bolt.svg',
                                 ),
                               ),
                             ),
                             InkWell(
-                              onTap: () {},
+                              onTap: switchCamera,
                               child: const Icon(
                                 Icons.flip_camera_ios_sharp,
                                 color: Colors.white,
