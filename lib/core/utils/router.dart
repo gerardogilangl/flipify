@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:secondhand_ecommerce/data/entities/chat_dummies/chat_dummies.dart';
 import 'package:secondhand_ecommerce/presentation/add_delivery_address/pages/add_delivery_address_page.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/pages/add_product_page.dart';
 import 'package:secondhand_ecommerce/presentation/camera_picker/camera_picker_page.dart';
@@ -95,7 +96,11 @@ final GoRouter router = GoRouter(
         GoRoute(
           path: 'chat-detail',
           builder: (BuildContext context, GoRouterState state) {
-            return const ChatDetailPage();
+            var extra = state.extra as Map<String, dynamic>;
+            var chatDummies = extra['chat'] as ChatDummies;
+            return ChatDetailPage(
+              chatDummies: chatDummies,
+            );
           },
         ),
         GoRoute(

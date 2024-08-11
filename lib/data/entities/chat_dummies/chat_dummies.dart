@@ -10,6 +10,7 @@ class ChatDummies {
   final Color offerTextColor;
   final String time;
   final String productImage;
+  final String type;
 
   const ChatDummies({
     required this.profilePic,
@@ -20,6 +21,7 @@ class ChatDummies {
     required this.offerTextColor,
     required this.time,
     required this.productImage,
+    required this.type,
   });
 
   static List<ChatDummies> listChats() {
@@ -34,6 +36,7 @@ class ChatDummies {
         offerTextColor: MainColors.blue700,
         time: '15:17',
         productImage: 'assets/shop/racket.png',
+        type: 'make-offer',
       ),
       const ChatDummies(
         profilePic:
@@ -45,6 +48,7 @@ class ChatDummies {
         offerTextColor: MainColors.yellow700,
         time: '23/08/23',
         productImage: 'assets/shop/racket.png',
+        type: 'receive-offer',
       ),
     ];
   }

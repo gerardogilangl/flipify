@@ -24,7 +24,7 @@ class MainColors {
   static const neutral600 = Color(0xFF616161);
   static const borderGray = Color(0xFFD9D9D9);
   static const gray60 = Color(0xFFE0E0E0);
-  static const red500 = Color(0xFFFF2C20);
+  static const red500 = Color(0xFFF05252);
   static const red700 = Color(0xFFC81E1E);
   static const blue50 = Color(0xFFEBF5FF);
   static const blue100 = Color(0xFFE1EFFE);

@@ -21,7 +21,9 @@ class _ChatPageState extends State<ChatPage> {
         return ChatCardWidget(
           data: e,
           onTap: () {
-            context.push('/chat-detail');
+            context.push('/chat-detail', extra: {
+              'chat': e,
+            });
           },
         );
       }).toList()),

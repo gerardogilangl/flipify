@@ -246,17 +246,24 @@ class _CameraPickerPageState extends State<CameraPickerPage>
                                 Positioned(
                                   top: -5,
                                   right: -5,
-                                  child: Container(
-                                    width: 16,
-                                    height: 16,
-                                    decoration: const BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: MainColors.gray300,
-                                    ),
-                                    child: const Icon(
-                                      Icons.close,
-                                      size: 7,
-                                      color: MainColors.gray50,
+                                  child: InkWell(
+                                    onTap: () {
+                                      setState(() {
+                                        capturedImages.remove(e);
+                                      });
+                                    },
+                                    child: Container(
+                                      width: 16,
+                                      height: 16,
+                                      decoration: const BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: MainColors.gray300,
+                                      ),
+                                      child: const Icon(
+                                        Icons.close,
+                                        size: 7,
+                                        color: MainColors.gray50,
+                                      ),
                                     ),
                                   ),
                                 ),

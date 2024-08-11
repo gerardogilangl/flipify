@@ -1,0 +1,201 @@
+import 'package:flutter/material.dart';
+import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
+import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/chat_write_form_widget.dart';
+
+class ReceiveOfferBottomSheet extends StatefulWidget {
+  final int index;
+  final Function(int inndex) onTabChanged;
+  const ReceiveOfferBottomSheet({
+    super.key,
+    required this.index,
+    required this.onTabChanged,
+  });
+
+  @override
+  State<ReceiveOfferBottomSheet> createState() =>
+      _ReceiveOfferBottomSheetState();
+}
+
+class _ReceiveOfferBottomSheetState extends State<ReceiveOfferBottomSheet> {
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 100),
+      width: MediaQuery.of(context).size.width,
+      decoration: const BoxDecoration(
+        color: Colors.white,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TabBar(
+            onTap: widget.onTabChanged,
+            indicatorSize: TabBarIndicatorSize.tab,
+            indicatorColor: MainColors.green500,
+            dividerColor: MainColors.gray300,
+            unselectedLabelStyle: MainFonts.mainFonts.copyWith(
+              fontSize: 14,
+              fontWeight: FontWeight.w400,
+            ),
+            labelStyle: MainFonts.mainFonts.copyWith(
+                fontSize: 14, fontWeight: FontWeight.w700, color: Colors.black),
+            tabs: const [
+              Tab(
+                text: 'Chat',
+              ),
+              Tab(
+                text: 'Offer',
+              ),
+            ],
+          ),
+          if (widget.index == 0)
+            const ChatWriteFormWidget()
+          else
+            Container(
+              padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Container(
+                        margin: const EdgeInsets.only(right: 4),
+                        width: 48,
+                        height: 48,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(
+                            color: MainColors.gray500,
+                          ),
+                          image: const DecorationImage(
+                            image: AssetImage(
+                              'assets/shop/racket.png',
+                            ),
+                            fit: BoxFit.cover,
+                          ),
+                        ),
+                      ),
+                      Text(
+                        'Current price: ',
+                        style: MainFonts.mainFonts.copyWith(
+                          fontSize: 16,
+                          color: MainColors.gray500,
+                        ),
+                      ),
+                      Text(
+                        'Rp5.000.000',
+                        style: MainFonts.mainFonts.copyWith(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ],
+                  ),
+                  Container(
+                    margin: const EdgeInsets.only(
+                      top: 24,
+                      bottom: 4,
+                    ),
+                    child: Text(
+                      'Buyer’s offer',
+                      style: MainFonts.mainFonts.copyWith(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black,
+                      ),
+                    ),
+                  ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        'Rp',
+                        style: MainFonts.mainFonts.copyWith(
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.black,
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 4,
+                      ),
+                      Text(
+                        '4.950.000',
+                        style: MainFonts.mainFonts.copyWith(
+                          decoration: TextDecoration.underline,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(
+                    height: 4,
+                  ),
+                  Text(
+                    'Price difference: - Rp50.000',
+                    style: MainFonts.mainFonts.copyWith(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w300,
+                      color: MainColors.gray500,
+                    ),
+                  ),
+                  Container(
+                    margin: const EdgeInsets.symmetric(vertical: 16),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        ElevatedButton(
+                          onPressed: () {},
+                          style: ElevatedButton.styleFrom(
+                            minimumSize: Size(
+                                MediaQuery.of(context).size.width / 2.3, 48),
+                            backgroundColor: MainColors.red500,
+                            shadowColor: Colors.transparent,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                          child: Text(
+                            'Reject offer',
+                            style: MainFonts.mainFonts.copyWith(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                        ElevatedButton(
+                          onPressed: () {},
+                          style: ElevatedButton.styleFrom(
+                            minimumSize: Size(
+                                MediaQuery.of(context).size.width / 2.3, 48),
+                            backgroundColor: MainColors.primaryPurple,
+                            shadowColor: Colors.transparent,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                          ),
+                          child: Text(
+                            'Accept',
+                            style: MainFonts.mainFonts.copyWith(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
