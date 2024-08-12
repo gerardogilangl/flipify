@@ -11,8 +11,19 @@ class ProductDetailBloc extends Bloc<ProductDetailEvent, ProductDetailState> {
   ProductDetailBloc({
     required this.localDatasource,
   }) : super(ProductDetailInitial()) {
-    on<ProductDetailEvent>((event, emit) {
-      // TODO: implement event handler
-    });
+    on<OnChatSeller>(mapOnChatSellerToState);
+  }
+
+  void mapOnChatSellerToState(OnChatSeller event, emit) {
+    emit(OnChatSellerLoading());
+    try {
+      if (!localDatasource.loginDataIsEmpty) {
+        emit(OnChatSellerSuccess());
+      } else {
+        emit(const OnChatSellerFailure(message: 'User unauthenticated'));
+      }
+    } catch (e) {
+      emit(OnChatSellerFailure(message: e.toString()));
+    }
   }
 }

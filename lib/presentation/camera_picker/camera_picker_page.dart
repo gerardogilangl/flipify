@@ -215,160 +215,169 @@ class _CameraPickerPageState extends State<CameraPickerPage>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Row(
-                          children: capturedImages.map((e) {
-                            return Stack(
-                              clipBehavior: Clip.none,
-                              children: [
-                                Container(
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: capturedImages.map((e) {
+                              return Container(
+                                margin: const EdgeInsets.only(right: 16),
+                                child: Stack(
+                                  clipBehavior: Clip.none,
+                                  children: [
+                                    Container(
+                                      width: 48,
+                                      height: 48,
+                                      decoration: BoxDecoration(
+                                        color: MainColors.gray300,
+                                        borderRadius: BorderRadius.circular(8),
+                                        image: DecorationImage(
+                                          image: FileImage(
+                                            File.fromUri(
+                                              Uri.parse(e.path),
+                                            ),
+                                          ),
+                                          fit: BoxFit.cover,
+                                        ),
+                                        boxShadow: [
+                                          BoxShadow(
+                                            offset: const Offset(0, 5),
+                                            color: Colors.black.withOpacity(.1),
+                                            blurRadius: 10,
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                    Positioned(
+                                      top: -5,
+                                      right: -5,
+                                      child: InkWell(
+                                        onTap: () {
+                                          setState(() {
+                                            capturedImages.remove(e);
+                                          });
+                                        },
+                                        child: Container(
+                                          width: 16,
+                                          height: 16,
+                                          decoration: const BoxDecoration(
+                                            shape: BoxShape.circle,
+                                            color: MainColors.gray300,
+                                          ),
+                                          child: const Icon(
+                                            Icons.close,
+                                            size: 7,
+                                            color: MainColors.gray50,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            }).toList(),
+                          ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.only(bottom: 20),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              InkWell(
+                                onTap: () {
+                                  context
+                                      .read<AddProductBloc>()
+                                      .add(OpenGalleryEvent());
+                                },
+                                child: Container(
                                   width: 48,
                                   height: 48,
                                   decoration: BoxDecoration(
-                                    color: MainColors.gray300,
-                                    borderRadius: BorderRadius.circular(8),
-                                    image: DecorationImage(
-                                      image: FileImage(
-                                        File.fromUri(
-                                          Uri.parse(e.path),
-                                        ),
-                                      ),
-                                      fit: BoxFit.cover,
-                                    ),
-                                    boxShadow: [
-                                      BoxShadow(
-                                        offset: const Offset(0, 5),
-                                        color: Colors.black.withOpacity(.1),
-                                        blurRadius: 10,
-                                      ),
-                                    ],
+                                    borderRadius: BorderRadius.circular(9),
+                                    color: MainColors.gray600,
+                                    image: filesExtract.isNotEmpty
+                                        ? DecorationImage(
+                                            image: FileImage(File.fromUri(
+                                                Uri.parse(filesExtract
+                                                    .first['thumbnail']
+                                                    .toString()))),
+                                            fit: BoxFit.cover,
+                                          )
+                                        : null,
                                   ),
                                 ),
-                                Positioned(
-                                  top: -5,
-                                  right: -5,
-                                  child: InkWell(
-                                    onTap: () {
-                                      setState(() {
-                                        capturedImages.remove(e);
-                                      });
-                                    },
+                              ),
+                              Container(
+                                width: 70,
+                                height: 70,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  border: Border.all(
+                                    color: Colors.white,
+                                    width: 3,
+                                  ),
+                                ),
+                                child: InkWell(
+                                  onTap: () async {
+                                    if (!cameraController.value.isInitialized) {
+                                      debugPrint(
+                                          'camera is taking not initialized');
+                                    }
+
+                                    try {
+                                      if (cameraController
+                                          .value.isTakingPicture) {
+                                        log('camera is taking a picture');
+                                      } else {
+                                        await _initializeControllerFuture;
+                                        await cameraController
+                                            .takePicture()
+                                            .then((file) {
+                                          if (mounted) {
+                                            log(file.name.toString());
+                                            setState(() {
+                                              capturedImages.add(file);
+                                            });
+                                          }
+                                        });
+                                      }
+                                    } on CameraException catch (e) {
+                                      debugPrint(
+                                          'Error occured while taking picture: $e');
+                                    }
+                                  },
+                                  child: Center(
                                     child: Container(
-                                      width: 16,
-                                      height: 16,
+                                      width: 59,
+                                      height: 59,
                                       decoration: const BoxDecoration(
                                         shape: BoxShape.circle,
-                                        color: MainColors.gray300,
-                                      ),
-                                      child: const Icon(
-                                        Icons.close,
-                                        size: 7,
-                                        color: MainColors.gray50,
+                                        color: Colors.white,
                                       ),
                                     ),
                                   ),
                                 ),
-                              ],
-                            );
-                          }).toList(),
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            InkWell(
-                              onTap: () {
-                                context
-                                    .read<AddProductBloc>()
-                                    .add(OpenGalleryEvent());
-                              },
-                              child: Container(
-                                width: 48,
-                                height: 48,
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(9),
-                                  color: MainColors.gray600,
-                                  image: filesExtract.isNotEmpty
-                                      ? DecorationImage(
-                                          image: FileImage(File.fromUri(
-                                              Uri.parse(filesExtract
-                                                  .first['thumbnail']
-                                                  .toString()))),
-                                          fit: BoxFit.cover,
-                                        )
-                                      : null,
-                                ),
                               ),
-                            ),
-                            Container(
-                              width: 70,
-                              height: 70,
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: Colors.white,
-                                  width: 3,
-                                ),
-                              ),
-                              child: InkWell(
-                                onTap: () async {
-                                  if (!cameraController.value.isInitialized) {
-                                    debugPrint(
-                                        'camera is taking not initialized');
-                                  }
-
-                                  try {
-                                    if (cameraController
-                                        .value.isTakingPicture) {
-                                      log('camera is taking a picture');
-                                    } else {
-                                      await _initializeControllerFuture;
-                                      await cameraController
-                                          .takePicture()
-                                          .then((file) {
-                                        if (mounted) {
-                                          log(file.name.toString());
-                                          setState(() {
-                                            capturedImages.add(file);
-                                          });
-                                        }
-                                      });
-                                    }
-                                  } on CameraException catch (e) {
-                                    debugPrint(
-                                        'Error occured while taking picture: $e');
-                                  }
+                              InkWell(
+                                onTap: () {
+                                  widget.onFinishedCapture(capturedImages);
                                 },
-                                child: Center(
-                                  child: Container(
-                                    width: 59,
-                                    height: 59,
-                                    decoration: const BoxDecoration(
-                                      shape: BoxShape.circle,
+                                child: Container(
+                                  width: 48,
+                                  height: 48,
+                                  decoration: const BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: MainColors.gray600,
+                                  ),
+                                  child: const Center(
+                                    child: Icon(
+                                      Icons.arrow_forward,
                                       color: Colors.white,
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                            InkWell(
-                              onTap: () {
-                                widget.onFinishedCapture(capturedImages);
-                              },
-                              child: Container(
-                                width: 48,
-                                height: 48,
-                                decoration: const BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: MainColors.gray600,
-                                ),
-                                child: const Center(
-                                  child: Icon(
-                                    Icons.arrow_forward,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ],
                     ),

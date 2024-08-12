@@ -94,7 +94,9 @@ class _MyOrderPageState extends State<MyOrderPage> {
             return OrderCard(
               data: data,
               onTap: () {
-                context.push('/order-detail');
+                context.push('/order-detail', extra: {
+                  'order': data,
+                });
               },
             );
           },

@@ -6,3 +6,5 @@ class ProductDetailEvent extends Equatable {
   @override
   List<Object> get props => [];
 }
+
+class OnChatSeller extends ProductDetailEvent {}
