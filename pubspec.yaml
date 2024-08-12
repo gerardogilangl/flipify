@@ -44,6 +44,9 @@ dependencies:
   camera: ^0.11.0+2
   video_player: ^2.9.1
 
+  # Helper
+  currency_text_input_formatter: ^2.2.3
+
   # Remote
   http: ^1.0.0
 

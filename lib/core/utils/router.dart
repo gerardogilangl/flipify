@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/data/entities/chat_dummies/chat_dummies.dart';
 import 'package:secondhand_ecommerce/data/entities/order_dummies/order_dummies.dart';
 import 'package:secondhand_ecommerce/presentation/add_delivery_address/pages/add_delivery_address_page.dart';
+import 'package:secondhand_ecommerce/presentation/add_payment_method/pages/add_payment_method_page.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/pages/add_product_page.dart';
 import 'package:secondhand_ecommerce/presentation/camera_picker/camera_picker_page.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/pages/chat_detail_page.dart';
@@ -160,6 +161,12 @@ final GoRouter router = GoRouter(
           path: 'how-to-pay',
           builder: (BuildContext context, GoRouterState state) {
             return const HowToPayPage();
+          },
+        ),
+        GoRoute(
+          path: 'add-payment-method',
+          builder: (BuildContext context, GoRouterState state) {
+            return const AddPaymentMethodPage();
           },
         ),
       ],
