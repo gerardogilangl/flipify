@@ -48,3 +48,14 @@ class OpenCameraSuccess extends AddProductState {
         listPaths,
       ];
 }
+
+class CompleteGalleryEditVideo extends AddProductState {
+  final List<Map<String, dynamic>> selectedFile;
+
+  CompleteGalleryEditVideo({
+    required this.selectedFile,
+  });
+
+  @override
+  List<Object> get props => [selectedFile];
+}

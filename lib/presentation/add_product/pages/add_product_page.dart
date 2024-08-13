@@ -19,6 +19,7 @@ import 'package:secondhand_ecommerce/presentation/main_widgets/main_checkbox_wid
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_dropdown_form_field.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_form_field.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/switch_button_widget.dart';
+import 'package:video_trimmer/video_trimmer.dart';
 
 class AddProductPage extends StatefulWidget {
   const AddProductPage({super.key});
@@ -35,6 +36,8 @@ class _AddProductPageState extends State<AddProductPage> {
   bool isMeetup = false;
   String selectedInstant = '';
   List<Map<String, dynamic>> selectedFiles = [];
+
+  final Trimmer videoTrimmer = Trimmer();
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -42,8 +45,86 @@ class _AddProductPageState extends State<AddProductPage> {
       child: BlocConsumer<AddProductBloc, AddProductState>(
         listener: (context, state) {
           if (state is OpenGalleryFailure) {}
+          if (state is CompleteGalleryEditVideo) {
+            setState(() {
+              var video = state.selectedFile
+                  .where((e) => e['type'] == 'video')
+                  .firstOrNull;
+              if (video != null) {
+                videoTrimmer.loadVideo(
+                    videoFile:
+                        File.fromUri(Uri.parse(video['file'].uri.toString())));
+              }
+            });
+          }
         },
         builder: (context, state) {
+          if (state is CompleteGalleryEditVideo) {
+            return Scaffold(
+                backgroundColor: Colors.white,
+                appBar: AppBar(
+                  backgroundColor: Colors.white,
+                  surfaceTintColor: Colors.white,
+                  leading: const Icon(
+                    Icons.arrow_back_ios,
+                    size: 16,
+                    color: Colors.black,
+                  ),
+                  title: Text(
+                    'Edit video',
+                    style: MainFonts.mainFonts.copyWith(
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.black,
+                    ),
+                  ),
+                ),
+                body: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    children: [
+                      Container(
+                          width: MediaQuery.of(context).size.width,
+                          height: MediaQuery.of(context).size.height / 1.5,
+                          child: VideoViewer(trimmer: videoTrimmer)),
+                      TrimViewer(
+                        trimmer: videoTrimmer,
+                        viewerHeight: 50.0,
+                        viewerWidth: MediaQuery.of(context).size.width,
+                        maxVideoLength: const Duration(seconds: 10),
+                        onChangeStart: (value) {},
+                        onChangeEnd: (value) {},
+                        onChangePlaybackState: (value) {},
+                        editorProperties: TrimEditorProperties(
+                          borderPaintColor: Colors.green,
+                        ),
+                      ),
+                      const SizedBox(
+                        height: 16,
+                      ),
+                      ElevatedButton(
+                        onPressed: () {},
+                        style: ElevatedButton.styleFrom(
+                          minimumSize:
+                              Size(MediaQuery.of(context).size.width / 4, 50),
+                          backgroundColor: MainColors.primaryPurple,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(8),
+                          ),
+                        ),
+                        child: Text(
+                          'Upload Video',
+                          style: MainFonts.mainFonts.copyWith(
+                            fontSize: 16,
+                            color: Colors.white,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ));
+          }
           if (state is OpenCameraSuccess) {
             return CameraPickerPage(
               listPaths: state.listPaths,

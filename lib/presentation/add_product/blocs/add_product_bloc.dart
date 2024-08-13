@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -13,6 +15,8 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
     on<OpenCameraEvent>(mapOpenCameraEventToState);
 
     on<BackToInitial>(mapBackToInitialToState);
+
+    on<CompleteGalleryPicker>(mapCompleteGalleryPickerToState);
   }
 
   void mapOpenGalleryEventToState(OpenGalleryEvent event, emit) async {
@@ -73,5 +77,14 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
 
   void mapBackToInitialToState(BackToInitial event, emit) {
     emit(AddProductInitial());
+  }
+
+  void mapCompleteGalleryPickerToState(CompleteGalleryPicker event, emit) {
+    if (event.selectedPicture.where((e) => e['type'] == 'video').firstOrNull !=
+        null) {
+      emit(CompleteGalleryEditVideo(selectedFile: event.selectedPicture));
+    } else {
+      emit(AddProductInitial());
+    }
   }
 }

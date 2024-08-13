@@ -198,7 +198,9 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
                 children: [
                   ElevatedButton(
                     onPressed: () {
-                      context.read<AddProductBloc>().add(BackToInitial());
+                      context.read<AddProductBloc>().add(CompleteGalleryPicker(
+                            selectedPicture: widget.selectedFiles,
+                          ));
                     },
                     style: ElevatedButton.styleFrom(
                       backgroundColor: MainColors.primaryPurple,
