@@ -5,6 +5,7 @@ import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/data/entities/shop_filter_menu/shop_filter_menu_models.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_search_form_field.dart';
+import 'package:secondhand_ecommerce/presentation/shop/widgets/product_filter_bottom_sheet.dart';
 import 'package:secondhand_ecommerce/presentation/shop/widgets/shop_filter_menu.dart';
 
 class ShopHeader extends StatelessWidget implements PreferredSizeWidget {
@@ -76,7 +77,15 @@ class ShopHeader extends StatelessWidget implements PreferredSizeWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: ShopFilterMenuModels.fetchShopFilter().map((e) {
-                    return ShopFilterMenu(e: e);
+                    return ShopFilterMenu(
+                      e: e,
+                      onTap: () {
+                        if (e.title == 'Filter') {
+                          ProductFilterBottomSheet.showProductFilterBottomSheet(
+                              context);
+                        }
+                      },
+                    );
                   }).toList(),
                 ),
               ),

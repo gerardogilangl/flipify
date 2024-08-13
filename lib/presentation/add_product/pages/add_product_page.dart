@@ -12,6 +12,7 @@ import 'package:secondhand_ecommerce/presentation/add_product/widgets/add_produc
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/add_product_header.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/product_media_button.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/selected_image_card.dart';
+import 'package:secondhand_ecommerce/presentation/add_product/widgets/sub_category_bottom_sheet.dart';
 import 'package:secondhand_ecommerce/presentation/camera_picker/camera_picker_page.dart';
 import 'package:secondhand_ecommerce/presentation/gallery_picker/gallery_picker_page.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/attachment_action_sheet.dart';
@@ -36,6 +37,7 @@ class _AddProductPageState extends State<AddProductPage> {
   bool isMeetup = false;
   String selectedInstant = '';
   List<Map<String, dynamic>> selectedFiles = [];
+  ProductCondition? selectedProductCondition;
 
   final Trimmer videoTrimmer = Trimmer();
   @override
@@ -65,10 +67,15 @@ class _AddProductPageState extends State<AddProductPage> {
                 appBar: AppBar(
                   backgroundColor: Colors.white,
                   surfaceTintColor: Colors.white,
-                  leading: const Icon(
-                    Icons.arrow_back_ios,
-                    size: 16,
-                    color: Colors.black,
+                  leading: InkWell(
+                    onTap: () {
+                      context.read<AddProductBloc>().add(OpenGalleryEvent());
+                    },
+                    child: const Icon(
+                      Icons.arrow_back_ios,
+                      size: 16,
+                      color: Colors.black,
+                    ),
                   ),
                   title: Text(
                     'Edit video',
@@ -148,9 +155,12 @@ class _AddProductPageState extends State<AddProductPage> {
               selectedFiles: selectedFiles,
               onFileSelected: (Map<String, dynamic> file) {
                 setState(() {
-                  if (selectedFiles.where((e) => e == file).firstOrNull !=
+                  if (selectedFiles
+                          .where((e) => e['thumbnail'] == file['thumbnail'])
+                          .firstOrNull !=
                       null) {
-                    selectedFiles.removeWhere((e) => e == file);
+                    selectedFiles.removeWhere(
+                        (e) => e['thumbnail'] == file['thumbnail']);
                   } else {
                     selectedFiles.add(file);
                   }
@@ -227,11 +237,15 @@ class _AddProductPageState extends State<AddProductPage> {
                               ),
                             ),
                           ),
-                          const MainDropdownFormField(
+                          MainDropdownFormField(
                             title: '- Select category -',
+                            onTap: () {
+                              SubCategoryBottomSheet.showSubCategoryBottomSheet(
+                                  context);
+                            },
                           ),
                           Container(
-                            margin: const EdgeInsets.only(bottom: 8, top: 16),
+                            margin: const EdgeInsets.only(top: 16),
                             child: Text(
                               'Product Listing Title',
                               style: MainFonts.mainFonts.copyWith(
@@ -247,7 +261,7 @@ class _AddProductPageState extends State<AddProductPage> {
                             controller: TextEditingController(),
                           ),
                           Container(
-                            margin: const EdgeInsets.only(bottom: 8, top: 8),
+                            margin: const EdgeInsets.only(top: 8),
                             child: Text(
                               'Product Description',
                               style: MainFonts.mainFonts.copyWith(
@@ -290,19 +304,32 @@ class _AddProductPageState extends State<AddProductPage> {
                             runSpacing: 8,
                             children: ProductCondition.fetchProductCondition()
                                 .map((e) {
-                              return Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 16, vertical: 8),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: Colors.black),
-                                ),
-                                child: Text(
-                                  e.name,
-                                  style: MainFonts.mainFonts.copyWith(
-                                    fontSize: 12,
-                                    color: MainColors.gray700,
-                                    fontWeight: FontWeight.w500,
+                              return InkWell(
+                                onTap: () {
+                                  setState(() {
+                                    selectedProductCondition = e;
+                                  });
+                                },
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 16, vertical: 8),
+                                  decoration: BoxDecoration(
+                                    color: selectedProductCondition == e
+                                        ? MainColors.purple50
+                                        : Colors.white,
+                                    borderRadius: BorderRadius.circular(8),
+                                    border: Border.all(
+                                        color: selectedProductCondition == e
+                                            ? MainColors.purple700
+                                            : Colors.black),
+                                  ),
+                                  child: Text(
+                                    e.name,
+                                    style: MainFonts.mainFonts.copyWith(
+                                      fontSize: 12,
+                                      color: MainColors.gray700,
+                                      fontWeight: FontWeight.w500,
+                                    ),
                                   ),
                                 ),
                               );
@@ -503,8 +530,9 @@ class _AddProductPageState extends State<AddProductPage> {
                                 Container(
                                   margin:
                                       const EdgeInsets.symmetric(vertical: 8),
-                                  child: const MainDropdownFormField(
+                                  child: MainDropdownFormField(
                                     title: '- Choose brand of the item -',
+                                    onTap: () {},
                                   ),
                                 ),
                                 Text(
@@ -517,8 +545,9 @@ class _AddProductPageState extends State<AddProductPage> {
                                 Container(
                                   margin:
                                       const EdgeInsets.symmetric(vertical: 8),
-                                  child: const MainDropdownFormField(
+                                  child: MainDropdownFormField(
                                     title: '- Choose material -',
+                                    onTap: () {},
                                   ),
                                 ),
                                 Text(

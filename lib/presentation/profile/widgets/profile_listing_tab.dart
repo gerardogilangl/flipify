@@ -31,7 +31,10 @@ class ProfileListingTab extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: ShopFilterMenuModels.fetchShopFilter().map((e) {
-                return ShopFilterMenu(e: e);
+                return ShopFilterMenu(
+                  e: e,
+                  onTap: () {},
+                );
               }).toList(),
             ),
           ),

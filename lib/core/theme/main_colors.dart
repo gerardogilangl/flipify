@@ -37,6 +37,7 @@ class MainColors {
   static const teal50 = Color(0xFFEDFAFA);
   static const teal100 = Color(0xFFD5F5F6);
   static const teal700 = Color(0xFF036672);
+  static const purple50 = Color(0xFFF6F5FF);
   static const purple500 = Color(0xFF9061F9);
   static const purple600 = Color(0xFF7E3AF2);
   static const purple700 = Color(0xFF6C2BD9);

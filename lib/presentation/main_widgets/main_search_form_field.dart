@@ -3,13 +3,15 @@ import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 
 class MainSearchFormField extends StatelessWidget {
-  const MainSearchFormField({super.key});
+  final bool? marginHorizontal;
+  const MainSearchFormField({super.key, this.marginHorizontal});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      margin: const EdgeInsets.symmetric(horizontal: 16),
+      margin:
+          EdgeInsets.symmetric(horizontal: marginHorizontal != null ? 0 : 16),
       width: MediaQuery.of(context).size.width - 32,
       height: 40,
       decoration: BoxDecoration(
