@@ -19,6 +19,7 @@ import 'package:secondhand_ecommerce/presentation/add_product/widgets/video_trim
 import 'package:secondhand_ecommerce/presentation/camera_picker/camera_picker_page.dart';
 import 'package:secondhand_ecommerce/presentation/gallery_picker/gallery_picker_page.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/attachment_action_sheet.dart';
+import 'package:secondhand_ecommerce/presentation/main_widgets/loading_dialog.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_checkbox_widget.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_dropdown_form_field.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_form_field.dart';
@@ -49,10 +50,15 @@ class _AddProductPageState extends State<AddProductPage> {
       create: (context) => addProductBloc,
       child: BlocConsumer<AddProductBloc, AddProductState>(
         listener: (context, state) {
-          print(state);
           if (state is OpenGalleryFailure) {}
-          if (state is CompleteGalleryEditVideo) {}
+          if (state is CompleteGalleryEditVideoLoading) {
+            LoadingDialog.showLoadingDialog(context);
+          }
+          if (state is CompleteGalleryEditVideo) {
+            context.pop();
+          }
           if (state is GalleryPickerFinished) {
+            context.pop();
             setState(() {
               selectedFiles = state.selectedFiles;
             });

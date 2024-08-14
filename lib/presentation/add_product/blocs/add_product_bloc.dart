@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:bloc/bloc.dart';
+import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:photo_manager/photo_manager.dart';
@@ -79,13 +80,19 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
     emit(AddProductInitial());
   }
 
-  void mapCompleteGalleryPickerToState(CompleteGalleryPicker event, emit) {
-    emit(AddProductInitial());
+  void mapCompleteGalleryPickerToState(
+      CompleteGalleryPicker event, emit) async {
+    emit(CompleteGalleryEditVideoLoading());
     if (event.selectedPicture
             .where((e) => e['type'] == 'video' && e['uploaded'] == false)
             .firstOrNull !=
         null) {
-      print('kesini');
+      await Future.delayed(const Duration(seconds: 1));
+
+      for (var e in event.selectedPicture) {
+        print(e);
+      }
+
       emit(CompleteGalleryEditVideo(
           selectedFile: event.selectedPicture,
           file: Uri.parse(event.selectedPicture
@@ -94,7 +101,6 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
               .path
               .toString())));
     } else {
-      print('kesini 1');
       emit(GalleryPickerFinished(selectedFiles: event.selectedPicture));
       emit(AddProductInitial());
     }

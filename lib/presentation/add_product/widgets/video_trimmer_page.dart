@@ -133,13 +133,15 @@ class _VideoTrimmerPageState extends State<VideoTrimmerPage> {
                           onSave: (val) {
                             print(val);
                             if (val != null) {
-                              selectedFiles.firstWhere((e) =>
-                                  e['file'].path.toString() ==
-                                  widget.file.toString())['uploaded'] = true;
-                              selectedFiles.firstWhere((e) =>
-                                      e['file'].path.toString() ==
-                                      widget.file.toString())['file'] =
-                                  File.fromUri(Uri.parse(val.toString()));
+                              setState(() {
+                                selectedFiles.firstWhere((e) =>
+                                    e['file'].path.toString() ==
+                                    widget.file.toString())['uploaded'] = true;
+                                selectedFiles.firstWhere((e) =>
+                                        e['file'].path.toString() ==
+                                        widget.file.toString())['file'] =
+                                    File.fromUri(Uri.parse(val.toString()));
+                              });
 
                               context.read<AddProductBloc>().add(
                                   CompleteGalleryPicker(

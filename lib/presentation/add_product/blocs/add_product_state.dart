@@ -49,6 +49,8 @@ class OpenCameraSuccess extends AddProductState {
       ];
 }
 
+class CompleteGalleryEditVideoLoading extends AddProductState {}
+
 class CompleteGalleryEditVideo extends AddProductState {
   final List<Map<String, dynamic>> selectedFile;
   final Uri file;
