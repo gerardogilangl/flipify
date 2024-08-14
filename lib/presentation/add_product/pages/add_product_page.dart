@@ -10,6 +10,7 @@ import 'package:secondhand_ecommerce/data/entities/product_condition/product_con
 import 'package:secondhand_ecommerce/presentation/add_product/blocs/add_product_bloc.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/add_product_bottom_navbar.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/add_product_header.dart';
+import 'package:secondhand_ecommerce/presentation/add_product/widgets/product_condition_information_bottom_sheet.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/product_media_button.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/selected_image_card.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/sub_category_bottom_sheet.dart';
@@ -291,9 +292,16 @@ class _AddProductPageState extends State<AddProductPage> {
                                 ),
                                 Container(
                                   margin: const EdgeInsets.only(left: 8),
-                                  child: const Icon(
-                                    Icons.info_outline,
-                                    size: 20,
+                                  child: InkWell(
+                                    onTap: () {
+                                      ProductConditionInformationBottomSheet
+                                          .showProductConditionInformationBottomSheet(
+                                              context);
+                                    },
+                                    child: const Icon(
+                                      Icons.info_outline,
+                                      size: 20,
+                                    ),
                                   ),
                                 ),
                               ],
