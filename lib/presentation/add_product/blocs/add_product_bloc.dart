@@ -80,10 +80,22 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
   }
 
   void mapCompleteGalleryPickerToState(CompleteGalleryPicker event, emit) {
-    if (event.selectedPicture.where((e) => e['type'] == 'video').firstOrNull !=
+    emit(AddProductInitial());
+    if (event.selectedPicture
+            .where((e) => e['type'] == 'video' && e['uploaded'] == false)
+            .firstOrNull !=
         null) {
-      emit(CompleteGalleryEditVideo(selectedFile: event.selectedPicture));
+      print('kesini');
+      emit(CompleteGalleryEditVideo(
+          selectedFile: event.selectedPicture,
+          file: Uri.parse(event.selectedPicture
+              .where((e) => e['type'] == 'video' && e['uploaded'] == false)
+              .first['file']
+              .path
+              .toString())));
     } else {
+      print('kesini 1');
+      emit(GalleryPickerFinished(selectedFiles: event.selectedPicture));
       emit(AddProductInitial());
     }
   }

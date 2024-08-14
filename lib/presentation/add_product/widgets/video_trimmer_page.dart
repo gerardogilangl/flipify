@@ -9,9 +9,11 @@ import 'package:video_trimmer/video_trimmer.dart';
 
 class VideoTrimmerPage extends StatefulWidget {
   final Uri file;
+  final List<Map<String, dynamic>> selectedFiles;
   const VideoTrimmerPage({
     super.key,
     required this.file,
+    required this.selectedFiles,
   });
 
   @override
@@ -24,10 +26,13 @@ class _VideoTrimmerPageState extends State<VideoTrimmerPage> {
   double endValue = 0;
   bool isPlaying = false;
 
+  List<Map<String, dynamic>> selectedFiles = [];
+
   @override
   void initState() {
     super.initState();
     setState(() {
+      initSelectedVideo();
       videoTrimmer.loadVideo(videoFile: File.fromUri(widget.file));
     });
   }
@@ -112,7 +117,38 @@ class _VideoTrimmerPageState extends State<VideoTrimmerPage> {
                 height: 16,
               ),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  print(widget.file.path);
+                  setState(() {
+                    var check = selectedFiles
+                        .where((e) =>
+                            e['file'].path.toString() ==
+                            widget.file.path.toString())
+                        .firstOrNull;
+
+                    if (check != null) {
+                      videoTrimmer.saveTrimmedVideo(
+                          startValue: startValue,
+                          endValue: endValue,
+                          onSave: (val) {
+                            print(val);
+                            if (val != null) {
+                              selectedFiles.firstWhere((e) =>
+                                  e['file'].path.toString() ==
+                                  widget.file.toString())['uploaded'] = true;
+                              selectedFiles.firstWhere((e) =>
+                                      e['file'].path.toString() ==
+                                      widget.file.toString())['file'] =
+                                  File.fromUri(Uri.parse(val.toString()));
+
+                              context.read<AddProductBloc>().add(
+                                  CompleteGalleryPicker(
+                                      selectedPicture: selectedFiles));
+                            }
+                          });
+                    }
+                  });
+                },
                 style: ElevatedButton.styleFrom(
                   minimumSize: Size(MediaQuery.of(context).size.width / 4, 50),
                   backgroundColor: MainColors.primaryPurple,
@@ -132,5 +168,13 @@ class _VideoTrimmerPageState extends State<VideoTrimmerPage> {
             ],
           ),
         ));
+  }
+
+  void initSelectedVideo() {
+    setState(() {
+      for (var e in widget.selectedFiles) {
+        selectedFiles.add(e);
+      }
+    });
   }
 }

@@ -51,11 +51,24 @@ class OpenCameraSuccess extends AddProductState {
 
 class CompleteGalleryEditVideo extends AddProductState {
   final List<Map<String, dynamic>> selectedFile;
+  final Uri file;
 
   CompleteGalleryEditVideo({
     required this.selectedFile,
+    required this.file,
   });
 
   @override
   List<Object> get props => [selectedFile];
+}
+
+class GalleryPickerFinished extends AddProductState {
+  List<Map<String, dynamic>> selectedFiles;
+
+  GalleryPickerFinished({
+    required this.selectedFiles,
+  });
+
+  @override
+  List<Object> get props => [selectedFiles];
 }

@@ -28,6 +28,7 @@ class GalleryPickerPage extends StatefulWidget {
 class _GalleryPickerPageState extends State<GalleryPickerPage> {
   List<File?> files = [];
   List<Map<String, dynamic>> filesExtract = [];
+  List<Map<String, dynamic>> selectedFiles = [];
 
   @override
   void initState() {
@@ -104,7 +105,14 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
                   children: filesExtract.map((e) {
                     return InkWell(
                       onTap: () {
-                        widget.onFileSelected(e);
+                        setState(() {
+                          if (selectedFiles.contains(e)) {
+                            selectedFiles.removeWhere(
+                                (data) => data['thumbnail'] == e['thumbnail']);
+                          } else {
+                            selectedFiles.add(e);
+                          }
+                        });
                       },
                       child: Container(
                         width: 115,
@@ -127,7 +135,7 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
                               height: 24,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
-                                color: widget.selectedFiles
+                                color: selectedFiles
                                             .where((elems) =>
                                                 elems['thumbnail'] ==
                                                 e['thumbnail'])
@@ -139,7 +147,7 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
                                   color: MainColors.primaryPurple,
                                 ),
                               ),
-                              child: widget.selectedFiles
+                              child: selectedFiles
                                           .where((elems) =>
                                               elems['thumbnail'] ==
                                               e['thumbnail'])
@@ -147,8 +155,7 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
                                       null
                                   ? Center(
                                       child: Text(
-                                        (widget.selectedFiles.indexOf(widget
-                                                    .selectedFiles
+                                        (selectedFiles.indexOf(selectedFiles
                                                     .where((elems) =>
                                                         elems['thumbnail'] ==
                                                         e['thumbnail'])
@@ -199,7 +206,7 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
                   ElevatedButton(
                     onPressed: () {
                       context.read<AddProductBloc>().add(CompleteGalleryPicker(
-                            selectedPicture: widget.selectedFiles,
+                            selectedPicture: selectedFiles,
                           ));
                     },
                     style: ElevatedButton.styleFrom(
@@ -210,7 +217,7 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
                       ),
                     ),
                     child: Text(
-                      'Next (${widget.selectedFiles.length})',
+                      'Next (${selectedFiles.length})',
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -255,6 +262,7 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
                 'thumbnail': path,
                 'file': d,
                 'type': 'video',
+                'uploaded': false,
               });
             });
           });
@@ -264,10 +272,17 @@ class _GalleryPickerPageState extends State<GalleryPickerPage> {
               'thumbnail': d.uri.toString(),
               'file': d,
               'type': 'photo',
+              'uploaded': true,
             });
           });
         }
       }
+    }
+
+    for (var e in widget.selectedFiles) {
+      setState(() {
+        selectedFiles.add(e);
+      });
     }
   }
 }

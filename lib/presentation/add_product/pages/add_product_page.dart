@@ -49,18 +49,21 @@ class _AddProductPageState extends State<AddProductPage> {
       create: (context) => addProductBloc,
       child: BlocConsumer<AddProductBloc, AddProductState>(
         listener: (context, state) {
+          print(state);
           if (state is OpenGalleryFailure) {}
           if (state is CompleteGalleryEditVideo) {}
+          if (state is GalleryPickerFinished) {
+            setState(() {
+              selectedFiles = state.selectedFiles;
+            });
+          }
         },
         builder: (context, state) {
           if (state is CompleteGalleryEditVideo) {
             return VideoTrimmerPage(
-                file: Uri.parse(
-              state.selectedFile
-                  .where((e) => e['type'] == 'video')
-                  .firstOrNull!['file']
-                  .path,
-            ));
+              file: state.file,
+              selectedFiles: state.selectedFile,
+            );
           }
           if (state is OpenCameraSuccess) {
             return CameraPickerPage(
@@ -72,6 +75,7 @@ class _AddProductPageState extends State<AddProductPage> {
                       'thumbnail': e.path.toString(),
                       'file': File.fromUri(Uri.parse(e.path)),
                       'type': 'photo',
+                      'uploaded': true,
                     });
                   });
                 }
