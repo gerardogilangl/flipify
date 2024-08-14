@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/accept_offer_bottom_sheet.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/chat_write_form_widget.dart';
 
 class ReceiveOfferBottomSheet extends StatefulWidget {
@@ -122,13 +123,25 @@ class _ReceiveOfferBottomSheetState extends State<ReceiveOfferBottomSheet> {
                       const SizedBox(
                         width: 4,
                       ),
-                      Text(
-                        '4.950.000',
-                        style: MainFonts.mainFonts.copyWith(
-                          decoration: TextDecoration.underline,
-                          fontSize: 24,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.black,
+                      IntrinsicWidth(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(
+                              '4.950.000',
+                              style: MainFonts.mainFonts.copyWith(
+                                fontSize: 24,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.black,
+                              ),
+                            ),
+                            Container(
+                              margin: const EdgeInsets.only(top: 6),
+                              height: 1,
+                              color: Colors.black,
+                            ),
+                          ],
                         ),
                       ),
                     ],
@@ -170,7 +183,10 @@ class _ReceiveOfferBottomSheetState extends State<ReceiveOfferBottomSheet> {
                           ),
                         ),
                         ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            AcceptOfferBottomSheet.showAcceptOfferBottomSheet(
+                                context);
+                          },
                           style: ElevatedButton.styleFrom(
                             minimumSize: Size(
                                 MediaQuery.of(context).size.width / 2.3, 48),

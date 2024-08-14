@@ -89,10 +89,6 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
         null) {
       await Future.delayed(const Duration(seconds: 1));
 
-      for (var e in event.selectedPicture) {
-        print(e);
-      }
-
       emit(CompleteGalleryEditVideo(
           selectedFile: event.selectedPicture,
           file: Uri.parse(event.selectedPicture
