@@ -2,22 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 
-class BrandBottomSheet {
-  static void showBrandBottomSheet(BuildContext context) {
-    List<String> listBrand = [
-      'Adidas',
-      'Asics',
-      'Bancroft',
-      'Dunlop',
-      'Head',
-      'Nike',
-      'Prince',
-      'Tecnifibre',
-      'Under Armour',
-      'Volki',
-      'Wilson',
-      'Yonex',
-    ];
+class MoreDetailBottomSheet {
+  static void showMoreDetailBottomSheet(
+    BuildContext context, {
+    required String title,
+    required List<String> list,
+  }) {
     showModalBottomSheet(
         context: context,
         backgroundColor: Colors.white,
@@ -48,7 +38,7 @@ class BrandBottomSheet {
                       ),
                     ),
                     Text(
-                      'Brands',
+                      title,
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -60,7 +50,7 @@ class BrandBottomSheet {
                     ),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: listBrand.map((e) {
+                      children: list.map((e) {
                         return Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
