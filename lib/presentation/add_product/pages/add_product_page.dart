@@ -10,6 +10,7 @@ import 'package:secondhand_ecommerce/data/entities/product_condition/product_con
 import 'package:secondhand_ecommerce/presentation/add_product/blocs/add_product_bloc.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/add_product_bottom_navbar.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/add_product_header.dart';
+import 'package:secondhand_ecommerce/presentation/add_product/widgets/brand_bottom_sheet.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/product_condition_information_bottom_sheet.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/product_media_button.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/selected_image_card.dart';
@@ -540,7 +541,10 @@ class _AddProductPageState extends State<AddProductPage> {
                                       const EdgeInsets.symmetric(vertical: 8),
                                   child: MainDropdownFormField(
                                     title: '- Choose brand of the item -',
-                                    onTap: () {},
+                                    onTap: () {
+                                      BrandBottomSheet.showBrandBottomSheet(
+                                          context);
+                                    },
                                   ),
                                 ),
                                 Text(
