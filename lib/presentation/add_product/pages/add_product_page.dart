@@ -15,6 +15,7 @@ import 'package:secondhand_ecommerce/presentation/add_product/widgets/product_co
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/product_media_button.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/selected_image_card.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/sub_category_bottom_sheet.dart';
+import 'package:secondhand_ecommerce/presentation/add_product/widgets/video_trimmer_page.dart';
 import 'package:secondhand_ecommerce/presentation/camera_picker/camera_picker_page.dart';
 import 'package:secondhand_ecommerce/presentation/gallery_picker/gallery_picker_page.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/attachment_action_sheet.dart';
@@ -38,10 +39,10 @@ class _AddProductPageState extends State<AddProductPage> {
   bool isMailDelivery = false;
   bool isMeetup = false;
   String selectedInstant = '';
+
   List<Map<String, dynamic>> selectedFiles = [];
   ProductCondition? selectedProductCondition;
 
-  final Trimmer videoTrimmer = Trimmer();
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
@@ -49,90 +50,17 @@ class _AddProductPageState extends State<AddProductPage> {
       child: BlocConsumer<AddProductBloc, AddProductState>(
         listener: (context, state) {
           if (state is OpenGalleryFailure) {}
-          if (state is CompleteGalleryEditVideo) {
-            setState(() {
-              var video = state.selectedFile
-                  .where((e) => e['type'] == 'video')
-                  .firstOrNull;
-              if (video != null) {
-                videoTrimmer.loadVideo(
-                    videoFile:
-                        File.fromUri(Uri.parse(video['file'].uri.toString())));
-              }
-            });
-          }
+          if (state is CompleteGalleryEditVideo) {}
         },
         builder: (context, state) {
           if (state is CompleteGalleryEditVideo) {
-            return Scaffold(
-                backgroundColor: Colors.white,
-                appBar: AppBar(
-                  backgroundColor: Colors.white,
-                  surfaceTintColor: Colors.white,
-                  leading: InkWell(
-                    onTap: () {
-                      context.read<AddProductBloc>().add(OpenGalleryEvent());
-                    },
-                    child: const Icon(
-                      Icons.arrow_back_ios,
-                      size: 16,
-                      color: Colors.black,
-                    ),
-                  ),
-                  title: Text(
-                    'Edit video',
-                    style: MainFonts.mainFonts.copyWith(
-                      fontSize: 20,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.black,
-                    ),
-                  ),
-                ),
-                body: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: Column(
-                    children: [
-                      Container(
-                          width: MediaQuery.of(context).size.width,
-                          height: MediaQuery.of(context).size.height / 1.5,
-                          child: VideoViewer(trimmer: videoTrimmer)),
-                      TrimViewer(
-                        trimmer: videoTrimmer,
-                        viewerHeight: 50.0,
-                        viewerWidth: MediaQuery.of(context).size.width,
-                        maxVideoLength: const Duration(seconds: 10),
-                        onChangeStart: (value) {},
-                        onChangeEnd: (value) {},
-                        onChangePlaybackState: (value) {},
-                        editorProperties: TrimEditorProperties(
-                          borderPaintColor: Colors.green,
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 16,
-                      ),
-                      ElevatedButton(
-                        onPressed: () {},
-                        style: ElevatedButton.styleFrom(
-                          minimumSize:
-                              Size(MediaQuery.of(context).size.width / 4, 50),
-                          backgroundColor: MainColors.primaryPurple,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                        ),
-                        child: Text(
-                          'Upload Video',
-                          style: MainFonts.mainFonts.copyWith(
-                            fontSize: 16,
-                            color: Colors.white,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ));
+            return VideoTrimmerPage(
+                file: Uri.parse(
+              state.selectedFile
+                  .where((e) => e['type'] == 'video')
+                  .firstOrNull!['file']
+                  .path,
+            ));
           }
           if (state is OpenCameraSuccess) {
             return CameraPickerPage(
