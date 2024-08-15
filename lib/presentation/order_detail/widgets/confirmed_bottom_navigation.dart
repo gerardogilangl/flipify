@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/presentation/order_detail/widgets/input_tracking_number_bottom_sheet.dart';
 
 class ConfirmedBottomNavigation extends StatelessWidget {
   const ConfirmedBottomNavigation({super.key});
@@ -30,7 +31,9 @@ class ConfirmedBottomNavigation extends StatelessWidget {
           ),
           child: ElevatedButton(
             onPressed: () {
-              context.push('/how-to-pay');
+              // context.push('/how-to-pay');
+              InputTrackingNumberBottomSheet.showInputTrackingNumberBottomSheet(
+                  context);
             },
             style: ElevatedButton.styleFrom(
               minimumSize: Size(MediaQuery.of(context).size.width, 50),
