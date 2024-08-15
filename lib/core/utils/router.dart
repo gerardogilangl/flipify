@@ -19,6 +19,7 @@ import 'package:secondhand_ecommerce/presentation/my_order/pages/my_order_page.d
 import 'package:secondhand_ecommerce/presentation/new_order/pages/new_order_page.dart';
 import 'package:secondhand_ecommerce/presentation/on_boarding/pages/onboarding_page.dart';
 import 'package:secondhand_ecommerce/presentation/order_detail/pages/order_detail_page.dart';
+import 'package:secondhand_ecommerce/presentation/payment_method/pages/payment_method_page.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/pages/product_detail_page.dart';
 import 'package:secondhand_ecommerce/presentation/setting/pages/setting_page.dart';
 import 'package:secondhand_ecommerce/presentation/shop/pages/shop_page.dart';
@@ -167,6 +168,12 @@ final GoRouter router = GoRouter(
           path: 'add-payment-method',
           builder: (BuildContext context, GoRouterState state) {
             return const AddPaymentMethodPage();
+          },
+        ),
+        GoRoute(
+          path: 'payment-method',
+          builder: (BuildContext context, GoRouterState state) {
+            return const PaymentMethodPage();
           },
         ),
       ],
