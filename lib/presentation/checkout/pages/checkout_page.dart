@@ -318,7 +318,9 @@ class _CheckoutPageState extends State<CheckoutPage> {
                     height: 16,
                   ),
                   ElevatedButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      context.push('/how-to-pay');
+                    },
                     style: ElevatedButton.styleFrom(
                       minimumSize: Size(MediaQuery.of(context).size.width, 48),
                       backgroundColor: MainColors.primaryPurple,
