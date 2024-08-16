@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/presentation/withdrawl/widgets/amount_information_bottom_sheet.dart';
 import 'package:secondhand_ecommerce/presentation/withdrawl/widgets/withdrawl_bottom_navigation_widget.dart';
 
 class WithdrawlPage extends StatefulWidget {
@@ -246,10 +247,18 @@ class _WithdrawlPageState extends State<WithdrawlPage> {
                                   const SizedBox(
                                     width: 4,
                                   ),
-                                  const Icon(
-                                    Icons.info_outline,
-                                    size: 14,
-                                    color: MainColors.gray500,
+                                  InkWell(
+                                    onTap: () {
+                                      AmountInformationBottomSheet
+                                          .showAmountInformationBottomSheet(
+                                              context,
+                                              title: 'Transfer fee');
+                                    },
+                                    child: const Icon(
+                                      Icons.info_outline,
+                                      size: 14,
+                                      color: MainColors.gray500,
+                                    ),
                                   ),
                                 ],
                               ),
@@ -282,10 +291,18 @@ class _WithdrawlPageState extends State<WithdrawlPage> {
                                   const SizedBox(
                                     width: 4,
                                   ),
-                                  const Icon(
-                                    Icons.info_outline,
-                                    size: 14,
-                                    color: MainColors.gray500,
+                                  InkWell(
+                                    onTap: () {
+                                      AmountInformationBottomSheet
+                                          .showAmountInformationBottomSheet(
+                                              context,
+                                              title: 'Platform fee');
+                                    },
+                                    child: const Icon(
+                                      Icons.info_outline,
+                                      size: 14,
+                                      color: MainColors.gray500,
+                                    ),
                                   ),
                                 ],
                               ),

@@ -27,6 +27,7 @@ import 'package:secondhand_ecommerce/presentation/signin/pages/signin_page.dart'
 import 'package:secondhand_ecommerce/presentation/signup/pages/signup_page.dart';
 import 'package:secondhand_ecommerce/presentation/wishlist/pages/wishlist_page.dart';
 import 'package:secondhand_ecommerce/presentation/withdrawl/pages/withdrawl_page.dart';
+import 'package:secondhand_ecommerce/presentation/withdrawl_confirmation/pages/withdrawl_confirmation_page.dart';
 
 final GoRouter router = GoRouter(
   routes: <RouteBase>[
@@ -174,6 +175,12 @@ final GoRouter router = GoRouter(
           path: 'payment-method',
           builder: (BuildContext context, GoRouterState state) {
             return const PaymentMethodPage();
+          },
+        ),
+        GoRoute(
+          path: 'withdrawl-confirmation',
+          builder: (BuildContext context, GoRouterState state) {
+            return const WithdrawlConfirmationPage();
           },
         ),
       ],

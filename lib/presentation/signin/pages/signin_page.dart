@@ -86,7 +86,11 @@ class _SigninPageState extends State<SigninPage> {
                           username: emailController.text));
                     },
                   ),
-                  const DontHaveAccountText(),
+                  DontHaveAccountText(
+                    onTap: () {
+                      context.push('/sign-up');
+                    },
+                  ),
                 ],
               ),
             ),
