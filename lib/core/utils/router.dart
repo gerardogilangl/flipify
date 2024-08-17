@@ -28,6 +28,7 @@ import 'package:secondhand_ecommerce/presentation/signup/pages/signup_page.dart'
 import 'package:secondhand_ecommerce/presentation/wishlist/pages/wishlist_page.dart';
 import 'package:secondhand_ecommerce/presentation/withdrawl/pages/withdrawl_page.dart';
 import 'package:secondhand_ecommerce/presentation/withdrawl_confirmation/pages/withdrawl_confirmation_page.dart';
+import 'package:secondhand_ecommerce/presentation/withdrawl_progress/pages/withdrawl_progress_page.dart';
 
 final GoRouter router = GoRouter(
   routes: <RouteBase>[
@@ -181,6 +182,12 @@ final GoRouter router = GoRouter(
           path: 'withdrawl-confirmation',
           builder: (BuildContext context, GoRouterState state) {
             return const WithdrawlConfirmationPage();
+          },
+        ),
+        GoRoute(
+          path: 'withdrawl-progress',
+          builder: (BuildContext context, GoRouterState state) {
+            return const WithdrawlProgressPage();
           },
         ),
       ],

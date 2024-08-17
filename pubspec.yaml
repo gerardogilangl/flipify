@@ -81,6 +81,7 @@ flutter:
     - assets/bottomnav/
     - assets/wishlist/
     - assets/payment/
+    - assets/vector/
 
   fonts:
     - family: Inter

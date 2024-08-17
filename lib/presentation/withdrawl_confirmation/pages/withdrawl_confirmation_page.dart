@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_submit_button.dart';
@@ -102,7 +103,9 @@ class _WithdrawlConfirmationPageState extends State<WithdrawlConfirmationPage> {
             child: MainSubmitButton(
               isEnabled: true,
               title: 'Confirm',
-              onPressed: () {},
+              onPressed: () {
+                context.push('/withdrawl-progress');
+              },
             ),
           ),
         ],
