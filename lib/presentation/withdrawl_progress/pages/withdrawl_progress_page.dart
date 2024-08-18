@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_submit_button.dart';
@@ -211,7 +212,9 @@ class _WithdrawlProgressPageState extends State<WithdrawlProgressPage> {
             MainSubmitButton(
               isEnabled: true,
               title: 'Back to my earnings',
-              onPressed: () {},
+              onPressed: () {
+                context.pushReplacement('/my-earnings');
+              },
             ),
           ],
         ),

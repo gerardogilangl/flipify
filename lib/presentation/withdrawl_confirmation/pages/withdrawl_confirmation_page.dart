@@ -104,7 +104,7 @@ class _WithdrawlConfirmationPageState extends State<WithdrawlConfirmationPage> {
               isEnabled: true,
               title: 'Confirm',
               onPressed: () {
-                context.push('/withdrawl-progress');
+                context.pushReplacement('/withdrawl-progress');
               },
             ),
           ),

@@ -30,19 +30,54 @@ class ChatCardWidget extends StatelessWidget {
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        margin: const EdgeInsets.only(right: 8),
-                        width: 48,
+                      SizedBox(
                         height: 48,
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: MainColors.gray300,
-                          image: DecorationImage(
-                            image: NetworkImage(
-                              data.profilePic,
+                        child: Stack(
+                          children: [
+                            Container(
+                              margin: const EdgeInsets.only(right: 8),
+                              width: 48,
+                              height: 48,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: data.isBlocked
+                                    ? Border.all(
+                                        color: MainColors.red700,
+                                      )
+                                    : null,
+                                color: MainColors.gray300,
+                                image: DecorationImage(
+                                  image: NetworkImage(
+                                    data.profilePic,
+                                  ),
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
                             ),
-                            fit: BoxFit.cover,
-                          ),
+                            if (data.isBlocked)
+                              Column(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 4,
+                                      vertical: 2,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: MainColors.red700,
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                    child: Text(
+                                      'Blocked',
+                                      style: MainFonts.mainFonts.copyWith(
+                                          fontSize: 10,
+                                          fontWeight: FontWeight.w700,
+                                          color: Colors.white),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                          ],
                         ),
                       ),
                       Column(
@@ -55,10 +90,14 @@ class ChatCardWidget extends StatelessWidget {
                               fontWeight: FontWeight.w500,
                             ),
                           ),
-                          Text(
-                            data.chat,
-                            style: MainFonts.mainFonts.copyWith(
-                              fontSize: 16,
+                          Container(
+                            width: MediaQuery.of(context).size.width / 1.8,
+                            child: Text(
+                              data.chat,
+                              overflow: TextOverflow.ellipsis,
+                              style: MainFonts.mainFonts.copyWith(
+                                fontSize: 16,
+                              ),
                             ),
                           ),
                           Container(

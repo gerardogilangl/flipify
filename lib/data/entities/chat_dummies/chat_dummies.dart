@@ -11,6 +11,7 @@ class ChatDummies {
   final String time;
   final String productImage;
   final String type;
+  final bool isBlocked;
 
   const ChatDummies({
     required this.profilePic,
@@ -22,6 +23,7 @@ class ChatDummies {
     required this.time,
     required this.productImage,
     required this.type,
+    required this.isBlocked,
   });
 
   static List<ChatDummies> listChats() {
@@ -37,6 +39,7 @@ class ChatDummies {
         time: '15:17',
         productImage: 'assets/shop/racket.png',
         type: 'make-offer',
+        isBlocked: false,
       ),
       const ChatDummies(
         profilePic:
@@ -49,6 +52,33 @@ class ChatDummies {
         time: '23/08/23',
         productImage: 'assets/shop/racket.png',
         type: 'receive-offer',
+        isBlocked: false,
+      ),
+      const ChatDummies(
+        profilePic:
+            'https://images.unsplash.com/photo-1471864167314-e5f7e37e404c?q=80&w=3270&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+        name: 'Jhon',
+        chat: 'can you send more picture in details',
+        offer: 'Rp4.000.000',
+        backgroundOffer: MainColors.red50,
+        offerTextColor: MainColors.red700,
+        time: '23/08/23',
+        productImage: 'assets/shop/racket.png',
+        type: 'receive-offer',
+        isBlocked: false,
+      ),
+      const ChatDummies(
+        profilePic:
+            'https://images.unsplash.com/photo-1471864167314-e5f7e37e404c?q=80&w=3270&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+        name: 'Chris',
+        chat: 'can you send more picture in details',
+        offer: 'Rp4.000.000',
+        backgroundOffer: MainColors.red50,
+        offerTextColor: MainColors.red700,
+        time: '23/08/23',
+        productImage: 'assets/shop/racket.png',
+        type: 'receive-offer',
+        isBlocked: true,
       ),
     ];
   }

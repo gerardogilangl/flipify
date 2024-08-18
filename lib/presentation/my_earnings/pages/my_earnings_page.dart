@@ -29,13 +29,13 @@ class _MyEarningsPageState extends State<MyEarningsPage> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              EarningAmountText(),
-              WithdrawlButton(),
-              SeeOrderWidget(),
+              const EarningAmountText(),
+              const WithdrawlButton(),
+              const SeeOrderWidget(),
               const SizedBox(
                 height: 50,
               ),
-              EarningHistoryTitleText(),
+              const EarningHistoryTitleText(),
               const SizedBox(
                 height: 8,
               ),

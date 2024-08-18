@@ -31,7 +31,7 @@ class WithdrawlBottomNavigationWidget extends StatelessWidget {
         children: [
           ElevatedButton(
             onPressed: () {
-              context.push('/withdrawl-confirmation');
+              context.pushReplacement('/withdrawl-confirmation');
             },
             style: ElevatedButton.styleFrom(
               minimumSize: Size(MediaQuery.of(context).size.width, 45),

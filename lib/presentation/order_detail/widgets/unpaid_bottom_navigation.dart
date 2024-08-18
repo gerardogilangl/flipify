@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/presentation/order_detail/widgets/cancel_bottom_sheet.dart';
 
 class UnpaidBottomNavigation extends StatelessWidget {
   const UnpaidBottomNavigation({super.key});
@@ -32,7 +33,10 @@ class UnpaidBottomNavigation extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  print('ini');
+                  CancelBottomSheet.showCancelBottomSheet(context);
+                },
                 style: ElevatedButton.styleFrom(
                   minimumSize:
                       Size(MediaQuery.of(context).size.width / 2.3, 50),
