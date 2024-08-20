@@ -1,7 +1,15 @@
 class ApiClients {
   static String baseUrl = 'https://seco.shuttleapp.rs';
   static String apiBaseUrl = '$baseUrl/api';
-  static String productUrl = '$apiBaseUrl/products';
+  static String userUrl = '$apiBaseUrl/user';
+  static String productsUrl = '$apiBaseUrl/products';
+  static String productUrl = '$userUrl/product';
+  static String uploadUrl = '$apiBaseUrl/upload';
+  static String productImageUrl({required String id}) {
+    return '$uploadUrl/$id/product_image_file';
+  }
+
+  static String newProductUrl = '$productUrl/new';
   static String authUrl = '$apiBaseUrl/auth';
   static String registerUrl = '$authUrl/register';
   static String loginUrl = '$authUrl/login';

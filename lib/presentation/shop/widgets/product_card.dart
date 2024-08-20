@@ -4,13 +4,16 @@ import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/data/entities/product_dummies/product_dummies.dart';
+import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/presentation/shop/widgets/product_condition_indicator.dart';
 
 class ProductCard extends StatelessWidget {
-  final ProductDummies product;
+  final ProductDummies? product;
+  final ProductData? productData;
   const ProductCard({
     super.key,
-    required this.product,
+    this.product,
+    this.productData,
   });
 
   @override
@@ -43,7 +46,9 @@ class ProductCard extends StatelessWidget {
                     topLeft: Radius.circular(8), topRight: Radius.circular(8)),
                 image: DecorationImage(
                   image: NetworkImage(
-                    product.image,
+                    product != null
+                        ? product!.image
+                        : 'https://images.tokopedia.net/img/cache/700/VqbcmM/2023/11/7/8effe035-c2e0-4785-8f60-60079ff785ab.jpg',
                   ),
                   fit: BoxFit.cover,
                 ),
@@ -67,9 +72,10 @@ class ProductCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ProductConditionIndicator(product: product),
+                  if (product != null)
+                    ProductConditionIndicator(product: product!),
                   Text(
-                    product.title,
+                    product != null ? product!.title : productData!.title,
                     maxLines: 2,
                     style: MainFonts.mainFonts.copyWith(
                       fontSize: 20,
@@ -79,7 +85,9 @@ class ProductCard extends StatelessWidget {
                   Container(
                     margin: const EdgeInsets.symmetric(vertical: 4),
                     child: Text(
-                      product.price,
+                      product != null
+                          ? product!.price
+                          : 'Rp${productData!.price}',
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -97,7 +105,7 @@ class ProductCard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        product.location,
+                        product != null ? product!.location : "Jakarta",
                         style: MainFonts.mainFonts.copyWith(
                           fontSize: 14,
                           color: MainColors.gray600,

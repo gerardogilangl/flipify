@@ -3,7 +3,11 @@ import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 
 class AddProductBottomNavbar extends StatelessWidget {
-  const AddProductBottomNavbar({super.key});
+  final Function() onCreateTap;
+  const AddProductBottomNavbar({
+    super.key,
+    required this.onCreateTap,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +54,7 @@ class AddProductBottomNavbar extends StatelessWidget {
             ),
           ),
           ElevatedButton(
-            onPressed: () {},
+            onPressed: onCreateTap,
             style: ElevatedButton.styleFrom(
               backgroundColor: MainColors.primaryPurple,
               surfaceTintColor: Colors.white,

@@ -12,21 +12,27 @@ class ProductCondition {
   static List<ProductCondition> fetchProductCondition() {
     return [
       const ProductCondition(
-          code: '', name: 'Brand-new', description: 'Fresh out the box ✨'),
+          code: 'BrandNew',
+          name: 'Brand-new',
+          description: 'Fresh out the box ✨'),
       const ProductCondition(
-          code: '',
+          code: 'MintCondition',
           name: 'Mint condition',
           description: 'Practically pristine'),
       const ProductCondition(
-          code: '',
+          code: 'LikeNew',
           name: 'Like-new',
           description: 'Barely used, almost perfect'),
       const ProductCondition(
-          code: '', name: 'Excellent', description: 'Top-notch quality'),
+          code: 'Excellent',
+          name: 'Excellent',
+          description: 'Top-notch quality'),
       const ProductCondition(
-          code: '', name: 'Good', description: 'Well-loved, shows minor wear'),
+          code: 'Good',
+          name: 'Good',
+          description: 'Well-loved, shows minor wear'),
       const ProductCondition(
-          code: '',
+          code: 'Fair',
           name: 'Fair',
           description: 'Shows its age, with some blemishes'),
     ];

@@ -25,12 +25,17 @@ class FetchShopResourcesFailure extends ShopState {
 class FetchShopResourcesSuccess extends ShopState {
   final LoginModels? login;
   final String location;
+  final ProductModels products;
 
   const FetchShopResourcesSuccess({
     required this.login,
     required this.location,
+    required this.products,
   });
 
   @override
-  List<Object> get props => [];
+  List<Object> get props => [
+        products,
+        location,
+      ];
 }

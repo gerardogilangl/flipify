@@ -74,3 +74,17 @@ class GalleryPickerFinished extends AddProductState {
   @override
   List<Object> get props => [selectedFiles];
 }
+
+class SubmitNewProductLoading extends AddProductState {}
+
+class SubmitNewProductFailure extends AddProductState {
+  final String message;
+  SubmitNewProductFailure({
+    required this.message,
+  });
+
+  @override
+  List<Object> get props => [message];
+}
+
+class SubmitNewProductSuccess extends AddProductState {}

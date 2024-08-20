@@ -5,11 +5,13 @@ import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 class MainDropdownFormField extends StatefulWidget {
   final String title;
   final Function() onTap;
+  final TextEditingController controller;
 
   const MainDropdownFormField({
     super.key,
     required this.title,
     required this.onTap,
+    required this.controller,
   });
 
   @override
@@ -20,6 +22,7 @@ class _MainDropdownFormFieldState extends State<MainDropdownFormField> {
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      controller: widget.controller,
       readOnly: true,
       onTap: widget.onTap,
       decoration: InputDecoration(

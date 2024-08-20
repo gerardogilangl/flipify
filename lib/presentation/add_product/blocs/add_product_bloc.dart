@@ -5,11 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:photo_manager/photo_manager.dart';
+import 'package:secondhand_ecommerce/data/datasource/product_remote_datasource.dart';
+import 'package:secondhand_ecommerce/injection/injection_container.dart';
 
 part 'add_product_event.dart';
 part 'add_product_state.dart';
 
 class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
+  var productRemoteDatasource = sl<ProductRemoteDatasource>();
   AddProductBloc() : super(AddProductInitial()) {
     on<OpenGalleryEvent>(mapOpenGalleryEventToState);
 
@@ -18,6 +21,8 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
     on<BackToInitial>(mapBackToInitialToState);
 
     on<CompleteGalleryPicker>(mapCompleteGalleryPickerToState);
+
+    on<SubmitNewProduct>(mapSubmitNewProductToState);
   }
 
   void mapOpenGalleryEventToState(OpenGalleryEvent event, emit) async {
@@ -99,6 +104,37 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
     } else {
       emit(GalleryPickerFinished(selectedFiles: event.selectedPicture));
       emit(AddProductInitial());
+    }
+  }
+
+  void mapSubmitNewProductToState(SubmitNewProduct event, emit) async {
+    emit(SubmitNewProductLoading());
+    try {
+      final response = await productRemoteDatasource.createProduct(
+        title: event.title,
+        category: event.category,
+        description: event.description,
+        price: event.price,
+        dimensionWidth: event.dimensionWidth,
+        dimensionHeight: event.dimensionHeight,
+        dimensionLength: event.dimensionLength,
+        dimensionWeight: event.dimensionWeight,
+        brand: event.brand,
+        material: event.material,
+        condition: event.condition,
+      );
+
+      if (response['id'] != null) {
+        for (var e in event.file) {
+          await productRemoteDatasource.uploadImage(
+              id: response['id'].toString(), file: e['file'] as File);
+        }
+      }
+
+      emit(SubmitNewProductSuccess());
+    } catch (e) {
+      print(e);
+      emit(SubmitNewProductFailure(message: e.toString()));
     }
   }
 }

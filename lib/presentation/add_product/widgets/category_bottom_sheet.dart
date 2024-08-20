@@ -8,6 +8,7 @@ class CategoryBottomSheet {
   static void showSubCategoryBottomSheet(
     BuildContext context, {
     required String subcategory,
+    required Function(String val) onSelected,
   }) {
     List<String> listCategory = [
       'Racket',
@@ -49,7 +50,8 @@ class CategoryBottomSheet {
                         onTap: () {
                           context.pop();
                           SubCategoryBottomSheet.showSubCategoryBottomSheet(
-                              context);
+                              context,
+                              onCategorySelected: onSelected);
                         },
                         child: Container(
                           margin: const EdgeInsets.only(right: 5),
@@ -90,6 +92,7 @@ class CategoryBottomSheet {
                     children: listCategory.map((e) {
                       return GestureDetector(
                         onTap: () {
+                          onSelected(e);
                           state(() {
                             selectedCategory = e;
                           });

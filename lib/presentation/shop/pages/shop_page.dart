@@ -85,9 +85,9 @@ class _ShopPageState extends State<ShopPage> {
                           crossAxisAlignment: WrapCrossAlignment.start,
                           spacing: 16,
                           runSpacing: 16,
-                          children: ProductDummies.productList().map((e) {
+                          children: state.products.products.map((e) {
                             return ProductCard(
-                              product: e,
+                              productData: e,
                             );
                           }).toList(),
                         ),

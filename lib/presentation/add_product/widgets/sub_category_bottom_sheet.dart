@@ -7,7 +7,10 @@ import 'package:secondhand_ecommerce/presentation/add_product/widgets/category_b
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_search_form_field.dart';
 
 class SubCategoryBottomSheet {
-  static void showSubCategoryBottomSheet(BuildContext context) {
+  static void showSubCategoryBottomSheet(
+    BuildContext context, {
+    required Function(String val) onCategorySelected,
+  }) {
     List<String> listSubcategory = [
       'Apparel',
       'Accessories',
@@ -59,8 +62,10 @@ class SubCategoryBottomSheet {
                             context.pop();
 
                             CategoryBottomSheet.showSubCategoryBottomSheet(
-                                context,
-                                subcategory: selecteSubCategory);
+                              context,
+                              subcategory: selecteSubCategory,
+                              onSelected: onCategorySelected,
+                            );
                           },
                           child: Column(
                             children: [
