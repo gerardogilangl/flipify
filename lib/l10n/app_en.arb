@@ -66,5 +66,21 @@
     "myProfileText": "My Profile",
     "allListingText": "All Listing",
     "availableText": "Available",
-    "soldText": "Sold"
+    "soldText": "Sold",
+    "memberSinceText": "Member since",
+    "listingText": "Listing",
+    "newOrderText": "New Order",
+    "transactionText": "Transaction",
+    "myEarningText": "My Earnings",
+    "myOrderText": "My Orders",
+    "settingText": "Settings",
+    "editProfileText": "Edit Profile",
+    "myAddressListText": "My Address List",
+    "notificationText": "Notifications",
+    "changePasswordText": "Change Password",
+    "blockedText": "Blocked",
+    "requestAccountDeletionText": "Request account deletion",
+    "helpCenterText": "Help Center",
+    "ourCustomerServiceText": "Our Customer Service",
+    "signoutText": "Sign Out"
 }

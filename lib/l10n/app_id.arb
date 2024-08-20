@@ -66,5 +66,21 @@
     "myProfileText": "Profil Saya",
     "allListingText": "Semua Daftar",
     "availableText": "Tersedia",
-    "soldText": "Terjual"
+    "soldText": "Terjual",
+    "memberSinceText": "Anggota sejak",
+    "listingText": "Daftar",
+    "newOrderText": "Pesanan Baru",
+    "transactionText": "Transaksi",
+    "myEarningText": "Penghasilan saya",
+    "myOrderText": "Pesanan Saya",
+    "settingText": "Pengaturan",
+    "editProfileText": "Edit Profil",
+    "myAddressListText": "Daftar Alamat Saya",
+    "notificationText": "Pemberitahuan",
+    "changePasswordText": "Ubah Kata Sandi",
+    "blockedText": "Diblokir",
+    "requestAccountDeletionText": "Minta penghapusan akun",
+    "helpCenterText": "Pusat Bantuan",
+    "ourCustomerServiceText": "Layanan Pelanggan kami",
+    "signoutText": "Keluar"
 }
