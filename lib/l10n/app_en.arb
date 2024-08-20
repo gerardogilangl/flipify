@@ -59,5 +59,12 @@
     "dealMethod": "Deal method",
     "dealMethodDescription": "Choose deal method that you preferred.",
     "saveToDraftText": "Save to draft",
-    "uploadProductText": "Upload Product"
+    "uploadProductText": "Upload Product",
+    "allText": "All",
+    "fromSellerText": "From Seller",
+    "fromBuyerText": "From Buyer",
+    "myProfileText": "My Profile",
+    "allListingText": "All Listing",
+    "availableText": "Available",
+    "soldText": "Sold"
 }

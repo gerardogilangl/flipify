@@ -59,5 +59,12 @@
     "dealMethodText": "Deal method",
     "dealMethodDescription": "Pilih metode kesepakatan yang Anda sukai.",
     "saveToDraftText": "Simpan ke draf",
-    "uploadProductText": "Unggah Produk"
+    "uploadProductText": "Unggah Produk",
+    "allText": "Semua",
+    "fromSellerText": "Dari Penjual",
+    "fromBuyerText": "Dari Pembeli",
+    "myProfileText": "Profil Saya",
+    "allListingText": "Semua Daftar",
+    "availableText": "Tersedia",
+    "soldText": "Terjual"
 }
