@@ -52,7 +52,7 @@ class ProductDataImplAdapter extends TypeAdapter<_$ProductDataImpl> {
     };
     return _$ProductDataImpl(
       id: fields[0] as int,
-      category: fields[1] as String,
+      categoryId: fields[1] as String?,
       title: fields[2] as String,
       description: fields[3] as String,
       price: fields[4] as String,
@@ -66,18 +66,20 @@ class ProductDataImplAdapter extends TypeAdapter<_$ProductDataImpl> {
       sku: fields[12] as String,
       tags: (fields[13] as List).cast<String>(),
       condition: fields[14] as String,
-      createdAt: fields[15] as String,
+      seller: fields[15] as ProductSeller,
+      createdAt: fields[16] as String,
+      images: (fields[17] as List).cast<ProductImage>(),
     );
   }
 
   @override
   void write(BinaryWriter writer, _$ProductDataImpl obj) {
     writer
-      ..writeByte(16)
+      ..writeByte(18)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
-      ..write(obj.category)
+      ..write(obj.categoryId)
       ..writeByte(2)
       ..write(obj.title)
       ..writeByte(3)
@@ -103,9 +105,13 @@ class ProductDataImplAdapter extends TypeAdapter<_$ProductDataImpl> {
       ..writeByte(14)
       ..write(obj.condition)
       ..writeByte(15)
+      ..write(obj.seller)
+      ..writeByte(16)
       ..write(obj.createdAt)
       ..writeByte(13)
-      ..write(obj.tags);
+      ..write(obj.tags)
+      ..writeByte(17)
+      ..write(obj.images);
   }
 
   @override
@@ -115,6 +121,86 @@ class ProductDataImplAdapter extends TypeAdapter<_$ProductDataImpl> {
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is ProductDataImplAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class ProductImageImplAdapter extends TypeAdapter<_$ProductImageImpl> {
+  @override
+  final int typeId = 3;
+
+  @override
+  _$ProductImageImpl read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return _$ProductImageImpl(
+      id: fields[0] as int,
+      image: fields[2] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, _$ProductImageImpl obj) {
+    writer
+      ..writeByte(2)
+      ..writeByte(0)
+      ..write(obj.id)
+      ..writeByte(2)
+      ..write(obj.image);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProductImageImplAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
+
+class ProductSellerImplAdapter extends TypeAdapter<_$ProductSellerImpl> {
+  @override
+  final int typeId = 4;
+
+  @override
+  _$ProductSellerImpl read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return _$ProductSellerImpl(
+      sellerPid: fields[0] as String,
+      firstName: fields[1] as String,
+      lastName: fields[2] as String,
+      joinedDate: fields[3] as String,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, _$ProductSellerImpl obj) {
+    writer
+      ..writeByte(4)
+      ..writeByte(0)
+      ..write(obj.sellerPid)
+      ..writeByte(1)
+      ..write(obj.firstName)
+      ..writeByte(2)
+      ..write(obj.lastName)
+      ..writeByte(3)
+      ..write(obj.joinedDate);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProductSellerImplAdapter &&
           runtimeType == other.runtimeType &&
           typeId == other.typeId;
 }
@@ -138,7 +224,7 @@ Map<String, dynamic> _$$ProductModelsImplToJson(_$ProductModelsImpl instance) =>
 _$ProductDataImpl _$$ProductDataImplFromJson(Map<String, dynamic> json) =>
     _$ProductDataImpl(
       id: (json['id'] as num).toInt(),
-      category: json['category'] as String,
+      categoryId: json['category_id'] as String?,
       title: json['title'] as String,
       description: json['description'] as String,
       price: json['price'] as String,
@@ -152,13 +238,17 @@ _$ProductDataImpl _$$ProductDataImplFromJson(Map<String, dynamic> json) =>
       sku: json['sku'] as String,
       tags: (json['tags'] as List<dynamic>).map((e) => e as String).toList(),
       condition: json['condition'] as String,
+      seller: ProductSeller.fromJson(json['seller'] as Map<String, dynamic>),
       createdAt: json['created_at'] as String,
+      images: (json['images'] as List<dynamic>)
+          .map((e) => ProductImage.fromJson(e as Map<String, dynamic>))
+          .toList(),
     );
 
 Map<String, dynamic> _$$ProductDataImplToJson(_$ProductDataImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
-      'category': instance.category,
+      'category_id': instance.categoryId,
       'title': instance.title,
       'description': instance.description,
       'price': instance.price,
@@ -172,5 +262,35 @@ Map<String, dynamic> _$$ProductDataImplToJson(_$ProductDataImpl instance) =>
       'sku': instance.sku,
       'tags': instance.tags,
       'condition': instance.condition,
+      'seller': instance.seller,
       'created_at': instance.createdAt,
+      'images': instance.images,
+    };
+
+_$ProductImageImpl _$$ProductImageImplFromJson(Map<String, dynamic> json) =>
+    _$ProductImageImpl(
+      id: (json['id'] as num).toInt(),
+      image: json['image'] as String,
+    );
+
+Map<String, dynamic> _$$ProductImageImplToJson(_$ProductImageImpl instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'image': instance.image,
+    };
+
+_$ProductSellerImpl _$$ProductSellerImplFromJson(Map<String, dynamic> json) =>
+    _$ProductSellerImpl(
+      sellerPid: json['pid'] as String,
+      firstName: json['first_name'] as String,
+      lastName: json['last_name'] as String,
+      joinedDate: json['joined_date'] as String,
+    );
+
+Map<String, dynamic> _$$ProductSellerImplToJson(_$ProductSellerImpl instance) =>
+    <String, dynamic>{
+      'pid': instance.sellerPid,
+      'first_name': instance.firstName,
+      'last_name': instance.lastName,
+      'joined_date': instance.joinedDate,
     };

@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/product_detail_section_item.dart';
 
 class ProductDetailSection extends StatelessWidget {
-  const ProductDetailSection({super.key});
+  final ProductData product;
+  const ProductDetailSection({
+    super.key,
+    required this.product,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -25,27 +30,28 @@ class ProductDetailSection extends StatelessWidget {
           ),
           ProductDetailSectionItem(
             title: 'Category',
-            value: 'Racket',
+            value: product.categoryId ?? '-',
           ),
           ProductDetailSectionItem(
             title: 'Size (W x L x H)',
-            value: '30 x 60 x 3 cm',
+            value:
+                '${product.dimensionWidth} x ${product.dimensionLength} x ${product.dimensionHeight} cm',
           ),
           ProductDetailSectionItem(
             title: 'Weight',
-            value: '2 kg',
+            value: '${product.dimensionWeight} kg',
           ),
           ProductDetailSectionItem(
             title: 'Brand',
-            value: 'Wilson',
+            value: product.brand,
           ),
           ProductDetailSectionItem(
             title: 'Material',
-            value: 'Polycarbonate',
+            value: product.material,
           ),
           ProductDetailSectionItem(
             title: 'Stock',
-            value: '1',
+            value: product.sku,
           ),
         ],
       ),

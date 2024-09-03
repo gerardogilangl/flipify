@@ -14,6 +14,7 @@ import 'package:secondhand_ecommerce/presentation/signup/widgets/signup_appbar.d
 
 import 'package:secondhand_ecommerce/presentation/signup/widgets/signup_terms_text.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_form_field.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SignupPage extends StatefulWidget {
   const SignupPage({super.key});
@@ -52,7 +53,6 @@ class _SignupPageState extends State<SignupPage> {
       create: (context) => signupBloc,
       child: BlocConsumer<SignupBloc, SignupState>(
         listener: (context, state) {
-          print(state);
           if (state is SignupRequestSigninSuccess) {
             context.push('/shop-now');
           }
@@ -70,22 +70,22 @@ class _SignupPageState extends State<SignupPage> {
                   Column(
                     children: [
                       MainFormfieldWidget(
-                        label: 'First Name',
+                        label: AppLocalizations.of(context)!.firstNameText,
                         type: TextInputType.name,
                         controller: firstNameController,
                       ),
                       MainFormfieldWidget(
-                        label: 'Last Name',
+                        label: AppLocalizations.of(context)!.lastNameText,
                         type: TextInputType.name,
                         controller: lastNameController,
                       ),
                       MainFormfieldWidget(
-                        label: 'Email',
+                        label: AppLocalizations.of(context)!.emailText,
                         type: TextInputType.name,
                         controller: emailController,
                       ),
                       MainFormfieldWidget(
-                        label: 'Password',
+                        label: AppLocalizations.of(context)!.passwordText,
                         onChanged: (val) {
                           is8charChecker(val);
                           isContainsEmailNameChecker(val);
@@ -119,20 +119,23 @@ class _SignupPageState extends State<SignupPage> {
                         Column(
                           children: [
                             PasswordValidIndicator(
-                              title: 'Must be at least 8 characters',
+                              title: AppLocalizations.of(context)!
+                                  .mustBe8CharacterText,
                               isValid: isPassword8Char,
                             ),
                             PasswordValidIndicator(
-                              title:
-                                  'Can not include your name or email address',
+                              title: AppLocalizations.of(context)!
+                                  .cannotIncludeNameEmailText,
                               isValid: isNotIncludeNameEmail,
                             ),
                             PasswordValidIndicator(
-                              title: 'Must have at least one symbol or number',
+                              title: AppLocalizations.of(context)!
+                                  .mustIncludeSymbolNumberText,
                               isValid: isContainSymbolNumber,
                             ),
                             PasswordValidIndicator(
-                              title: 'Can not contain spaces',
+                              title: AppLocalizations.of(context)!
+                                  .cannotContainSpaceText,
                               isValid: isNotContainSpace,
                             ),
                           ],
@@ -152,7 +155,7 @@ class _SignupPageState extends State<SignupPage> {
                             emailController.text.isNotEmpty &&
                             passwordController.text.isNotEmpty &&
                             isPasswordStrong,
-                        title: 'Agree and continue',
+                        title: AppLocalizations.of(context)!.agreeContinueText,
                         onPressed: () {
                           signupBloc.add(RequestSignup(
                             firstName: firstNameController.text,
@@ -171,14 +174,16 @@ class _SignupPageState extends State<SignupPage> {
                           child: Center(
                             child: RichText(
                               text: TextSpan(
-                                text: 'Have an account? ',
+                                text: AppLocalizations.of(context)!
+                                    .haveAccountQuestionText,
                                 style: MainFonts.mainFonts.copyWith(
                                   fontSize: 14,
                                   color: Colors.black,
                                 ),
                                 children: <TextSpan>[
                                   TextSpan(
-                                      text: 'Login',
+                                      text: AppLocalizations.of(context)!
+                                          .loginText,
                                       style: MainFonts.mainFonts.copyWith(
                                         fontSize: 12,
                                         color: MainColors.primaryPurple,

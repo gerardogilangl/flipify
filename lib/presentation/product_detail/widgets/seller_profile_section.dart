@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:injectable/injectable.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/seller_profile_card.dart';
 
 class SellerProfileSection extends StatelessWidget {
-  const SellerProfileSection({super.key});
+  final ProductData? product;
+  const SellerProfileSection({
+    super.key,
+    this.product,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +29,9 @@ class SellerProfileSection extends StatelessWidget {
               ),
             ),
           ),
-          const SellerProfileCard(),
+          SellerProfileCard(
+            product: product,
+          ),
         ],
       ),
     );

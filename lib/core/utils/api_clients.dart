@@ -1,5 +1,6 @@
 class ApiClients {
   static String baseUrl = 'https://seco.shuttleapp.rs';
+  static String mediaUrl = '$baseUrl/media';
   static String apiBaseUrl = '$baseUrl/api';
   static String userUrl = '$apiBaseUrl/user';
   static String productsUrl = '$apiBaseUrl/products';

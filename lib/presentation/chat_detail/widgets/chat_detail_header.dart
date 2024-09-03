@@ -3,13 +3,16 @@ import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/data/entities/chat_dummies/chat_dummies.dart';
+import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/checkout_bottom_sheet.dart';
 
 class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
   final ChatDummies chat;
+  final ProductData? product;
   const ChatDetailHeader({
     super.key,
     required this.chat,
+    this.product,
   });
 
   @override
@@ -53,7 +56,9 @@ class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'Ben',
+                product != null
+                    ? '${product!.seller.firstName} ${product!.seller.lastName}'
+                    : 'Ben',
                 style: MainFonts.mainFonts.copyWith(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
@@ -120,16 +125,19 @@ class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
                           ),
                         ),
                         Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Product name',
+                              product != null ? product!.title : 'Product name',
                               style: MainFonts.mainFonts.copyWith(
                                 fontSize: 16,
                                 color: Colors.black,
                               ),
                             ),
                             Text(
-                              'Rp5.000.000',
+                              product != null
+                                  ? 'Rp${product!.price}'
+                                  : 'Rp5.000.000',
                               style: MainFonts.mainFonts.copyWith(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w600,

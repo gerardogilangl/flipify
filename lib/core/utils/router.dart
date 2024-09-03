@@ -2,15 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/data/entities/chat_dummies/chat_dummies.dart';
 import 'package:secondhand_ecommerce/data/entities/order_dummies/order_dummies.dart';
+import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/presentation/add_delivery_address/pages/add_delivery_address_page.dart';
 import 'package:secondhand_ecommerce/presentation/add_payment_method/pages/add_payment_method_page.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/pages/add_product_page.dart';
-import 'package:secondhand_ecommerce/presentation/camera_picker/camera_picker_page.dart';
+
 import 'package:secondhand_ecommerce/presentation/chat_detail/pages/chat_detail_page.dart';
 import 'package:secondhand_ecommerce/presentation/delivery_address/pages/delivery_address_page.dart';
 import 'package:secondhand_ecommerce/presentation/earning_history/pages/earning_history_page.dart';
 import 'package:secondhand_ecommerce/presentation/edit_profile/pages/edit_profile_page.dart';
-import 'package:secondhand_ecommerce/presentation/gallery_picker/gallery_picker_page.dart';
+
 import 'package:secondhand_ecommerce/presentation/checkout/pages/checkout_page.dart';
 import 'package:secondhand_ecommerce/presentation/how_to_pay/pages/how_to_pay_page.dart';
 import 'package:secondhand_ecommerce/presentation/meetup_location/pages/meetup_location_page.dart';
@@ -65,7 +66,11 @@ final GoRouter router = GoRouter(
         GoRoute(
           path: 'product-detail',
           builder: (BuildContext context, GoRouterState state) {
-            return const ProductDetailPage();
+            var extra = state.extra as Map<String, dynamic>;
+            var product = extra['product'] as ProductData;
+            return ProductDetailPage(
+              productDetail: product,
+            );
           },
         ),
         GoRoute(
@@ -107,8 +112,12 @@ final GoRouter router = GoRouter(
           builder: (BuildContext context, GoRouterState state) {
             var extra = state.extra as Map<String, dynamic>;
             var chatDummies = extra['chat'] as ChatDummies;
+            var seller = extra['productSeller'] as ProductSeller?;
+            var product = extra['productData'] as ProductData?;
             return ChatDetailPage(
               chatDummies: chatDummies,
+              seller: seller,
+              productData: product,
             );
           },
         ),

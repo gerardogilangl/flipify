@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:injectable/injectable.dart';
+import 'package:intl/intl.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 
 class ProductInformationSection extends StatelessWidget {
-  const ProductInformationSection({super.key});
+  final ProductData product;
+  const ProductInformationSection({
+    super.key,
+    required this.product,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +30,7 @@ class ProductInformationSection extends StatelessWidget {
               ),
             ),
             child: Text(
-              'Mint condition',
+              product.condition,
               style: MainFonts.mainFonts.copyWith(
                 fontSize: 12,
                 color: MainColors.green700,
@@ -31,14 +38,14 @@ class ProductInformationSection extends StatelessWidget {
             ),
           ),
           Text(
-            'Rp 5.000.000',
+            product.price,
             style: MainFonts.mainFonts.copyWith(
               fontSize: 22,
               fontWeight: FontWeight.bold,
             ),
           ),
           Text(
-            'Product name',
+            product.title,
             style: MainFonts.mainFonts.copyWith(
               fontSize: 18,
             ),
@@ -72,7 +79,8 @@ class ProductInformationSection extends StatelessWidget {
               ),
               children: <TextSpan>[
                 TextSpan(
-                  text: '16 September ',
+                  text: DateFormat('dd MMMM yyyy')
+                      .format(DateTime.parse(product.createdAt)),
                   style: MainFonts.mainFonts.copyWith(
                     fontSize: 14,
                     color: Colors.black,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class OnboardingCenteredContentWidget extends StatelessWidget {
   const OnboardingCenteredContentWidget({super.key});
@@ -17,7 +18,7 @@ class OnboardingCenteredContentWidget extends StatelessWidget {
           ),
         ),
         Text(
-          'Find Your New Favorite Sports Gear at Our Thrift Shop',
+          AppLocalizations.of(context)!.onBoardTitleText,
           textAlign: TextAlign.center,
           style: MainFonts.mainFonts.copyWith(
             fontSize: 22,

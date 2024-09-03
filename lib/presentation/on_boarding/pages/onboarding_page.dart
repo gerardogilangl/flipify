@@ -8,6 +8,7 @@ import 'package:secondhand_ecommerce/presentation/on_boarding/blocs/onboarding_b
 import 'package:secondhand_ecommerce/presentation/on_boarding/widgets/onboarding_button_widget.dart';
 import 'package:secondhand_ecommerce/presentation/on_boarding/widgets/onboarding_centered_content_widget.dart';
 import 'package:secondhand_ecommerce/presentation/shop/pages/shop_page.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -32,9 +33,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
     return BlocProvider(
       create: (context) => onboardingBloc,
       child: BlocConsumer<OnboardingBloc, OnboardingState>(
-        listener: (context, state) {
-          print(state);
-        },
+        listener: (context, state) {},
         builder: (context, state) {
           if (state is OnboardingInitAuthenticated) {
             return ShopPage();
@@ -58,7 +57,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                     children: [
                       OnBoardingButtonWidget(
                         backgroundColor: MainColors.primaryPurple,
-                        title: 'Shop Now',
+                        title: AppLocalizations.of(context)!.shopNowText,
                         onTap: () {
                           context.push('/shop-now');
                         },
@@ -68,7 +67,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                       ),
                       OnBoardingButtonWidget(
                         backgroundColor: MainColors.darkenGray,
-                        title: 'Start Selling',
+                        title: AppLocalizations.of(context)!.startSellingText,
                         onTap: () {
                           context.push('/sign-up');
                         },

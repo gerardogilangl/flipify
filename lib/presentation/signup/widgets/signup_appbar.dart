@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SignupAppbar extends StatelessWidget implements PreferredSizeWidget {
   const SignupAppbar({super.key});
@@ -24,7 +25,7 @@ class SignupAppbar extends StatelessWidget implements PreferredSizeWidget {
         ),
       ),
       title: Text(
-        'Sign up',
+        AppLocalizations.of(context)!.signupText,
         style: MainFonts.mainFonts.copyWith(
           fontSize: 20,
           fontWeight: FontWeight.bold,

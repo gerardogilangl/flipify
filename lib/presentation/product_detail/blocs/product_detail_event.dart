@@ -8,3 +8,5 @@ class ProductDetailEvent extends Equatable {
 }
 
 class OnChatSeller extends ProductDetailEvent {}
+
+class FetchProductDetailResource extends ProductDetailEvent {}

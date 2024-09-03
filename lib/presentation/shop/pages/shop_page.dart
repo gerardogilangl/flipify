@@ -10,6 +10,7 @@ import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
 import 'package:secondhand_ecommerce/data/entities/bottom_nav_menu/bottom_nav_menu.dart';
 import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
 import 'package:secondhand_ecommerce/data/entities/product_dummies/product_dummies.dart';
+import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/presentation/chat/pages/chat_page.dart';
 import 'package:secondhand_ecommerce/presentation/chat/widgets/chat_header.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_search_form_field.dart';
@@ -34,6 +35,7 @@ class _ShopPageState extends State<ShopPage> {
   BottomNavMenu activeBottomNav = BottomNavMenu.bottomNavList().first;
   PageController pageController = PageController();
   LoginModels? login;
+  List<ProductData> productsList = [];
 
   @override
   void initState() {
@@ -41,6 +43,9 @@ class _ShopPageState extends State<ShopPage> {
     setState(() {
       shopBloc = ShopBloc(localDatasource: context.read<LocalDatasource>())
         ..add(FetchShopResources());
+      Future.delayed(const Duration(milliseconds: 100)).then((e) {
+        shopBloc.add(FetchShopResources());
+      });
     });
   }
 
@@ -83,9 +88,12 @@ class _ShopPageState extends State<ShopPage> {
                           alignment: WrapAlignment.start,
                           verticalDirection: VerticalDirection.down,
                           crossAxisAlignment: WrapCrossAlignment.start,
+                          clipBehavior: Clip.antiAliasWithSaveLayer,
                           spacing: 16,
                           runSpacing: 16,
-                          children: state.products.products.map((e) {
+                          children: state.products.products.reversed
+                              .toList()
+                              .map((e) {
                             return ProductCard(
                               productData: e,
                             );

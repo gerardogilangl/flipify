@@ -11,6 +11,7 @@ import 'package:secondhand_ecommerce/presentation/signin/blocs/signin_bloc.dart'
 import 'package:secondhand_ecommerce/presentation/signin/widgets/dont_have_account_text.dart';
 import 'package:secondhand_ecommerce/presentation/signin/widgets/forgot_password_text.dart';
 import 'package:secondhand_ecommerce/presentation/signin/widgets/signin_header_widget.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SigninPage extends StatefulWidget {
   const SigninPage({super.key});
@@ -60,12 +61,12 @@ class _SigninPageState extends State<SigninPage> {
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   MainFormfieldWidget(
-                    label: 'Email',
+                    label: AppLocalizations.of(context)!.emailText,
                     type: TextInputType.emailAddress,
                     controller: emailController,
                   ),
                   MainFormfieldWidget(
-                    label: 'Password',
+                    label: AppLocalizations.of(context)!.passwordText,
                     controller: passwordController,
                     type: TextInputType.visiblePassword,
                     isObscure: isObscure,
@@ -79,7 +80,7 @@ class _SigninPageState extends State<SigninPage> {
                   MainSubmitButton(
                     isEnabled: emailController.text.isNotEmpty &&
                         passwordController.text.isNotEmpty,
-                    title: 'Login',
+                    title: AppLocalizations.of(context)!.loginText,
                     onPressed: () {
                       signinBloc.add(RequestLogin(
                           password: passwordController.text,

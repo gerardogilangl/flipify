@@ -5,6 +5,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/blocs/add_product_bloc.dart';
+import 'package:video_compress/video_compress.dart';
 import 'package:video_trimmer/video_trimmer.dart';
 
 class VideoTrimmerPage extends StatefulWidget {
@@ -25,6 +26,7 @@ class _VideoTrimmerPageState extends State<VideoTrimmerPage> {
   double startValue = 0;
   double endValue = 0;
   bool isPlaying = false;
+  bool isCompressing = false;
 
   List<Map<String, dynamic>> selectedFiles = [];
 
@@ -117,40 +119,58 @@ class _VideoTrimmerPageState extends State<VideoTrimmerPage> {
                 height: 16,
               ),
               ElevatedButton(
-                onPressed: () {
-                  print(widget.file.path);
-                  setState(() {
-                    var check = selectedFiles
-                        .where((e) =>
-                            e['file'].path.toString() ==
-                            widget.file.path.toString())
-                        .firstOrNull;
+                onPressed: !isCompressing
+                    ? () {
+                        print(widget.file.path);
+                        setState(() {
+                          var check = selectedFiles
+                              .where((e) =>
+                                  e['file'].path.toString() ==
+                                  widget.file.path.toString())
+                              .firstOrNull;
 
-                    if (check != null) {
-                      videoTrimmer.saveTrimmedVideo(
-                          startValue: startValue,
-                          endValue: endValue,
-                          onSave: (val) {
-                            print(val);
-                            if (val != null) {
-                              setState(() {
-                                selectedFiles.firstWhere((e) =>
-                                    e['file'].path.toString() ==
-                                    widget.file.toString())['uploaded'] = true;
-                                selectedFiles.firstWhere((e) =>
-                                        e['file'].path.toString() ==
-                                        widget.file.toString())['file'] =
-                                    File.fromUri(Uri.parse(val.toString()));
-                              });
+                          if (check != null) {
+                            videoTrimmer.saveTrimmedVideo(
+                                startValue: startValue,
+                                endValue: endValue,
+                                onSave: (val) async {
+                                  setState(() {
+                                    isCompressing = true;
+                                  });
+                                  if (val != null) {
+                                    var mediaInfo =
+                                        await VideoCompress.compressVideo(
+                                      val,
+                                      quality: VideoQuality.LowQuality,
+                                      deleteOrigin: false,
+                                    );
+                                    if (mediaInfo != null) {
+                                      setState(() {
+                                        selectedFiles.firstWhere((e) =>
+                                            e['file'].path.toString() ==
+                                            widget.file
+                                                .toString())['uploaded'] = true;
 
-                              context.read<AddProductBloc>().add(
-                                  CompleteGalleryPicker(
-                                      selectedPicture: selectedFiles));
-                            }
-                          });
-                    }
-                  });
-                },
+                                        selectedFiles.firstWhere((e) =>
+                                                e['file'].path.toString() ==
+                                                widget.file
+                                                    .toString())['file'] =
+                                            File.fromUri(Uri.parse(
+                                                mediaInfo!.file!.path));
+                                        context.read<AddProductBloc>().add(
+                                              CompleteGalleryPicker(
+                                                  selectedPicture:
+                                                      selectedFiles),
+                                            );
+                                        isCompressing = false;
+                                      });
+                                    }
+                                  }
+                                });
+                          }
+                        });
+                      }
+                    : null,
                 style: ElevatedButton.styleFrom(
                   minimumSize: Size(MediaQuery.of(context).size.width / 4, 50),
                   backgroundColor: MainColors.primaryPurple,

@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:intl/intl.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 
 class SellerProfileCard extends StatefulWidget {
-  const SellerProfileCard({super.key});
+  final ProductData? product;
+  const SellerProfileCard({super.key, this.product});
 
   @override
   State<SellerProfileCard> createState() => _SellerProfileCardState();
@@ -46,7 +49,9 @@ class _SellerProfileCardState extends State<SellerProfileCard> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Ben',
+                      widget.product != null
+                          ? widget.product!.seller.firstName
+                          : 'Ben',
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.w500,
@@ -54,7 +59,9 @@ class _SellerProfileCardState extends State<SellerProfileCard> {
                       ),
                     ),
                     Text(
-                      'Member since Nov 2023',
+                      widget.product != null
+                          ? 'Member since ${DateFormat('MMM yyyy').format(DateTime.parse(widget.product!.seller.joinedDate))}'
+                          : '-',
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 12,
                         color: Colors.black,

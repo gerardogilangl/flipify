@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:hive/hive.dart';
 import 'package:secondhand_ecommerce/core/utils/remote_exception.dart';
 import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
@@ -34,7 +32,6 @@ class LocalDatasource {
     try {
       await login.add(logind);
     } catch (e) {
-      print(e);
       throw RemoteException(message: e.toString());
     }
   }

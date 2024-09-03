@@ -4,6 +4,7 @@ import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/data/entities/chat_detail_dummies/chat_detail_dummies.dart';
 import 'package:secondhand_ecommerce/data/entities/chat_dummies/chat_dummies.dart';
+import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/chat_bubble_widget.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/make_offer_bottom_widget.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/chat_detail_header.dart';
@@ -13,9 +14,13 @@ import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/receive_of
 
 class ChatDetailPage extends StatefulWidget {
   final ChatDummies chatDummies;
+  final ProductSeller? seller;
+  final ProductData? productData;
   const ChatDetailPage({
     super.key,
     required this.chatDummies,
+    this.seller,
+    this.productData,
   });
 
   @override
@@ -34,6 +39,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
         backgroundColor: MainColors.teal50,
         appBar: ChatDetailHeader(
           chat: widget.chatDummies,
+          product: widget.productData,
         ),
         body: SingleChildScrollView(
           child: Container(

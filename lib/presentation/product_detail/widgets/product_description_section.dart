@@ -1,9 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 
 class ProductDescriptionSection extends StatelessWidget {
-  const ProductDescriptionSection({super.key});
+  final ProductData product;
+  const ProductDescriptionSection({
+    super.key,
+    required this.product,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +31,7 @@ class ProductDescriptionSection extends StatelessWidget {
           Container(
             margin: const EdgeInsets.only(bottom: 8),
             child: Text(
-              'This is product description lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet',
+              product.description,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
               style: MainFonts.mainFonts.copyWith(

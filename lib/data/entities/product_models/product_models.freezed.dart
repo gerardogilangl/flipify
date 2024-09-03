@@ -174,7 +174,8 @@ mixin _$ProductData {
   @HiveField(0)
   int get id => throw _privateConstructorUsedError;
   @HiveField(1)
-  String get category => throw _privateConstructorUsedError;
+  @JsonKey(name: 'category_id')
+  String? get categoryId => throw _privateConstructorUsedError;
   @HiveField(2)
   String get title => throw _privateConstructorUsedError;
   @HiveField(3)
@@ -206,8 +207,12 @@ mixin _$ProductData {
   @HiveField(14)
   String get condition => throw _privateConstructorUsedError;
   @HiveField(15)
+  ProductSeller get seller => throw _privateConstructorUsedError;
+  @HiveField(16)
   @JsonKey(name: 'created_at')
   String get createdAt => throw _privateConstructorUsedError;
+  @HiveField(17)
+  List<ProductImage> get images => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -223,7 +228,7 @@ abstract class $ProductDataCopyWith<$Res> {
   @useResult
   $Res call(
       {@HiveField(0) int id,
-      @HiveField(1) String category,
+      @HiveField(1) @JsonKey(name: 'category_id') String? categoryId,
       @HiveField(2) String title,
       @HiveField(3) String description,
       @HiveField(4) String price,
@@ -237,7 +242,11 @@ abstract class $ProductDataCopyWith<$Res> {
       @HiveField(12) String sku,
       @HiveField(13) List<String> tags,
       @HiveField(14) String condition,
-      @HiveField(15) @JsonKey(name: 'created_at') String createdAt});
+      @HiveField(15) ProductSeller seller,
+      @HiveField(16) @JsonKey(name: 'created_at') String createdAt,
+      @HiveField(17) List<ProductImage> images});
+
+  $ProductSellerCopyWith<$Res> get seller;
 }
 
 /// @nodoc
@@ -254,7 +263,7 @@ class _$ProductDataCopyWithImpl<$Res, $Val extends ProductData>
   @override
   $Res call({
     Object? id = null,
-    Object? category = null,
+    Object? categoryId = freezed,
     Object? title = null,
     Object? description = null,
     Object? price = null,
@@ -268,17 +277,19 @@ class _$ProductDataCopyWithImpl<$Res, $Val extends ProductData>
     Object? sku = null,
     Object? tags = null,
     Object? condition = null,
+    Object? seller = null,
     Object? createdAt = null,
+    Object? images = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
               as int,
-      category: null == category
-          ? _value.category
-          : category // ignore: cast_nullable_to_non_nullable
-              as String,
+      categoryId: freezed == categoryId
+          ? _value.categoryId
+          : categoryId // ignore: cast_nullable_to_non_nullable
+              as String?,
       title: null == title
           ? _value.title
           : title // ignore: cast_nullable_to_non_nullable
@@ -331,11 +342,27 @@ class _$ProductDataCopyWithImpl<$Res, $Val extends ProductData>
           ? _value.condition
           : condition // ignore: cast_nullable_to_non_nullable
               as String,
+      seller: null == seller
+          ? _value.seller
+          : seller // ignore: cast_nullable_to_non_nullable
+              as ProductSeller,
       createdAt: null == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
               as String,
+      images: null == images
+          ? _value.images
+          : images // ignore: cast_nullable_to_non_nullable
+              as List<ProductImage>,
     ) as $Val);
+  }
+
+  @override
+  @pragma('vm:prefer-inline')
+  $ProductSellerCopyWith<$Res> get seller {
+    return $ProductSellerCopyWith<$Res>(_value.seller, (value) {
+      return _then(_value.copyWith(seller: value) as $Val);
+    });
   }
 }
 
@@ -349,7 +376,7 @@ abstract class _$$ProductDataImplCopyWith<$Res>
   @useResult
   $Res call(
       {@HiveField(0) int id,
-      @HiveField(1) String category,
+      @HiveField(1) @JsonKey(name: 'category_id') String? categoryId,
       @HiveField(2) String title,
       @HiveField(3) String description,
       @HiveField(4) String price,
@@ -363,7 +390,12 @@ abstract class _$$ProductDataImplCopyWith<$Res>
       @HiveField(12) String sku,
       @HiveField(13) List<String> tags,
       @HiveField(14) String condition,
-      @HiveField(15) @JsonKey(name: 'created_at') String createdAt});
+      @HiveField(15) ProductSeller seller,
+      @HiveField(16) @JsonKey(name: 'created_at') String createdAt,
+      @HiveField(17) List<ProductImage> images});
+
+  @override
+  $ProductSellerCopyWith<$Res> get seller;
 }
 
 /// @nodoc
@@ -378,7 +410,7 @@ class __$$ProductDataImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? category = null,
+    Object? categoryId = freezed,
     Object? title = null,
     Object? description = null,
     Object? price = null,
@@ -392,17 +424,19 @@ class __$$ProductDataImplCopyWithImpl<$Res>
     Object? sku = null,
     Object? tags = null,
     Object? condition = null,
+    Object? seller = null,
     Object? createdAt = null,
+    Object? images = null,
   }) {
     return _then(_$ProductDataImpl(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
               as int,
-      category: null == category
-          ? _value.category
-          : category // ignore: cast_nullable_to_non_nullable
-              as String,
+      categoryId: freezed == categoryId
+          ? _value.categoryId
+          : categoryId // ignore: cast_nullable_to_non_nullable
+              as String?,
       title: null == title
           ? _value.title
           : title // ignore: cast_nullable_to_non_nullable
@@ -455,10 +489,18 @@ class __$$ProductDataImplCopyWithImpl<$Res>
           ? _value.condition
           : condition // ignore: cast_nullable_to_non_nullable
               as String,
+      seller: null == seller
+          ? _value.seller
+          : seller // ignore: cast_nullable_to_non_nullable
+              as ProductSeller,
       createdAt: null == createdAt
           ? _value.createdAt
           : createdAt // ignore: cast_nullable_to_non_nullable
               as String,
+      images: null == images
+          ? _value._images
+          : images // ignore: cast_nullable_to_non_nullable
+              as List<ProductImage>,
     ));
   }
 }
@@ -469,7 +511,7 @@ class __$$ProductDataImplCopyWithImpl<$Res>
 class _$ProductDataImpl extends _ProductData {
   _$ProductDataImpl(
       {@HiveField(0) required this.id,
-      @HiveField(1) required this.category,
+      @HiveField(1) @JsonKey(name: 'category_id') required this.categoryId,
       @HiveField(2) required this.title,
       @HiveField(3) required this.description,
       @HiveField(4) required this.price,
@@ -491,8 +533,11 @@ class _$ProductDataImpl extends _ProductData {
       @HiveField(12) required this.sku,
       @HiveField(13) required final List<String> tags,
       @HiveField(14) required this.condition,
-      @HiveField(15) @JsonKey(name: 'created_at') required this.createdAt})
+      @HiveField(15) required this.seller,
+      @HiveField(16) @JsonKey(name: 'created_at') required this.createdAt,
+      @HiveField(17) required final List<ProductImage> images})
       : _tags = tags,
+        _images = images,
         super._();
 
   factory _$ProductDataImpl.fromJson(Map<String, dynamic> json) =>
@@ -503,7 +548,8 @@ class _$ProductDataImpl extends _ProductData {
   final int id;
   @override
   @HiveField(1)
-  final String category;
+  @JsonKey(name: 'category_id')
+  final String? categoryId;
   @override
   @HiveField(2)
   final String title;
@@ -555,12 +601,23 @@ class _$ProductDataImpl extends _ProductData {
   final String condition;
   @override
   @HiveField(15)
+  final ProductSeller seller;
+  @override
+  @HiveField(16)
   @JsonKey(name: 'created_at')
   final String createdAt;
+  final List<ProductImage> _images;
+  @override
+  @HiveField(17)
+  List<ProductImage> get images {
+    if (_images is EqualUnmodifiableListView) return _images;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_images);
+  }
 
   @override
   String toString() {
-    return 'ProductData(id: $id, category: $category, title: $title, description: $description, price: $price, dimensionWidth: $dimensionWidth, dimensionHeight: $dimensionHeight, dimensionLength: $dimensionLength, dimensionWeight: $dimensionWeight, brand: $brand, material: $material, stock: $stock, sku: $sku, tags: $tags, condition: $condition, createdAt: $createdAt)';
+    return 'ProductData(id: $id, categoryId: $categoryId, title: $title, description: $description, price: $price, dimensionWidth: $dimensionWidth, dimensionHeight: $dimensionHeight, dimensionLength: $dimensionLength, dimensionWeight: $dimensionWeight, brand: $brand, material: $material, stock: $stock, sku: $sku, tags: $tags, condition: $condition, seller: $seller, createdAt: $createdAt, images: $images)';
   }
 
   @override
@@ -569,8 +626,8 @@ class _$ProductDataImpl extends _ProductData {
         (other.runtimeType == runtimeType &&
             other is _$ProductDataImpl &&
             (identical(other.id, id) || other.id == id) &&
-            (identical(other.category, category) ||
-                other.category == category) &&
+            (identical(other.categoryId, categoryId) ||
+                other.categoryId == categoryId) &&
             (identical(other.title, title) || other.title == title) &&
             (identical(other.description, description) ||
                 other.description == description) &&
@@ -591,8 +648,10 @@ class _$ProductDataImpl extends _ProductData {
             const DeepCollectionEquality().equals(other._tags, _tags) &&
             (identical(other.condition, condition) ||
                 other.condition == condition) &&
+            (identical(other.seller, seller) || other.seller == seller) &&
             (identical(other.createdAt, createdAt) ||
-                other.createdAt == createdAt));
+                other.createdAt == createdAt) &&
+            const DeepCollectionEquality().equals(other._images, _images));
   }
 
   @JsonKey(ignore: true)
@@ -600,7 +659,7 @@ class _$ProductDataImpl extends _ProductData {
   int get hashCode => Object.hash(
       runtimeType,
       id,
-      category,
+      categoryId,
       title,
       description,
       price,
@@ -614,7 +673,9 @@ class _$ProductDataImpl extends _ProductData {
       sku,
       const DeepCollectionEquality().hash(_tags),
       condition,
-      createdAt);
+      seller,
+      createdAt,
+      const DeepCollectionEquality().hash(_images));
 
   @JsonKey(ignore: true)
   @override
@@ -632,32 +693,37 @@ class _$ProductDataImpl extends _ProductData {
 
 abstract class _ProductData extends ProductData {
   factory _ProductData(
-      {@HiveField(0) required final int id,
-      @HiveField(1) required final String category,
-      @HiveField(2) required final String title,
-      @HiveField(3) required final String description,
-      @HiveField(4) required final String price,
-      @HiveField(5)
-      @JsonKey(name: 'dimension_width')
-      required final num dimensionWidth,
-      @HiveField(6)
-      @JsonKey(name: 'dimension_height')
-      required final num dimensionHeight,
-      @HiveField(7)
-      @JsonKey(name: 'dimension_length')
-      required final num dimensionLength,
-      @HiveField(8)
-      @JsonKey(name: 'dimension_weight')
-      required final num dimensionWeight,
-      @HiveField(9) required final String brand,
-      @HiveField(10) required final String material,
-      @HiveField(11) required final int stock,
-      @HiveField(12) required final String sku,
-      @HiveField(13) required final List<String> tags,
-      @HiveField(14) required final String condition,
-      @HiveField(15)
-      @JsonKey(name: 'created_at')
-      required final String createdAt}) = _$ProductDataImpl;
+          {@HiveField(0) required final int id,
+          @HiveField(1)
+          @JsonKey(name: 'category_id')
+          required final String? categoryId,
+          @HiveField(2) required final String title,
+          @HiveField(3) required final String description,
+          @HiveField(4) required final String price,
+          @HiveField(5)
+          @JsonKey(name: 'dimension_width')
+          required final num dimensionWidth,
+          @HiveField(6)
+          @JsonKey(name: 'dimension_height')
+          required final num dimensionHeight,
+          @HiveField(7)
+          @JsonKey(name: 'dimension_length')
+          required final num dimensionLength,
+          @HiveField(8)
+          @JsonKey(name: 'dimension_weight')
+          required final num dimensionWeight,
+          @HiveField(9) required final String brand,
+          @HiveField(10) required final String material,
+          @HiveField(11) required final int stock,
+          @HiveField(12) required final String sku,
+          @HiveField(13) required final List<String> tags,
+          @HiveField(14) required final String condition,
+          @HiveField(15) required final ProductSeller seller,
+          @HiveField(16)
+          @JsonKey(name: 'created_at')
+          required final String createdAt,
+          @HiveField(17) required final List<ProductImage> images}) =
+      _$ProductDataImpl;
   _ProductData._() : super._();
 
   factory _ProductData.fromJson(Map<String, dynamic> json) =
@@ -668,7 +734,8 @@ abstract class _ProductData extends ProductData {
   int get id;
   @override
   @HiveField(1)
-  String get category;
+  @JsonKey(name: 'category_id')
+  String? get categoryId;
   @override
   @HiveField(2)
   String get title;
@@ -714,10 +781,416 @@ abstract class _ProductData extends ProductData {
   String get condition;
   @override
   @HiveField(15)
+  ProductSeller get seller;
+  @override
+  @HiveField(16)
   @JsonKey(name: 'created_at')
   String get createdAt;
   @override
+  @HiveField(17)
+  List<ProductImage> get images;
+  @override
   @JsonKey(ignore: true)
   _$$ProductDataImplCopyWith<_$ProductDataImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ProductImage _$ProductImageFromJson(Map<String, dynamic> json) {
+  return _ProductImage.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ProductImage {
+  @HiveField(0)
+  int get id => throw _privateConstructorUsedError;
+  @HiveField(2)
+  String get image => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $ProductImageCopyWith<ProductImage> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ProductImageCopyWith<$Res> {
+  factory $ProductImageCopyWith(
+          ProductImage value, $Res Function(ProductImage) then) =
+      _$ProductImageCopyWithImpl<$Res, ProductImage>;
+  @useResult
+  $Res call({@HiveField(0) int id, @HiveField(2) String image});
+}
+
+/// @nodoc
+class _$ProductImageCopyWithImpl<$Res, $Val extends ProductImage>
+    implements $ProductImageCopyWith<$Res> {
+  _$ProductImageCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? image = null,
+  }) {
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      image: null == image
+          ? _value.image
+          : image // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$ProductImageImplCopyWith<$Res>
+    implements $ProductImageCopyWith<$Res> {
+  factory _$$ProductImageImplCopyWith(
+          _$ProductImageImpl value, $Res Function(_$ProductImageImpl) then) =
+      __$$ProductImageImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call({@HiveField(0) int id, @HiveField(2) String image});
+}
+
+/// @nodoc
+class __$$ProductImageImplCopyWithImpl<$Res>
+    extends _$ProductImageCopyWithImpl<$Res, _$ProductImageImpl>
+    implements _$$ProductImageImplCopyWith<$Res> {
+  __$$ProductImageImplCopyWithImpl(
+      _$ProductImageImpl _value, $Res Function(_$ProductImageImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? image = null,
+  }) {
+    return _then(_$ProductImageImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as int,
+      image: null == image
+          ? _value.image
+          : image // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+@HiveType(typeId: 3)
+class _$ProductImageImpl extends _ProductImage {
+  _$ProductImageImpl(
+      {@HiveField(0) required this.id, @HiveField(2) required this.image})
+      : super._();
+
+  factory _$ProductImageImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ProductImageImplFromJson(json);
+
+  @override
+  @HiveField(0)
+  final int id;
+  @override
+  @HiveField(2)
+  final String image;
+
+  @override
+  String toString() {
+    return 'ProductImage(id: $id, image: $image)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProductImageImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.image, image) || other.image == image));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, image);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ProductImageImplCopyWith<_$ProductImageImpl> get copyWith =>
+      __$$ProductImageImplCopyWithImpl<_$ProductImageImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ProductImageImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _ProductImage extends ProductImage {
+  factory _ProductImage(
+      {@HiveField(0) required final int id,
+      @HiveField(2) required final String image}) = _$ProductImageImpl;
+  _ProductImage._() : super._();
+
+  factory _ProductImage.fromJson(Map<String, dynamic> json) =
+      _$ProductImageImpl.fromJson;
+
+  @override
+  @HiveField(0)
+  int get id;
+  @override
+  @HiveField(2)
+  String get image;
+  @override
+  @JsonKey(ignore: true)
+  _$$ProductImageImplCopyWith<_$ProductImageImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+ProductSeller _$ProductSellerFromJson(Map<String, dynamic> json) {
+  return _ProductSeller.fromJson(json);
+}
+
+/// @nodoc
+mixin _$ProductSeller {
+  @HiveField(0)
+  @JsonKey(name: 'pid')
+  String get sellerPid => throw _privateConstructorUsedError;
+  @HiveField(1)
+  @JsonKey(name: 'first_name')
+  String get firstName => throw _privateConstructorUsedError;
+  @HiveField(2)
+  @JsonKey(name: 'last_name')
+  String get lastName => throw _privateConstructorUsedError;
+  @HiveField(3)
+  @JsonKey(name: 'joined_date')
+  String get joinedDate => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $ProductSellerCopyWith<ProductSeller> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $ProductSellerCopyWith<$Res> {
+  factory $ProductSellerCopyWith(
+          ProductSeller value, $Res Function(ProductSeller) then) =
+      _$ProductSellerCopyWithImpl<$Res, ProductSeller>;
+  @useResult
+  $Res call(
+      {@HiveField(0) @JsonKey(name: 'pid') String sellerPid,
+      @HiveField(1) @JsonKey(name: 'first_name') String firstName,
+      @HiveField(2) @JsonKey(name: 'last_name') String lastName,
+      @HiveField(3) @JsonKey(name: 'joined_date') String joinedDate});
+}
+
+/// @nodoc
+class _$ProductSellerCopyWithImpl<$Res, $Val extends ProductSeller>
+    implements $ProductSellerCopyWith<$Res> {
+  _$ProductSellerCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? sellerPid = null,
+    Object? firstName = null,
+    Object? lastName = null,
+    Object? joinedDate = null,
+  }) {
+    return _then(_value.copyWith(
+      sellerPid: null == sellerPid
+          ? _value.sellerPid
+          : sellerPid // ignore: cast_nullable_to_non_nullable
+              as String,
+      firstName: null == firstName
+          ? _value.firstName
+          : firstName // ignore: cast_nullable_to_non_nullable
+              as String,
+      lastName: null == lastName
+          ? _value.lastName
+          : lastName // ignore: cast_nullable_to_non_nullable
+              as String,
+      joinedDate: null == joinedDate
+          ? _value.joinedDate
+          : joinedDate // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$ProductSellerImplCopyWith<$Res>
+    implements $ProductSellerCopyWith<$Res> {
+  factory _$$ProductSellerImplCopyWith(
+          _$ProductSellerImpl value, $Res Function(_$ProductSellerImpl) then) =
+      __$$ProductSellerImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {@HiveField(0) @JsonKey(name: 'pid') String sellerPid,
+      @HiveField(1) @JsonKey(name: 'first_name') String firstName,
+      @HiveField(2) @JsonKey(name: 'last_name') String lastName,
+      @HiveField(3) @JsonKey(name: 'joined_date') String joinedDate});
+}
+
+/// @nodoc
+class __$$ProductSellerImplCopyWithImpl<$Res>
+    extends _$ProductSellerCopyWithImpl<$Res, _$ProductSellerImpl>
+    implements _$$ProductSellerImplCopyWith<$Res> {
+  __$$ProductSellerImplCopyWithImpl(
+      _$ProductSellerImpl _value, $Res Function(_$ProductSellerImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? sellerPid = null,
+    Object? firstName = null,
+    Object? lastName = null,
+    Object? joinedDate = null,
+  }) {
+    return _then(_$ProductSellerImpl(
+      sellerPid: null == sellerPid
+          ? _value.sellerPid
+          : sellerPid // ignore: cast_nullable_to_non_nullable
+              as String,
+      firstName: null == firstName
+          ? _value.firstName
+          : firstName // ignore: cast_nullable_to_non_nullable
+              as String,
+      lastName: null == lastName
+          ? _value.lastName
+          : lastName // ignore: cast_nullable_to_non_nullable
+              as String,
+      joinedDate: null == joinedDate
+          ? _value.joinedDate
+          : joinedDate // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+@HiveType(typeId: 4)
+class _$ProductSellerImpl extends _ProductSeller {
+  _$ProductSellerImpl(
+      {@HiveField(0) @JsonKey(name: 'pid') required this.sellerPid,
+      @HiveField(1) @JsonKey(name: 'first_name') required this.firstName,
+      @HiveField(2) @JsonKey(name: 'last_name') required this.lastName,
+      @HiveField(3) @JsonKey(name: 'joined_date') required this.joinedDate})
+      : super._();
+
+  factory _$ProductSellerImpl.fromJson(Map<String, dynamic> json) =>
+      _$$ProductSellerImplFromJson(json);
+
+  @override
+  @HiveField(0)
+  @JsonKey(name: 'pid')
+  final String sellerPid;
+  @override
+  @HiveField(1)
+  @JsonKey(name: 'first_name')
+  final String firstName;
+  @override
+  @HiveField(2)
+  @JsonKey(name: 'last_name')
+  final String lastName;
+  @override
+  @HiveField(3)
+  @JsonKey(name: 'joined_date')
+  final String joinedDate;
+
+  @override
+  String toString() {
+    return 'ProductSeller(sellerPid: $sellerPid, firstName: $firstName, lastName: $lastName, joinedDate: $joinedDate)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$ProductSellerImpl &&
+            (identical(other.sellerPid, sellerPid) ||
+                other.sellerPid == sellerPid) &&
+            (identical(other.firstName, firstName) ||
+                other.firstName == firstName) &&
+            (identical(other.lastName, lastName) ||
+                other.lastName == lastName) &&
+            (identical(other.joinedDate, joinedDate) ||
+                other.joinedDate == joinedDate));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, sellerPid, firstName, lastName, joinedDate);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$ProductSellerImplCopyWith<_$ProductSellerImpl> get copyWith =>
+      __$$ProductSellerImplCopyWithImpl<_$ProductSellerImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$ProductSellerImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _ProductSeller extends ProductSeller {
+  factory _ProductSeller(
+      {@HiveField(0) @JsonKey(name: 'pid') required final String sellerPid,
+      @HiveField(1)
+      @JsonKey(name: 'first_name')
+      required final String firstName,
+      @HiveField(2) @JsonKey(name: 'last_name') required final String lastName,
+      @HiveField(3)
+      @JsonKey(name: 'joined_date')
+      required final String joinedDate}) = _$ProductSellerImpl;
+  _ProductSeller._() : super._();
+
+  factory _ProductSeller.fromJson(Map<String, dynamic> json) =
+      _$ProductSellerImpl.fromJson;
+
+  @override
+  @HiveField(0)
+  @JsonKey(name: 'pid')
+  String get sellerPid;
+  @override
+  @HiveField(1)
+  @JsonKey(name: 'first_name')
+  String get firstName;
+  @override
+  @HiveField(2)
+  @JsonKey(name: 'last_name')
+  String get lastName;
+  @override
+  @HiveField(3)
+  @JsonKey(name: 'joined_date')
+  String get joinedDate;
+  @override
+  @JsonKey(ignore: true)
+  _$$ProductSellerImplCopyWith<_$ProductSellerImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

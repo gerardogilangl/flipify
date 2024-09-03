@@ -1,3 +1,4 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -6,13 +7,19 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/utils/router.dart';
 import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
+import 'package:secondhand_ecommerce/firebase_options.dart';
 import 'package:secondhand_ecommerce/injection/injection_container.dart';
-import 'package:secondhand_ecommerce/presentation/on_boarding/pages/onboarding_page.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 void main() async {
-  init();
-  await Hive.initFlutter();
   WidgetsFlutterBinding.ensureInitialized();
+  init();
+
+  await Hive.initFlutter();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+
   runApp(const MyApp());
 }
 
@@ -28,15 +35,8 @@ class MyApp extends StatelessWidget {
       child: MaterialApp.router(
         routerConfig: router,
         title: 'Secondhand Ecommerce',
-        localizationsDelegates: const [
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: const [
-          Locale('en'), // English
-          Locale('id'), // Indonesian
-        ],
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         theme: ThemeData(
           colorScheme:
               ColorScheme.fromSeed(seedColor: MainColors.primaryPurple),

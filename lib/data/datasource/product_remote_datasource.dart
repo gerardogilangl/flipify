@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:secondhand_ecommerce/core/utils/api_clients.dart';
 import 'package:secondhand_ecommerce/core/utils/remote_exception.dart';
 import 'package:http/http.dart' as http;
-import 'dart:io';
+
 import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
 
 abstract class ProductRemoteDatasource {
@@ -65,27 +65,6 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
           ? localDatasource.loginData!.token
           : '';
 
-      print(ApiClients.newProductUrl);
-
-      print(json.encode({
-        "title": title,
-        "category": category,
-        "description": description,
-        "price": price,
-        "dimension_width": dimensionWidth,
-        "dimension_height": dimensionHeight,
-        "dimension_length": dimensionLength,
-        "dimension_weight": dimensionWeight,
-        "brand": brand,
-        "material": material,
-        "stock": 3,
-        "sku": "12899944",
-        "condition": condition,
-        "tags": ["ok", "yes"]
-      }));
-
-      print(token);
-
       final response = await http.post(Uri.parse(ApiClients.newProductUrl),
           headers: {
             HttpHeaders.authorizationHeader: "Bearer $token",
@@ -109,10 +88,8 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
           }));
 
       print(response.body);
-
       return json.decode(response.body) as Map<String, dynamic>;
     } catch (e) {
-      print('dsini');
       throw RemoteException(message: e.toString());
     }
   }
@@ -131,19 +108,27 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
           'POST', Uri.parse(ApiClients.productImageUrl(id: id)));
 
       request.headers['Authorization'] = 'Bearer $token';
-      var files = await http.MultipartFile.fromPath('file', file.path);
+      request.headers['Accept'] = 'application/json';
+      request.headers['Content-Type'] = 'multipart/form-data';
+
+      var fileBytes = await file.readAsBytes();
+
+      var files = http.MultipartFile.fromBytes('file', fileBytes,
+          filename: 'mobileup.${file.path.split('.').last}');
 
       request.files.add(files);
 
-      request.send().then((val) {
-        print(val.statusCode);
-        if (val.statusCode == 200) {
-          return {'message': 'UPLOADED'};
-        }
-      });
-      return {};
+      var sendRequest = await request.send();
+      var body = await http.Response.fromStream(sendRequest);
+
+      print(body.body);
+      if (sendRequest.statusCode == 200) {
+        return {'message': 'UPLOADED'};
+      } else {
+        return {'message': 'FAILURE'};
+      }
     } catch (e) {
-      print('disini');
+      print(e);
       throw RemoteException(message: e.toString());
     }
   }

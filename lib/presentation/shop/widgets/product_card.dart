@@ -1,13 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:mime/mime.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/core/utils/api_clients.dart';
 import 'package:secondhand_ecommerce/data/entities/product_dummies/product_dummies.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/presentation/shop/widgets/product_condition_indicator.dart';
+import 'package:video_player/video_player.dart';
+import 'package:video_thumbnail/video_thumbnail.dart';
 
-class ProductCard extends StatelessWidget {
+class ProductCard extends StatefulWidget {
   final ProductDummies? product;
   final ProductData? productData;
   const ProductCard({
@@ -17,10 +22,42 @@ class ProductCard extends StatelessWidget {
   });
 
   @override
+  State<ProductCard> createState() => _ProductCardState();
+}
+
+class _ProductCardState extends State<ProductCard> {
+  String mediaType = '';
+  VideoPlayerController? videoPlayerController;
+  @override
+  void initState() {
+    super.initState();
+    if (widget.productData != null && widget.productData!.images.isNotEmpty) {
+      setState(() {
+        mediaType =
+            lookupMimeType(widget.productData!.images.first.image) ?? '';
+        if (mediaType.contains('video')) {
+          videoPlayerController = VideoPlayerController.networkUrl(
+            Uri.parse(
+                '${ApiClients.mediaUrl}/${widget.productData!.images.first.image}'),
+            videoPlayerOptions: VideoPlayerOptions(),
+          )..initialize().then((_) {
+              setState(() {});
+            });
+          videoPlayerController!.play();
+        }
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: () {
-        context.push('/product-detail');
+        if (widget.productData != null) {
+          context.push('/product-detail', extra: {
+            'product': widget.productData,
+          });
+        }
       },
       child: Container(
         width: MediaQuery.of(context).size.width / 2.3,
@@ -39,43 +76,64 @@ class ProductCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              height: MediaQuery.of(context).size.height / 4.5,
-              decoration: BoxDecoration(
-                borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(8), topRight: Radius.circular(8)),
-                image: DecorationImage(
-                  image: NetworkImage(
-                    product != null
-                        ? product!.image
-                        : 'https://images.tokopedia.net/img/cache/700/VqbcmM/2023/11/7/8effe035-c2e0-4785-8f60-60079ff785ab.jpg',
+            if (!mediaType.contains('video'))
+              Container(
+                height: MediaQuery.of(context).size.height / 4.5,
+                decoration: BoxDecoration(
+                  borderRadius: const BorderRadius.only(
+                      topLeft: Radius.circular(8),
+                      topRight: Radius.circular(8)),
+                  image: DecorationImage(
+                    image: NetworkImage(
+                      widget.product != null
+                          ? widget.product!.image
+                          : widget.productData != null &&
+                                  widget.productData!.images.isNotEmpty
+                              ? '${ApiClients.mediaUrl}/${widget.productData!.images.first.image}'
+                              : 'https://images.tokopedia.net/img/cache/700/VqbcmM/2023/11/7/8effe035-c2e0-4785-8f60-60079ff785ab.jpg',
+                    ),
+                    fit: BoxFit.cover,
                   ),
-                  fit: BoxFit.cover,
                 ),
+                padding: const EdgeInsets.all(10),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SvgPicture.asset(
+                      'assets/icons/favorite_outlined.svg',
+                      width: 24,
+                      colorFilter:
+                          const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                    ),
+                  ],
+                ),
+              )
+            else
+              Container(
+                height: MediaQuery.of(context).size.height / 4.5,
+                decoration: const BoxDecoration(
+                  borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(8),
+                      topRight: Radius.circular(8)),
+                ),
+                child: ClipRRect(
+                    borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(8),
+                        topRight: Radius.circular(8)),
+                    child: VideoPlayer(videoPlayerController!)),
               ),
-              padding: const EdgeInsets.all(10),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SvgPicture.asset(
-                    'assets/icons/favorite_outlined.svg',
-                    width: 24,
-                    colorFilter:
-                        const ColorFilter.mode(Colors.white, BlendMode.srcIn),
-                  ),
-                ],
-              ),
-            ),
             Container(
               margin: const EdgeInsets.all(8),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (product != null)
-                    ProductConditionIndicator(product: product!),
+                  if (widget.product != null)
+                    ProductConditionIndicator(product: widget.product!),
                   Text(
-                    product != null ? product!.title : productData!.title,
+                    widget.product != null
+                        ? widget.product!.title
+                        : widget.productData!.title,
                     maxLines: 2,
                     style: MainFonts.mainFonts.copyWith(
                       fontSize: 20,
@@ -85,9 +143,9 @@ class ProductCard extends StatelessWidget {
                   Container(
                     margin: const EdgeInsets.symmetric(vertical: 4),
                     child: Text(
-                      product != null
-                          ? product!.price
-                          : 'Rp${productData!.price}',
+                      widget.product != null
+                          ? widget.product!.price
+                          : 'Rp${widget.productData!.price}',
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -105,7 +163,9 @@ class ProductCard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        product != null ? product!.location : "Jakarta",
+                        widget.product != null
+                            ? widget.product!.location
+                            : "Jakarta",
                         style: MainFonts.mainFonts.copyWith(
                           fontSize: 14,
                           color: MainColors.gray600,

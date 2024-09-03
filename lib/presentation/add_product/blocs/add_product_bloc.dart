@@ -1,12 +1,17 @@
 import 'dart:io';
 
 import 'package:bloc/bloc.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:meta/meta.dart';
+import 'package:mime/mime.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:secondhand_ecommerce/data/datasource/product_remote_datasource.dart';
 import 'package:secondhand_ecommerce/injection/injection_container.dart';
+import 'dart:io' show Platform;
 
 part 'add_product_event.dart';
 part 'add_product_state.dart';
@@ -26,9 +31,23 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
   }
 
   void mapOpenGalleryEventToState(OpenGalleryEvent event, emit) async {
-    emit(OpenGalleryLoading());
+    // emit(OpenGalleryLoading());
+    bool perm = false;
     try {
-      if (await Permission.photos.request().isGranted) {
+      if (Platform.isIOS) {
+        if (await Permission.photos.request().isGranted) {
+          perm = true;
+        }
+      } else {
+        final AndroidDeviceInfo android = await DeviceInfoPlugin().androidInfo;
+
+        final int sdkInt = android.version.sdkInt ?? 0;
+
+        perm =
+            sdkInt > 32 ? await permissionPhotos() : await permissionStorage();
+      }
+
+      if (perm) {
         final List<AssetPathEntity> paths =
             await PhotoManager.getAssetPathList();
 
@@ -38,13 +57,7 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
           var listStaged = await e.getAssetListPaged(page: 0, size: 80);
           listAsset.addAll(listStaged);
         }
-
-        emit(OpenGallerySuccess(
-          listPaths: listAsset,
-        ));
-      } else {
-        // openAppSettings();
-        emit(OpenGalleryFailure(message: 'Please give app media permissions'));
+        emit(OpenGallerySuccess(listPaths: listAsset));
       }
     } catch (e) {
       emit(OpenGalleryFailure(message: e.toString()));
@@ -59,7 +72,6 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
         final List<AssetPathEntity> paths =
             await PhotoManager.getAssetPathList();
 
-        print(paths);
         List<AssetEntity> listAsset = [];
 
         for (var e in paths) {
@@ -92,15 +104,16 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
             .where((e) => e['type'] == 'video' && e['uploaded'] == false)
             .firstOrNull !=
         null) {
-      await Future.delayed(const Duration(seconds: 1));
+      await Future.delayed(const Duration(milliseconds: 100));
 
       emit(CompleteGalleryEditVideo(
-          selectedFile: event.selectedPicture,
-          file: Uri.parse(event.selectedPicture
-              .where((e) => e['type'] == 'video' && e['uploaded'] == false)
-              .first['file']
-              .path
-              .toString())));
+        selectedFile: event.selectedPicture,
+        file: Uri.parse(event.selectedPicture
+            .where((e) => e['type'] == 'video' && e['uploaded'] == false)
+            .first['file']
+            .path
+            .toString()),
+      ));
     } else {
       emit(GalleryPickerFinished(selectedFiles: event.selectedPicture));
       emit(AddProductInitial());
@@ -110,6 +123,7 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
   void mapSubmitNewProductToState(SubmitNewProduct event, emit) async {
     emit(SubmitNewProductLoading());
     try {
+      final directoryDefault = await getApplicationDocumentsDirectory();
       final response = await productRemoteDatasource.createProduct(
         title: event.title,
         category: event.category,
@@ -123,18 +137,67 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
         material: event.material,
         condition: event.condition,
       );
+      List<int> uploaded = [];
 
       if (response['id'] != null) {
         for (var e in event.file) {
-          await productRemoteDatasource.uploadImage(
-              id: response['id'].toString(), file: e['file'] as File);
+          var files = e['file'] as File;
+
+          if (!lookupMimeType(files.path)!.contains('video')) {
+            final compress = await FlutterImageCompress.compressAndGetFile(
+                files.path,
+                '${directoryDefault.path}${files.path.split('/').last}',
+                quality: 50);
+            files = File(compress!.path);
+          }
+
+          await productRemoteDatasource
+              .uploadImage(
+            id: response['id'].toString(),
+            file: files,
+          )
+              .then((e) {
+            if (e['message'] == 'UPLOADED') {
+              uploaded.add(1);
+            }
+          });
+        }
+        if (uploaded.length == event.file.length) {
+          emit(SubmitNewProductSuccess());
         }
       }
-
-      emit(SubmitNewProductSuccess());
     } catch (e) {
       print(e);
       emit(SubmitNewProductFailure(message: e.toString()));
     }
+  }
+
+  Future<bool> permissionPhotos() async {
+    bool hasPhotosPermission = false;
+    final PermissionStatus try0 = await Permission.photos.status;
+    if (try0 == PermissionStatus.granted) {
+      hasPhotosPermission = true;
+    } else {
+      final PermissionStatus try1 = await Permission.photos.request();
+      if (try1 == PermissionStatus.granted) {
+        hasPhotosPermission = true;
+      } else {}
+    }
+    return Future<bool>.value(hasPhotosPermission);
+  }
+
+  Future<bool> permissionStorage() async {
+    bool hasStoragePermission = false;
+    final PermissionStatus try0 = await Permission.storage.status;
+    print(try0);
+    if (try0 == PermissionStatus.granted) {
+      hasStoragePermission = true;
+    } else {
+      final PermissionStatus try1 = await Permission.storage.request();
+      if (try1 == PermissionStatus.granted) {
+        hasStoragePermission = true;
+      } else {}
+    }
+    return Future<bool>.value(hasStoragePermission);
   }
 }

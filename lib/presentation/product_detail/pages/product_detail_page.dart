@@ -7,7 +7,12 @@ import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
+import 'package:secondhand_ecommerce/data/datasource/message_datasource.dart';
 import 'package:secondhand_ecommerce/data/entities/chat_dummies/chat_dummies.dart';
+import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
+import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
+import 'package:secondhand_ecommerce/injection/injection_container.dart';
+import 'package:secondhand_ecommerce/presentation/main_widgets/main_submit_button.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/blocs/product_detail_bloc.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/delivery_method_section.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/delivery_method_section_item.dart';
@@ -22,7 +27,11 @@ import 'package:secondhand_ecommerce/presentation/product_detail/widgets/seller_
 import 'package:video_player/video_player.dart';
 
 class ProductDetailPage extends StatefulWidget {
-  const ProductDetailPage({super.key});
+  final ProductData productDetail;
+  const ProductDetailPage({
+    super.key,
+    required this.productDetail,
+  });
 
   @override
   State<ProductDetailPage> createState() => _ProductDetailPageState();
@@ -31,13 +40,16 @@ class ProductDetailPage extends StatefulWidget {
 class _ProductDetailPageState extends State<ProductDetailPage> {
   late ProductDetailBloc productDetailBloc;
   VideoPlayerController? videoController;
+  MessageDatasource messageDatasource = sl<MessageDatasource>();
+  LoginModels? login;
 
   @override
   void initState() {
     super.initState();
     setState(() {
       productDetailBloc =
-          ProductDetailBloc(localDatasource: context.read<LocalDatasource>());
+          ProductDetailBloc(localDatasource: context.read<LocalDatasource>())
+            ..add(FetchProductDetailResource());
     });
   }
 
@@ -47,9 +59,16 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
       create: (context) => productDetailBloc,
       child: BlocConsumer<ProductDetailBloc, ProductDetailState>(
         listener: (context, state) {
+          if (state is FetchProductDetailResourceSuccess) {
+            setState(() {
+              login = state.loginModels;
+            });
+          }
           if (state is OnChatSellerSuccess) {
             context.push('/chat-detail', extra: {
               'chat': ChatDummies.listChats().first,
+              'productSeller': widget.productDetail.seller,
+              'productData': widget.productDetail,
             });
           }
           if (state is OnChatSellerFailure) {
@@ -80,6 +99,16 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                   color: Colors.black,
                 ),
               ),
+              actions: [
+                if (login != null &&
+                    login!.pid == widget.productDetail.seller.sellerPid)
+                  Container(
+                    margin: const EdgeInsets.only(right: 16),
+                    child: const Icon(
+                      Icons.more_vert,
+                    ),
+                  ),
+              ],
             ),
             body: SingleChildScrollView(
               child: Column(
@@ -155,29 +184,63 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                           });
                         },
                       )),
-                  const ProductInformationSection(),
+                  ProductInformationSection(
+                    product: widget.productDetail,
+                  ),
                   Container(
                     margin: const EdgeInsets.only(top: 16, bottom: 24),
                     width: MediaQuery.of(context).size.width,
                     height: 1,
                     color: MainColors.gray300,
                   ),
-                  const ProductDetailSection(),
-                  const ProductDescriptionSection(),
+                  ProductDetailSection(
+                    product: widget.productDetail,
+                  ),
+                  ProductDescriptionSection(
+                    product: widget.productDetail,
+                  ),
                   const DeliveryMethodSection(),
-                  const SellerProfileSection(),
+                  SellerProfileSection(
+                    product: widget.productDetail,
+                  ),
                   const SizedBox(
                     height: 20,
                   ),
                 ],
               ),
             ),
-            bottomNavigationBar: ProductDetailBottomNavbar(
-              onAddcartTap: () {},
-              onChatTap: () {
-                productDetailBloc.add(OnChatSeller());
-              },
-            ),
+            bottomNavigationBar: login != null &&
+                    login!.pid == widget.productDetail.seller.sellerPid
+                ? Container(
+                    width: MediaQuery.of(context).size.width,
+                    height: 100,
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 35),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: const BorderRadius.only(
+                        topLeft: Radius.circular(8),
+                        topRight: Radius.circular(8),
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          offset: const Offset(0, -2),
+                          blurRadius: 10,
+                          color: Colors.black.withOpacity(.12),
+                        )
+                      ],
+                    ),
+                    child: MainSubmitButton(
+                        isEnabled: true,
+                        title: 'View insights',
+                        onPressed: () {}),
+                  )
+                : ProductDetailBottomNavbar(
+                    onAddcartTap: () {},
+                    onChatTap: () {
+                      // messageDatasource.insertMessage();
+                      productDetailBloc.add(OnChatSeller());
+                    },
+                  ),
           );
         },
       ),

@@ -23,3 +23,27 @@ class OnChatSellerFailure extends ProductDetailState {
 }
 
 class OnChatSellerSuccess extends ProductDetailState {}
+
+class FetchProductDetailResourceLoading extends ProductDetailState {}
+
+class FetchProductDetailResourceFailure extends ProductDetailState {
+  final String message;
+
+  const FetchProductDetailResourceFailure({
+    required this.message,
+  });
+
+  @override
+  List<Object> get props => [message];
+}
+
+class FetchProductDetailResourceSuccess extends ProductDetailState {
+  final LoginModels? loginModels;
+
+  const FetchProductDetailResourceSuccess({
+    this.loginModels,
+  });
+
+  @override
+  List<Object> get props => [];
+}

@@ -64,7 +64,6 @@ class _AddProductPageState extends State<AddProductPage> {
       create: (context) => addProductBloc,
       child: BlocConsumer<AddProductBloc, AddProductState>(
         listener: (context, state) {
-          print(state);
           if (state is OpenGalleryFailure) {}
           if (state is CompleteGalleryEditVideoLoading) {
             LoadingDialog.showLoadingDialog(context);
@@ -82,12 +81,11 @@ class _AddProductPageState extends State<AddProductPage> {
             LoadingDialog.showLoadingDialog(context);
           }
           if (state is SubmitNewProductFailure) {
-            print(state.message);
             context.pop();
           }
           if (state is SubmitNewProductSuccess) {
             context.pop();
-            context.pop();
+            context.pushReplacement('/shop-now');
           }
         },
         builder: (context, state) {
