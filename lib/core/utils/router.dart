@@ -111,13 +111,19 @@ final GoRouter router = GoRouter(
           path: 'chat-detail',
           builder: (BuildContext context, GoRouterState state) {
             var extra = state.extra as Map<String, dynamic>;
-            var chatDummies = extra['chat'] as ChatDummies;
             var seller = extra['productSeller'] as ProductSeller?;
             var product = extra['productData'] as ProductData?;
+            var chatId = extra['chatId'] as String;
+            final secondId = extra['secondId'] as String;
+            final productId = extra['productId'] as String;
+            final secondUsername = extra['secondUsername'] as String;
             return ChatDetailPage(
-              chatDummies: chatDummies,
               seller: seller,
               productData: product,
+              chatId: chatId,
+              secondId: secondId,
+              productId: productId,
+              secondUsername: secondUsername,
             );
           },
         ),

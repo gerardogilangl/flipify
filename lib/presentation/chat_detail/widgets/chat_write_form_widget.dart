@@ -4,7 +4,15 @@ import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 
 class ChatWriteFormWidget extends StatelessWidget {
-  const ChatWriteFormWidget({super.key});
+  final TextEditingController messageController;
+  final Function() onSendMessageTap;
+  final FocusNode focusNode;
+  const ChatWriteFormWidget({
+    super.key,
+    required this.messageController,
+    required this.onSendMessageTap,
+    required this.focusNode,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +43,8 @@ class ChatWriteFormWidget extends StatelessWidget {
                 child: Container(
                   margin: const EdgeInsets.only(top: 8),
                   child: TextFormField(
+                    focusNode: focusNode,
+                    controller: messageController,
                     expands: true,
                     maxLines: null,
                     minLines: null,
@@ -48,13 +58,16 @@ class ChatWriteFormWidget extends StatelessWidget {
                   ),
                 ),
               ),
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: MainColors.green500,
+              InkWell(
+                onTap: onSendMessageTap,
+                child: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: MainColors.green500,
+                  ),
+                  child: SvgPicture.asset('assets/icons/microphone.svg'),
                 ),
-                child: SvgPicture.asset('assets/icons/microphone.svg'),
               ),
             ],
           ),

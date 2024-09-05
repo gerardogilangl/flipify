@@ -165,6 +165,8 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
         if (uploaded.length == event.file.length) {
           emit(SubmitNewProductSuccess());
         }
+      } else {
+        emit(SubmitNewProductFailure(message: 'Upload failure'));
       }
     } catch (e) {
       print(e);

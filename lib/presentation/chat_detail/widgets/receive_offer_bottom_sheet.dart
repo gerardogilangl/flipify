@@ -7,10 +7,16 @@ import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/chat_write
 class ReceiveOfferBottomSheet extends StatefulWidget {
   final int index;
   final Function(int inndex) onTabChanged;
+  final TextEditingController messageController;
+  final FocusNode focusNode;
+  final Function() onSendMessageTap;
   const ReceiveOfferBottomSheet({
     super.key,
     required this.index,
     required this.onTabChanged,
+    required this.messageController,
+    required this.onSendMessageTap,
+    required this.focusNode,
   });
 
   @override
@@ -51,7 +57,11 @@ class _ReceiveOfferBottomSheetState extends State<ReceiveOfferBottomSheet> {
             ],
           ),
           if (widget.index == 0)
-            const ChatWriteFormWidget()
+            ChatWriteFormWidget(
+              messageController: widget.messageController,
+              onSendMessageTap: widget.onSendMessageTap,
+              focusNode: widget.focusNode,
+            )
           else
             Container(
               padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 16),

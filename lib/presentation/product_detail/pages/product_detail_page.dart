@@ -66,7 +66,12 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           }
           if (state is OnChatSellerSuccess) {
             context.push('/chat-detail', extra: {
-              'chat': ChatDummies.listChats().first,
+              'chatId':
+                  '${login!.pid}:${widget.productDetail.seller.sellerPid}:${widget.productDetail.id}',
+              'secondId': widget.productDetail.seller.sellerPid,
+              'productId': widget.productDetail.id.toString(),
+              'secondUsername':
+                  '${widget.productDetail.seller.firstName} ${widget.productDetail.seller.lastName}',
               'productSeller': widget.productDetail.seller,
               'productData': widget.productDetail,
             });
@@ -237,7 +242,6 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 : ProductDetailBottomNavbar(
                     onAddcartTap: () {},
                     onChatTap: () {
-                      // messageDatasource.insertMessage();
                       productDetailBloc.add(OnChatSeller());
                     },
                   ),

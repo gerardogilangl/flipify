@@ -55,7 +55,6 @@ class _ShopPageState extends State<ShopPage> {
       create: (context) => shopBloc,
       child: BlocConsumer<ShopBloc, ShopState>(
         listener: (context, state) {
-          log(state.toString());
           if (state is FetchShopResourcesSuccess) {
             setState(() {
               login = state.login;

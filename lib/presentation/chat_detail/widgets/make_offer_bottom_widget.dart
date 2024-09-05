@@ -8,13 +8,21 @@ class ChatDetailBottomWidget extends StatelessWidget {
   final int index;
   final Function(int val) onTabChanged;
   final TextEditingController priceController;
+  final TextEditingController messageController;
   final Function(String val) onSelectedPrice;
+  final Function() onSendMessageTap;
+  final Function() onSubmitOffer;
+  final FocusNode focusNode;
   const ChatDetailBottomWidget({
     super.key,
     required this.index,
     required this.onTabChanged,
     required this.priceController,
+    required this.messageController,
     required this.onSelectedPrice,
+    required this.onSendMessageTap,
+    required this.focusNode,
+    required this.onSubmitOffer,
   });
 
   @override
@@ -49,10 +57,17 @@ class ChatDetailBottomWidget extends StatelessWidget {
             ],
           ),
           if (index == 0)
-            const ChatWriteFormWidget()
+            ChatWriteFormWidget(
+              focusNode: focusNode,
+              messageController: messageController,
+              onSendMessageTap: onSendMessageTap,
+            )
           else
             MakeOfferWidget(
-                priceController: priceController, onSelectedPrice: (e) {}),
+              priceController: priceController,
+              onSelectedPrice: onSelectedPrice,
+              onSubmitOffer: onSubmitOffer,
+            ),
         ],
       ),
     );

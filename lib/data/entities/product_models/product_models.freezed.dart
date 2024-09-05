@@ -175,7 +175,7 @@ mixin _$ProductData {
   int get id => throw _privateConstructorUsedError;
   @HiveField(1)
   @JsonKey(name: 'category_id')
-  String? get categoryId => throw _privateConstructorUsedError;
+  int? get categoryId => throw _privateConstructorUsedError;
   @HiveField(2)
   String get title => throw _privateConstructorUsedError;
   @HiveField(3)
@@ -228,7 +228,7 @@ abstract class $ProductDataCopyWith<$Res> {
   @useResult
   $Res call(
       {@HiveField(0) int id,
-      @HiveField(1) @JsonKey(name: 'category_id') String? categoryId,
+      @HiveField(1) @JsonKey(name: 'category_id') int? categoryId,
       @HiveField(2) String title,
       @HiveField(3) String description,
       @HiveField(4) String price,
@@ -289,7 +289,7 @@ class _$ProductDataCopyWithImpl<$Res, $Val extends ProductData>
       categoryId: freezed == categoryId
           ? _value.categoryId
           : categoryId // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as int?,
       title: null == title
           ? _value.title
           : title // ignore: cast_nullable_to_non_nullable
@@ -376,7 +376,7 @@ abstract class _$$ProductDataImplCopyWith<$Res>
   @useResult
   $Res call(
       {@HiveField(0) int id,
-      @HiveField(1) @JsonKey(name: 'category_id') String? categoryId,
+      @HiveField(1) @JsonKey(name: 'category_id') int? categoryId,
       @HiveField(2) String title,
       @HiveField(3) String description,
       @HiveField(4) String price,
@@ -436,7 +436,7 @@ class __$$ProductDataImplCopyWithImpl<$Res>
       categoryId: freezed == categoryId
           ? _value.categoryId
           : categoryId // ignore: cast_nullable_to_non_nullable
-              as String?,
+              as int?,
       title: null == title
           ? _value.title
           : title // ignore: cast_nullable_to_non_nullable
@@ -549,7 +549,7 @@ class _$ProductDataImpl extends _ProductData {
   @override
   @HiveField(1)
   @JsonKey(name: 'category_id')
-  final String? categoryId;
+  final int? categoryId;
   @override
   @HiveField(2)
   final String title;
@@ -696,7 +696,7 @@ abstract class _ProductData extends ProductData {
           {@HiveField(0) required final int id,
           @HiveField(1)
           @JsonKey(name: 'category_id')
-          required final String? categoryId,
+          required final int? categoryId,
           @HiveField(2) required final String title,
           @HiveField(3) required final String description,
           @HiveField(4) required final String price,
@@ -735,7 +735,7 @@ abstract class _ProductData extends ProductData {
   @override
   @HiveField(1)
   @JsonKey(name: 'category_id')
-  String? get categoryId;
+  int? get categoryId;
   @override
   @HiveField(2)
   String get title;

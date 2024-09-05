@@ -68,6 +68,11 @@ dependencies:
   hive: ^2.2.3
   hive_flutter: ^1.1.0
 
+  # Cached Images
+  cached_network_image: ^3.2.2
+
+  grouped_list: ^6.0.0
+
   cupertino_icons: ^1.0.6
 
   intl: any

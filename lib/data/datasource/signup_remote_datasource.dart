@@ -36,8 +36,6 @@ class SignupRemoteDatasourceImpl implements SignupRemoteDatasource {
             },
           ));
 
-      log(response.body);
-
       if (response.statusCode == 200) {
         return {'message': 'success'};
       } else {

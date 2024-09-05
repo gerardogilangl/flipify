@@ -30,7 +30,7 @@ class ProductDetailSection extends StatelessWidget {
           ),
           ProductDetailSectionItem(
             title: 'Category',
-            value: product.categoryId ?? '-',
+            value: '${product.categoryId ?? '-'}',
           ),
           ProductDetailSectionItem(
             title: 'Size (W x L x H)',

@@ -326,14 +326,12 @@ class _CameraPickerPageState extends State<CameraPickerPage>
                                     try {
                                       if (cameraController
                                           .value.isTakingPicture) {
-                                        log('camera is taking a picture');
                                       } else {
                                         await _initializeControllerFuture;
                                         await cameraController
                                             .takePicture()
                                             .then((file) {
                                           if (mounted) {
-                                            log(file.name.toString());
                                             setState(() {
                                               capturedImages.add(file);
                                             });

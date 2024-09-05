@@ -5,10 +5,12 @@ import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 class MakeOfferWidget extends StatelessWidget {
   final TextEditingController priceController;
   final Function(String val) onSelectedPrice;
+  final Function() onSubmitOffer;
   MakeOfferWidget({
     super.key,
     required this.priceController,
     required this.onSelectedPrice,
+    required this.onSubmitOffer,
   });
 
   List<String> listPrice = [
@@ -187,7 +189,7 @@ class MakeOfferWidget extends StatelessWidget {
                   ),
                 ),
                 ElevatedButton(
-                  onPressed: () {},
+                  onPressed: onSubmitOffer,
                   style: ElevatedButton.styleFrom(
                     minimumSize: const Size(90, 50),
                     shadowColor: Colors.transparent,

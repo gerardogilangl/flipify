@@ -28,6 +28,7 @@ class ProductCard extends StatefulWidget {
 class _ProductCardState extends State<ProductCard> {
   String mediaType = '';
   VideoPlayerController? videoPlayerController;
+  NetworkImage? errorImage;
   @override
   void initState() {
     super.initState();
@@ -84,15 +85,22 @@ class _ProductCardState extends State<ProductCard> {
                       topLeft: Radius.circular(8),
                       topRight: Radius.circular(8)),
                   image: DecorationImage(
-                    image: NetworkImage(
-                      widget.product != null
-                          ? widget.product!.image
-                          : widget.productData != null &&
-                                  widget.productData!.images.isNotEmpty
-                              ? '${ApiClients.mediaUrl}/${widget.productData!.images.first.image}'
-                              : 'https://images.tokopedia.net/img/cache/700/VqbcmM/2023/11/7/8effe035-c2e0-4785-8f60-60079ff785ab.jpg',
-                    ),
+                    image: errorImage ??
+                        NetworkImage(
+                          widget.product != null
+                              ? widget.product!.image
+                              : widget.productData != null &&
+                                      widget.productData!.images.isNotEmpty
+                                  ? '${ApiClients.mediaUrl}/${widget.productData!.images.first.image}'
+                                  : 'https://images.tokopedia.net/img/cache/700/VqbcmM/2023/11/7/8effe035-c2e0-4785-8f60-60079ff785ab.jpg',
+                        ),
                     fit: BoxFit.cover,
+                    onError: (err, stack) {
+                      setState(() {
+                        errorImage = const NetworkImage(
+                            'https://images.tokopedia.net/img/cache/700/VqbcmM/2023/11/7/8effe035-c2e0-4785-8f60-60079ff785ab.jpg');
+                      });
+                    },
                   ),
                 ),
                 padding: const EdgeInsets.all(10),

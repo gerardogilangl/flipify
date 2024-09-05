@@ -24,7 +24,7 @@ class ProductData extends HiveObject with _$ProductData {
   @HiveType(typeId: 2)
   factory ProductData(
       {@HiveField(0) required int id,
-      @HiveField(1) @JsonKey(name: 'category_id') required String? categoryId,
+      @HiveField(1) @JsonKey(name: 'category_id') required int? categoryId,
       @HiveField(2) required String title,
       @HiveField(3) required String description,
       @HiveField(4) required String price,

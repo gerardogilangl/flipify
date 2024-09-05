@@ -52,7 +52,7 @@ class ProductDataImplAdapter extends TypeAdapter<_$ProductDataImpl> {
     };
     return _$ProductDataImpl(
       id: fields[0] as int,
-      categoryId: fields[1] as String?,
+      categoryId: fields[1] as int?,
       title: fields[2] as String,
       description: fields[3] as String,
       price: fields[4] as String,
@@ -224,7 +224,7 @@ Map<String, dynamic> _$$ProductModelsImplToJson(_$ProductModelsImpl instance) =>
 _$ProductDataImpl _$$ProductDataImplFromJson(Map<String, dynamic> json) =>
     _$ProductDataImpl(
       id: (json['id'] as num).toInt(),
-      categoryId: json['category_id'] as String?,
+      categoryId: (json['category_id'] as num?)?.toInt(),
       title: json['title'] as String,
       description: json['description'] as String,
       price: json['price'] as String,
