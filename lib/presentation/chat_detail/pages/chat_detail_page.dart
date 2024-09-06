@@ -120,11 +120,17 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                                   element['timeStamp'].seconds * 1000)),
                           groupSeparatorBuilder: (String groupByValue) {
                             var type = '';
-                            if (DateTime.parse(groupByValue)
-                                    .difference(DateTime.now())
-                                    .inDays ==
-                                0) {
+                            var difference = DateTime.parse(groupByValue)
+                                .difference(DateTime.now())
+                                .inDays;
+
+                            if (difference == 0) {
                               type = 'Today';
+                            } else if (difference == -1) {
+                              type = 'Yesterday';
+                            } else if (difference <= -6) {
+                              type = DateFormat('EEEE')
+                                  .format(DateTime.parse(groupByValue));
                             } else {
                               type = groupByValue;
                             }
