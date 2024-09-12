@@ -41,6 +41,7 @@ class MessageDatasourceImpl implements MessageDatasource {
         'secondUsername': secondUsername,
         'lastMessage': message,
         'productId': productId,
+        'offer': offer,
         'timeStamp': DateTime.now(),
       }).then((val) {
         var docs = messages.doc(docsId);
