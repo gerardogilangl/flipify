@@ -28,6 +28,10 @@ abstract class ProductRemoteDatasource {
     required String id,
     required File file,
   });
+
+  Future<Map<String, dynamic>> fetchProductDetail({
+    required String productId,
+  });
 }
 
 class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
@@ -65,22 +69,22 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
           ? localDatasource.loginData!.token
           : '';
 
-      print(json.encode({
-        "title": title,
-        "category_id": 0,
-        "description": description,
-        "price": price,
-        "dimension_width": dimensionWidth,
-        "dimension_height": dimensionHeight,
-        "dimension_length": dimensionLength,
-        "dimension_weight": dimensionWeight,
-        "brand": brand,
-        "material": material,
-        "stock": 3,
-        "sku": "12899944",
-        "condition": condition,
-        "tags": ["ok", "yes"]
-      }));
+      // print(json.encode({
+      //   "title": title,
+      //   "category_id": 0,
+      //   "description": description,
+      //   "price": price,
+      //   "dimension_width": dimensionWidth,
+      //   "dimension_height": dimensionHeight,
+      //   "dimension_length": dimensionLength,
+      //   "dimension_weight": dimensionWeight,
+      //   "brand": brand,
+      //   "material": material,
+      //   "stock": 3,
+      //   "sku": "12899944",
+      //   "condition": condition,
+      //   "tags": ["ok", "yes"]
+      // }));
 
       final response = await http.post(Uri.parse(ApiClients.newProductUrl),
           headers: {
@@ -147,6 +151,20 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
     } catch (e) {
       print(e);
       throw RemoteException(message: e.toString());
+    }
+  }
+
+  @override
+  Future<Map<String, dynamic>> fetchProductDetail({
+    required String productId,
+  }) async {
+    try {
+      final response =
+          await http.get(Uri.parse(ApiClients.productDetaiUrl(id: productId)));
+
+      return json.decode(response.body) as Map<String, dynamic>;
+    } catch (e) {
+      rethrow;
     }
   }
 }

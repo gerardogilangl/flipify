@@ -1,10 +1,13 @@
 import 'package:bloc/bloc.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:equatable/equatable.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
 import 'package:secondhand_ecommerce/data/datasource/message_datasource.dart';
+import 'package:secondhand_ecommerce/data/datasource/product_remote_datasource.dart';
 import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
+import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/injection/injection_container.dart';
 
 part 'chat_detail_event.dart';
@@ -12,6 +15,7 @@ part 'chat_detail_state.dart';
 
 class ChatDetailBloc extends Bloc<ChatDetailEvent, ChatDetailState> {
   var messageRemoteDatasource = sl<MessageDatasource>();
+  var productRemoteDatasource = sl<ProductRemoteDatasource>();
   LocalDatasource localDatasource;
   ChatDetailBloc({
     required this.localDatasource,
@@ -50,12 +54,29 @@ class ChatDetailBloc extends Bloc<ChatDetailEvent, ChatDetailState> {
   }
 
   void mapFetchChatDetailResourcesToState(
-      FetchChatDetailResources event, emit) {
+      FetchChatDetailResources event, emit) async {
     emit(FetchChatDetailResourcesLoading());
-    try {
-      emit(FetchChatDetailResourcesSuccess(login: localDatasource.loginData));
-    } catch (e) {
-      emit(FetchChatDetailResourcesFailure(message: e.toString()));
+    // try {
+    var chat = await FirebaseFirestore.instance
+        .collection('messages')
+        .doc(event.chatId)
+        .get();
+    Map<String, dynamic> productResponse = {};
+
+    if (chat.data() != null) {
+      productResponse = await productRemoteDatasource.fetchProductDetail(
+          productId: chat.data()!['productId']);
     }
+
+    emit(
+      FetchChatDetailResourcesSuccess(
+        login: localDatasource.loginData,
+        productData:
+            chat.data() != null ? ProductData.fromJson(productResponse) : null,
+      ),
+    );
+    // } catch (e) {
+    //   emit(FetchChatDetailResourcesFailure(message: e.toString()));
+    // }
   }
 }

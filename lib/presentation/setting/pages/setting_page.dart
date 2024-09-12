@@ -61,6 +61,14 @@ class _SettingPageState extends State<SettingPage> {
                     },
                   ),
                   SettingMenu(
+                    icon: 'assets/icons/globe.svg',
+                    title: 'Language',
+                    onTap: () {
+                      context.push('/language');
+                    },
+                    desc: 'English',
+                  ),
+                  SettingMenu(
                     icon: 'assets/icons/notifications.svg',
                     title: 'Notifications',
                     onTap: () {},

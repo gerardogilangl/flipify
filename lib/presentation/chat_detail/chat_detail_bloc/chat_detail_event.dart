@@ -7,7 +7,16 @@ class ChatDetailEvent extends Equatable {
   List<Object> get props => [];
 }
 
-class FetchChatDetailResources extends ChatDetailEvent {}
+class FetchChatDetailResources extends ChatDetailEvent {
+  final String chatId;
+
+  const FetchChatDetailResources({
+    required this.chatId,
+  });
+
+  @override
+  List<Object> get props => [];
+}
 
 class SendChatMessage extends ChatDetailEvent {
   final String secondId;

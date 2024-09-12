@@ -25,7 +25,7 @@ class ChatBubbleWidget extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
-            color: e['secondId'] == userId
+            color: e['secondId'] == userId && e['offer'] == null
                 ? Colors.white
                 : e['offer'] != null
                     ? MainColors.purple500
@@ -41,7 +41,7 @@ class ChatBubbleWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      'YOUR OFFER',
+                      e['secondId'] == userId ? 'OFFER' : 'YOUR OFFER',
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -94,7 +94,7 @@ class ChatBubbleWidget extends StatelessWidget {
                     e['timeStamp'].seconds * 1000)),
                 style: MainFonts.mainFonts.copyWith(
                   fontSize: 14,
-                  color: e['secondId'] == userId
+                  color: e['secondId'] == userId && e['offer'] == null
                       ? MainColors.gray500
                       : Colors.white,
                 ),

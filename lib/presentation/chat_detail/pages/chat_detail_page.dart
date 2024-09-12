@@ -42,6 +42,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
   ChatDetailBloc? chatDetailBloc;
   LoginModels? login;
   int bottomIndex = 0;
+  ProductData? productDetail;
 
   TextEditingController priceController = TextEditingController();
   TextEditingController messageController = TextEditingController();
@@ -62,22 +63,32 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => chatDetailBloc!..add(FetchChatDetailResources()),
+      create: (context) => chatDetailBloc!
+        ..add(
+          FetchChatDetailResources(
+            chatId: widget.chatId,
+          ),
+        ),
       child: DefaultTabController(
         length: 2,
         child: Scaffold(
             resizeToAvoidBottomInset: false,
             backgroundColor: MainColors.teal50,
             appBar: ChatDetailHeader(
-              secondName: widget.secondUsername,
+              secondName: login != null && widget.secondId == login!.pid
+                  ? widget.secondUsername
+                  : '',
               // chat: widget.chatDummies,
-              product: widget.productData,
+              // productName: ,
+              product: widget.productData ?? productDetail,
             ),
             body: BlocConsumer<ChatDetailBloc, ChatDetailState>(
               listener: (context, state) {
+                print(state);
                 if (state is FetchChatDetailResourcesSuccess) {
                   setState(() {
                     login = state.login;
+                    productDetail = state.productData;
                     scrollToMax();
                   });
                 }
@@ -107,7 +118,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                         .orderBy('timeStamp')
                         .snapshots(),
                     builder: (context, snapshot) {
-                      if (snapshot.hasData) {
+                      if (snapshot.hasData && login != null) {
                         var list = snapshot.data!.docs.map((e) {
                           return e.data();
                         }).toList();
@@ -164,7 +175,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                           order: GroupedListOrder.ASC,
                         );
                       }
-                      return const CircularProgressIndicator();
+                      return Center(child: const CircularProgressIndicator());
                     });
               },
             ),

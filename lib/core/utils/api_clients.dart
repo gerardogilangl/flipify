@@ -6,6 +6,10 @@ class ApiClients {
   static String productsUrl = '$apiBaseUrl/products';
   static String productUrl = '$userUrl/product';
   static String uploadUrl = '$apiBaseUrl/upload';
+  static String productDetaiUrl({required String id}) {
+    return '$apiBaseUrl/product/$id';
+  }
+
   static String productImageUrl({required String id}) {
     return '$uploadUrl/$id/product_image_file';
   }

@@ -103,6 +103,7 @@ flutter:
     - assets/wishlist/
     - assets/payment/
     - assets/vector/
+    - assets/flags/
 
   fonts:
     - family: Inter

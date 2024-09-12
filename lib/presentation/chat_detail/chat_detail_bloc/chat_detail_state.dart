@@ -39,9 +39,11 @@ class FetchChatDetailResourcesFailure extends ChatDetailState {
 
 class FetchChatDetailResourcesSuccess extends ChatDetailState {
   final LoginModels? login;
+  final ProductData? productData;
 
   const FetchChatDetailResourcesSuccess({
     required this.login,
+    this.productData,
   });
 
   @override

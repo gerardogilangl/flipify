@@ -10,6 +10,7 @@ class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
   // final ChatDummies chat;
   final ProductData? product;
   final String? secondName;
+
   const ChatDetailHeader({
     super.key,
     // required this.chat,
@@ -132,7 +133,7 @@ class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              product != null ? product!.title : 'Product name',
+                              product != null ? product!.title : 'N/A',
                               style: MainFonts.mainFonts.copyWith(
                                 fontSize: 16,
                                 color: Colors.black,
