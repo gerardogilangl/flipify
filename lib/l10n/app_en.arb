@@ -82,5 +82,7 @@
     "requestAccountDeletionText": "Request account deletion",
     "helpCenterText": "Help Center",
     "ourCustomerServiceText": "Our Customer Service",
-    "signoutText": "Sign Out"
+    "signoutText": "Sign Out",
+    "languageText": "Language",
+    "usersText": "users"
 }

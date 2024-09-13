@@ -23,3 +23,25 @@ class SignoutUserFailure extends SettingState {
 }
 
 class SignoutUserSuccess extends SettingState {}
+
+class FetchSettingResourceLoading extends SettingState {}
+
+class FetchSettingResourceFailure extends SettingState {
+  final String message;
+
+  const FetchSettingResourceFailure({
+    required this.message,
+  });
+
+  @override
+  List<Object> get props => [message];
+}
+
+class FetchSettingResourceSuccess extends SettingState {
+  final String locale;
+
+  const FetchSettingResourceSuccess({required this.locale});
+
+  @override
+  List<Object> get props => [locale];
+}

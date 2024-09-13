@@ -19,10 +19,10 @@ class LanguageModels {
   static List<LanguageModels> listLanguage() {
     return [
       const LanguageModels(
-          image: 'assets/flags/us-flag.png', langCode: 'EN', title: 'English'),
+          image: 'assets/flags/us-flag.png', langCode: 'en', title: 'English'),
       const LanguageModels(
           image: 'assets/flags/idn-flag.png',
-          langCode: 'ID',
+          langCode: 'id',
           title: 'Indonesia'),
     ];
   }

@@ -209,7 +209,11 @@ final GoRouter router = GoRouter(
         GoRoute(
             path: 'language',
             builder: (context, state) {
-              return const LanguagePage();
+              var extra = state.extra as Map<String, dynamic>;
+              var locale = extra['locale'] as String;
+              return LanguagePage(
+                locale: locale,
+              );
             }),
       ],
     ),

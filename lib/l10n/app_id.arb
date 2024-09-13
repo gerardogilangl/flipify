@@ -82,5 +82,7 @@
     "requestAccountDeletionText": "Minta penghapusan akun",
     "helpCenterText": "Pusat Bantuan",
     "ourCustomerServiceText": "Layanan Pelanggan kami",
-    "signoutText": "Keluar"
+    "signoutText": "Keluar",
+    "languageText": "Bahasa",
+    "usersText": "pengguna"
 }

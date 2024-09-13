@@ -32,6 +32,10 @@ abstract class ProductRemoteDatasource {
   Future<Map<String, dynamic>> fetchProductDetail({
     required String productId,
   });
+
+  Future<Map<String, dynamic>> wishlistNew({
+    required String productId,
+  });
 }
 
 class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
@@ -161,6 +165,29 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
     try {
       final response =
           await http.get(Uri.parse(ApiClients.productDetaiUrl(id: productId)));
+
+      return json.decode(response.body) as Map<String, dynamic>;
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<Map<String, dynamic>> wishlistNew({required String productId}) async {
+    try {
+      var token = localDatasource.loginData != null
+          ? localDatasource.loginData!.token
+          : '';
+      var userId = localDatasource.loginData != null
+          ? localDatasource.loginData!.pid
+          : '';
+      final response =
+          await http.post(Uri.parse(ApiClients.wishlistNewUrl), headers: {
+        HttpHeaders.authorizationHeader: 'Bearer $token',
+      }, body: {
+        "product_id": productId,
+        "user_id": userId
+      });
 
       return json.decode(response.body) as Map<String, dynamic>;
     } catch (e) {

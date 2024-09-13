@@ -10,6 +10,7 @@ import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
 import 'package:secondhand_ecommerce/firebase_options.dart';
 import 'package:secondhand_ecommerce/injection/injection_container.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:secondhand_ecommerce/presentation/bloc/translation_bloc.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,11 +21,14 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
 
-  runApp(const MyApp());
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  MyApp({super.key});
+
+  var translationBloc = TranslationBloc();
+  String locale = 'en';
 
   @override
   Widget build(BuildContext context) {
@@ -32,15 +36,28 @@ class MyApp extends StatelessWidget {
       providers: [
         RepositoryProvider<LocalDatasource>(create: (_) => LocalDatasource()),
       ],
-      child: MaterialApp.router(
-        routerConfig: router,
-        title: 'Secondhand Ecommerce',
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        theme: ThemeData(
-          colorScheme:
-              ColorScheme.fromSeed(seedColor: MainColors.primaryPurple),
-          useMaterial3: true,
+      child: BlocProvider(
+        create: (context) => translationBloc..add(FetchTranslation()),
+        child: BlocConsumer<TranslationBloc, TranslationState>(
+          listener: (context, state) {
+            if (state is FetchTranslationSuccess) {
+              locale = state.locale;
+            }
+          },
+          builder: (context, state) {
+            return MaterialApp.router(
+              routerConfig: router,
+              locale: Locale(locale),
+              title: 'Secondhand Ecommerce',
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              theme: ThemeData(
+                colorScheme:
+                    ColorScheme.fromSeed(seedColor: MainColors.primaryPurple),
+                useMaterial3: true,
+              ),
+            );
+          },
         ),
       ),
     );

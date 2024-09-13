@@ -9,6 +9,7 @@ import 'package:secondhand_ecommerce/presentation/setting/blocs/setting_bloc.dar
 import 'package:secondhand_ecommerce/presentation/setting/widgets/setting_content_gap.dart';
 import 'package:secondhand_ecommerce/presentation/setting/widgets/setting_header.dart';
 import 'package:secondhand_ecommerce/presentation/setting/widgets/setting_menu.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SettingPage extends StatefulWidget {
   const SettingPage({super.key});
@@ -19,12 +20,14 @@ class SettingPage extends StatefulWidget {
 
 class _SettingPageState extends State<SettingPage> {
   late SettingBloc settingBloc;
+  String locale = 'en';
 
   @override
   void initState() {
     setState(() {
       settingBloc =
-          SettingBloc(localDatasource: context.read<LocalDatasource>());
+          SettingBloc(localDatasource: context.read<LocalDatasource>())
+            ..add(FetchSettingResource());
     });
     super.initState();
   }
@@ -32,11 +35,16 @@ class _SettingPageState extends State<SettingPage> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider<SettingBloc>(
-      create: (context) => settingBloc,
+      create: (context) => settingBloc..add(FetchSettingResource()),
       child: BlocConsumer<SettingBloc, SettingState>(
         listener: (context, state) {
           if (state is SignoutUserSuccess) {
             context.pushReplacement('/');
+          }
+          if (state is FetchSettingResourceSuccess) {
+            setState(() {
+              locale = state.locale;
+            });
           }
         },
         builder: (context, state) {
@@ -48,53 +56,54 @@ class _SettingPageState extends State<SettingPage> {
                 children: [
                   SettingMenu(
                     icon: 'assets/bottomnav/userbox.svg',
-                    title: 'Edit Profile',
+                    title: AppLocalizations.of(context)!.editProfileText,
                     onTap: () {
                       context.push('/edit-profile');
                     },
                   ),
                   SettingMenu(
                     icon: 'assets/icons/home-outlined.svg',
-                    title: 'My Address List',
+                    title: AppLocalizations.of(context)!.myAddressListText,
                     onTap: () {
                       context.push('/delivery-address');
                     },
                   ),
                   SettingMenu(
                     icon: 'assets/icons/globe.svg',
-                    title: 'Language',
+                    title: AppLocalizations.of(context)!.languageText,
                     onTap: () {
-                      context.push('/language');
+                      context.push('/language', extra: {'locale': locale});
                     },
-                    desc: 'English',
+                    desc: locale == 'en' ? 'English' : 'Indonesia',
                   ),
                   SettingMenu(
                     icon: 'assets/icons/notifications.svg',
-                    title: 'Notifications',
+                    title: AppLocalizations.of(context)!.notificationText,
                     onTap: () {},
                   ),
                   const SettingContentGap(),
                   SettingMenu(
                     icon: 'assets/icons/lock-keyhole.svg',
-                    title: 'Change Password',
+                    title: AppLocalizations.of(context)!.changePasswordText,
                     onTap: () {},
                   ),
                   SettingMenu(
                     icon: 'assets/icons/slash-circle.svg',
-                    title: 'Blocked',
+                    title: AppLocalizations.of(context)!.blockedText,
                     onTap: () {},
-                    desc: '8 users',
+                    desc: '8 ${AppLocalizations.of(context)!.usersText}',
                   ),
                   SettingMenu(
                     icon: 'assets/icons/trash.svg',
-                    title: 'Request account deletion',
+                    title: AppLocalizations.of(context)!
+                        .requestAccountDeletionText,
                     onTap: () {},
                     hideArrow: true,
                   ),
                   const SettingContentGap(),
                   SettingMenu(
                     icon: 'assets/icons/annotation-info.svg',
-                    title: 'Help Center',
+                    title: AppLocalizations.of(context)!.helpCenterText,
                     onTap: () {},
                   ),
                   SettingMenu(
@@ -104,7 +113,7 @@ class _SettingPageState extends State<SettingPage> {
                   ),
                   SettingMenu(
                     icon: 'assets/icons/headphones.svg',
-                    title: 'Our Customer Service',
+                    title: AppLocalizations.of(context)!.ourCustomerServiceText,
                     onTap: () {},
                   ),
                   const SettingContentGap(),
@@ -121,7 +130,7 @@ class _SettingPageState extends State<SettingPage> {
                       ),
                       child: Center(
                         child: Text(
-                          'Sign Out',
+                          AppLocalizations.of(context)!.signoutText,
                           style: MainFonts.mainFonts.copyWith(
                             fontSize: 16,
                             fontWeight: FontWeight.w500,

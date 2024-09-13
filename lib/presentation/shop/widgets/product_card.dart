@@ -108,11 +108,22 @@ class _ProductCardState extends State<ProductCard> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SvgPicture.asset(
-                      'assets/icons/favorite_outlined.svg',
-                      width: 24,
-                      colorFilter:
-                          const ColorFilter.mode(Colors.white, BlendMode.srcIn),
+                    Container(
+                      decoration: BoxDecoration(
+                        boxShadow: [
+                          BoxShadow(
+                            offset: const Offset(0, 2),
+                            color: Colors.black.withOpacity(.12),
+                            blurRadius: 12,
+                          )
+                        ],
+                      ),
+                      child: SvgPicture.asset(
+                        'assets/icons/favorite_outlined.svg',
+                        width: 24,
+                        colorFilter: const ColorFilter.mode(
+                            Colors.white, BlendMode.srcIn),
+                      ),
                     ),
                   ],
                 ),

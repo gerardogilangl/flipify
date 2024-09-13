@@ -8,3 +8,5 @@ class SettingEvent extends Equatable {
 }
 
 class SignoutUser extends SettingEvent {}
+
+class FetchSettingResource extends SettingEvent {}

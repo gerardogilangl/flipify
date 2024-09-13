@@ -3,7 +3,8 @@ import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 
 class LanguageBottomNavWidget extends StatelessWidget {
-  const LanguageBottomNavWidget({super.key});
+  final Function() onTap;
+  const LanguageBottomNavWidget({super.key, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +31,7 @@ class LanguageBottomNavWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           ElevatedButton(
-            onPressed: () {},
+            onPressed: onTap,
             style: ElevatedButton.styleFrom(
               minimumSize: Size(MediaQuery.of(context).size.width - 32, 50),
               backgroundColor: MainColors.primaryPurple,
