@@ -130,17 +130,44 @@ class _ProductCardState extends State<ProductCard> {
               )
             else
               Container(
+                padding: const EdgeInsets.all(10),
                 height: MediaQuery.of(context).size.height / 4.5,
                 decoration: const BoxDecoration(
                   borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(8),
                       topRight: Radius.circular(8)),
                 ),
-                child: ClipRRect(
-                    borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(8),
-                        topRight: Radius.circular(8)),
-                    child: VideoPlayer(videoPlayerController!)),
+                child: Stack(
+                  children: [
+                    ClipRRect(
+                        borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(8),
+                            topRight: Radius.circular(8)),
+                        child: VideoPlayer(videoPlayerController!)),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            boxShadow: [
+                              BoxShadow(
+                                offset: const Offset(0, 2),
+                                color: Colors.black.withOpacity(.12),
+                                blurRadius: 12,
+                              )
+                            ],
+                          ),
+                          child: SvgPicture.asset(
+                            'assets/icons/favorite_outlined.svg',
+                            width: 24,
+                            colorFilter: const ColorFilter.mode(
+                                Colors.white, BlendMode.srcIn),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             Container(
               margin: const EdgeInsets.all(8),

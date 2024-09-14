@@ -45,15 +45,15 @@ class ChatCardWidget extends StatelessWidget {
                               margin: const EdgeInsets.only(right: 8),
                               width: 48,
                               height: 48,
-                              decoration: BoxDecoration(
+                              decoration: const BoxDecoration(
                                 shape: BoxShape.circle,
-                                border: Border.all(
-                                  color: MainColors.red700,
-                                ),
+                                // border: Border.all(
+                                //   color: MainColors.red700,
+                                // ),
                                 color: MainColors.gray300,
-                                image: const DecorationImage(
+                                image: DecorationImage(
                                   image: NetworkImage(
-                                    'https://images.unsplash.com/photo-1468218457742-ee484fe2fe4c?q=80&w=3273&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+                                    'https://static-00.iconduck.com/assets.00/profile-default-icon-2048x2045-u3j7s5nj.png',
                                   ),
                                   fit: BoxFit.cover,
                                 ),

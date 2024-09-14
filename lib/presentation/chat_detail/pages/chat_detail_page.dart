@@ -78,13 +78,10 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
               secondName: login != null && widget.secondId == login!.pid
                   ? widget.secondUsername
                   : '',
-              // chat: widget.chatDummies,
-              // productName: ,
               product: widget.productData ?? productDetail,
             ),
             body: BlocConsumer<ChatDetailBloc, ChatDetailState>(
               listener: (context, state) {
-                print(state);
                 if (state is FetchChatDetailResourcesSuccess) {
                   setState(() {
                     login = state.login;
