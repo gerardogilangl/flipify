@@ -16,6 +16,7 @@ class CancelBottomSheet {
     String selectedReason = reasons.first;
     showModalBottomSheet(
         context: context,
+        isScrollControlled: true,
         backgroundColor: Colors.white,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.only(
@@ -89,6 +90,30 @@ class CancelBottomSheet {
                                 ),
                               ],
                             ),
+                            if (e == reasons.last &&
+                                selectedReason == reasons.last)
+                              Container(
+                                margin: const EdgeInsets.only(top: 8),
+                                child: TextFormField(
+                                  decoration: InputDecoration(
+                                    hintText: 'Input your reasons',
+                                    hintStyle: MainFonts.mainFonts.copyWith(
+                                      fontSize: 14,
+                                      color: MainColors.gray500,
+                                    ),
+                                    enabledBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                      borderSide: const BorderSide(
+                                          color: MainColors.gray300),
+                                    ),
+                                    focusedBorder: OutlineInputBorder(
+                                      borderRadius: BorderRadius.circular(8),
+                                      borderSide: const BorderSide(
+                                          color: MainColors.gray300),
+                                    ),
+                                  ),
+                                ),
+                              ),
                             Container(
                               width: MediaQuery.of(context).size.width,
                               height: 1,
@@ -100,6 +125,29 @@ class CancelBottomSheet {
                         ),
                       );
                     }).toList(),
+                  ),
+                  ElevatedButton(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      minimumSize:
+                          Size(MediaQuery.of(context).size.width - 32, 45),
+                      shadowColor: Colors.transparent,
+                      backgroundColor: MainColors.primaryPurple,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    child: Text(
+                      'Submit',
+                      style: MainFonts.mainFonts.copyWith(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 20,
                   ),
                 ],
               ),
