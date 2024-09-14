@@ -17,10 +17,13 @@ import 'package:secondhand_ecommerce/presentation/main_widgets/main_search_form_
 import 'package:secondhand_ecommerce/presentation/profile/pages/profile_page.dart';
 import 'package:secondhand_ecommerce/presentation/profile/widgets/profile_header.dart';
 import 'package:secondhand_ecommerce/presentation/shop/blocs/shop_bloc.dart';
+import 'package:secondhand_ecommerce/presentation/shop/pages/shop_shimmer_page.dart';
 import 'package:secondhand_ecommerce/presentation/shop/widgets/shop_bottom_navbar_widget.dart';
 import 'package:secondhand_ecommerce/presentation/shop/widgets/product_card.dart';
 import 'package:secondhand_ecommerce/presentation/shop/widgets/shop_header.dart';
+import 'package:secondhand_ecommerce/presentation/shop/widgets/shop_shimmer_header.dart';
 import 'package:secondhand_ecommerce/presentation/update/pages/update_page.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ShopPage extends StatefulWidget {
   const ShopPage({super.key});
@@ -62,6 +65,9 @@ class _ShopPageState extends State<ShopPage> {
           }
         },
         builder: (context, state) {
+          if (state is FetchShopResourcesLoading) {
+            return ShopShimmerPage();
+          }
           if (state is FetchShopResourcesSuccess) {
             return Scaffold(
                 backgroundColor: Colors.white,
@@ -132,13 +138,7 @@ class _ShopPageState extends State<ShopPage> {
                   },
                 ));
           }
-
-          return Scaffold(
-            backgroundColor: Colors.white,
-            body: Center(
-              child: CircularProgressIndicator(),
-            ),
-          );
+          return ShopShimmerPage();
         },
       ),
     );
