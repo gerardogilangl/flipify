@@ -4,7 +4,10 @@ import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 
 class ProductDetailActionSheet {
-  static void showProductDetailActionSheet(BuildContext context) {
+  static void showProductDetailActionSheet(
+    BuildContext context, {
+    required Function() onShareTap,
+  }) {
     showCupertinoModalPopup<void>(
       context: context,
       builder: (BuildContext context) {
@@ -24,6 +27,7 @@ class ProductDetailActionSheet {
             CupertinoActionSheetAction(
               onPressed: () {
                 context.pop();
+                onShareTap();
               },
               child: const Text(
                 'Share Listing',

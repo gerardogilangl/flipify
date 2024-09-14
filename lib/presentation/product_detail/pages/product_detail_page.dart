@@ -25,6 +25,7 @@ import 'package:secondhand_ecommerce/presentation/product_detail/widgets/product
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/product_information_section.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/seller_profile_card.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/seller_profile_section.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 class ProductDetailPage extends StatefulWidget {
@@ -113,7 +114,9 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                     child: InkWell(
                       onTap: () {
                         ProductDetailActionSheet.showProductDetailActionSheet(
-                            context);
+                            context, onShareTap: () {
+                          Share.share(widget.productDetail.title);
+                        });
                       },
                       child: const Icon(
                         Icons.more_vert,
