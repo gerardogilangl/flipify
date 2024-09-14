@@ -18,6 +18,7 @@ import 'package:secondhand_ecommerce/presentation/product_detail/widgets/deliver
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/delivery_method_section_item.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/play_button_widget.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/product_description_section.dart';
+import 'package:secondhand_ecommerce/presentation/product_detail/widgets/product_detail_action_sheet.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/product_detail_bottom_navbar.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/product_detail_section.dart';
 import 'package:secondhand_ecommerce/presentation/product_detail/widgets/product_detail_section_item.dart';
@@ -109,8 +110,14 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                     login!.pid == widget.productDetail.seller.sellerPid)
                   Container(
                     margin: const EdgeInsets.only(right: 16),
-                    child: const Icon(
-                      Icons.more_vert,
+                    child: InkWell(
+                      onTap: () {
+                        ProductDetailActionSheet.showProductDetailActionSheet(
+                            context);
+                      },
+                      child: const Icon(
+                        Icons.more_vert,
+                      ),
                     ),
                   ),
               ],
