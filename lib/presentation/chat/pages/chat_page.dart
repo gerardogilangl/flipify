@@ -9,6 +9,8 @@ import 'package:secondhand_ecommerce/data/entities/chat_dummies/chat_dummies.dar
 import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
 import 'package:secondhand_ecommerce/presentation/chat/chat_bloc/chat_bloc.dart';
 import 'package:secondhand_ecommerce/presentation/chat/widgets/chat_card_widget.dart';
+import 'package:secondhand_ecommerce/presentation/chat/widgets/chat_shimmer_card.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ChatPage extends StatefulWidget {
   const ChatPage({super.key});
@@ -52,11 +54,7 @@ class _ChatPageState extends State<ChatPage> {
                 builder: (context, snapshot) {
                   if (snapshot.hasData && login != null) {
                     var data = snapshot.data!.docs;
-                    // return Column(
-                    //   children: data.map((e) {
-                    //     return Text(e.data().toString());
-                    //   }).toList(),
-                    // );
+
                     return SingleChildScrollView(
                       child: Column(
                           children: data.reversed.map((e) {
@@ -81,6 +79,11 @@ class _ChatPageState extends State<ChatPage> {
                       }).toList()),
                     );
                   }
+                  return ListView.builder(
+                      itemCount: 5,
+                      itemBuilder: (context, index) {
+                        return ChatShimmerCard();
+                      });
                   return const Center(
                     child: Text('no data'),
                   );
