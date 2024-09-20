@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
 import 'package:secondhand_ecommerce/data/entities/chat_dummies/chat_dummies.dart';
 import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
 
@@ -118,7 +119,7 @@ class ChatCardWidget extends StatelessWidget {
                                 color: MainColors.blue50,
                               ),
                               child: Text(
-                                'Offered you ${chat.data()['offer']}',
+                                'Offered you ${CurrencyFormatter.formatCurrency.format(int.parse(chat.data()['offer'].toString().split('.').first))}',
                                 style: MainFonts.mainFonts.copyWith(
                                   fontSize: 14,
                                   fontWeight: FontWeight.bold,

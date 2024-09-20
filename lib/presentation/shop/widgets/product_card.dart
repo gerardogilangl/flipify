@@ -6,6 +6,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/core/utils/api_clients.dart';
+import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
 import 'package:secondhand_ecommerce/data/entities/product_dummies/product_dummies.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/presentation/shop/widgets/product_condition_indicator.dart';
@@ -202,7 +203,8 @@ class _ProductCardState extends State<ProductCard> {
                     child: Text(
                       widget.product != null
                           ? widget.product!.price
-                          : 'Rp${widget.productData!.price}',
+                          : CurrencyFormatter.formatCurrency.format(int.parse(
+                              widget.productData!.price.split('.').first)),
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,

@@ -3,6 +3,7 @@ import 'package:injectable/injectable.dart';
 import 'package:intl/intl.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 
 class ProductInformationSection extends StatelessWidget {
@@ -38,7 +39,8 @@ class ProductInformationSection extends StatelessWidget {
             ),
           ),
           Text(
-            product.price,
+            CurrencyFormatter.formatCurrency
+                .format(int.parse(product.price.split('.').first)),
             style: MainFonts.mainFonts.copyWith(
               fontSize: 22,
               fontWeight: FontWeight.bold,
