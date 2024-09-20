@@ -56,27 +56,28 @@ class ChatDetailBloc extends Bloc<ChatDetailEvent, ChatDetailState> {
   void mapFetchChatDetailResourcesToState(
       FetchChatDetailResources event, emit) async {
     emit(FetchChatDetailResourcesLoading());
-    // try {
-    var chat = await FirebaseFirestore.instance
-        .collection('messages')
-        .doc(event.chatId)
-        .get();
-    Map<String, dynamic> productResponse = {};
+    try {
+      var chat = await FirebaseFirestore.instance
+          .collection('messages')
+          .doc(event.chatId)
+          .get();
+      Map<String, dynamic> productResponse = {};
 
-    if (chat.data() != null) {
-      productResponse = await productRemoteDatasource.fetchProductDetail(
-          productId: chat.data()!['productId']);
+      if (chat.data() != null) {
+        productResponse = await productRemoteDatasource.fetchProductDetail(
+            productId: chat.data()!['productId']);
+      }
+
+      emit(
+        FetchChatDetailResourcesSuccess(
+          login: localDatasource.loginData,
+          productData: chat.data() != null
+              ? ProductData.fromJson(productResponse)
+              : null,
+        ),
+      );
+    } catch (e) {
+      emit(FetchChatDetailResourcesFailure(message: e.toString()));
     }
-
-    emit(
-      FetchChatDetailResourcesSuccess(
-        login: localDatasource.loginData,
-        productData:
-            chat.data() != null ? ProductData.fromJson(productResponse) : null,
-      ),
-    );
-    // } catch (e) {
-    //   emit(FetchChatDetailResourcesFailure(message: e.toString()));
-    // }
   }
 }

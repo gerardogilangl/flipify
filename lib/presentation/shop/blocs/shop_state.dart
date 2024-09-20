@@ -39,3 +39,18 @@ class FetchShopResourcesSuccess extends ShopState {
         location,
       ];
 }
+
+class AddWishlistLoading extends ShopState {}
+
+class AddWishlistFailure extends ShopState {
+  final String message;
+
+  const AddWishlistFailure({
+    required this.message,
+  });
+
+  @override
+  List<Object> get props => [message];
+}
+
+class AddWishlistSuccess extends ShopState {}

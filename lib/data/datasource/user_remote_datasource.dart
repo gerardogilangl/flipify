@@ -8,14 +8,19 @@ import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
 abstract class UserRemoteDatasource {
   Future<Map<String, dynamic>> updateLocation({
     required String location,
+    required String latitude,
+    required String longitude,
   });
 }
 
 class UserRemoteDatasourceImpl implements UserRemoteDatasource {
   LocalDatasource localDatasource = LocalDatasource();
   @override
-  Future<Map<String, dynamic>> updateLocation(
-      {required String location}) async {
+  Future<Map<String, dynamic>> updateLocation({
+    required String location,
+    required String latitude,
+    required String longitude,
+  }) async {
     try {
       var token = localDatasource.loginData != null
           ? localDatasource.loginData!.token
@@ -25,6 +30,8 @@ class UserRemoteDatasourceImpl implements UserRemoteDatasource {
         HttpHeaders.authorizationHeader: 'Bearer $token',
       }, body: {
         "location": location,
+        "longitude": longitude,
+        "latitude": latitude,
       });
 
       return json.decode(response.body) as Map<String, dynamic>;

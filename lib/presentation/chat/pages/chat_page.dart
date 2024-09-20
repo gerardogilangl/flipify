@@ -68,7 +68,8 @@ class _ChatPageState extends State<ChatPage> {
                                   : e.data()['firstId'],
                               'productId': e.data()['productId'],
                               'secondUsername':
-                                  e.data()['firstId'] == login!.pid
+                                  e.data()['firstId'].toString() ==
+                                          login!.pid.toString()
                                       ? e.data()['secondUsername']
                                       : e.data()['firstUsername'],
                             });

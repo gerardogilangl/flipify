@@ -15,10 +15,13 @@ import 'package:video_thumbnail/video_thumbnail.dart';
 class ProductCard extends StatefulWidget {
   final ProductDummies? product;
   final ProductData? productData;
+  final Function()? onWishlistTap;
+
   const ProductCard({
     super.key,
     this.product,
     this.productData,
+    this.onWishlistTap,
   });
 
   @override
@@ -108,23 +111,27 @@ class _ProductCardState extends State<ProductCard> {
                   mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        boxShadow: [
-                          BoxShadow(
-                            offset: const Offset(0, 2),
-                            color: Colors.black.withOpacity(.12),
-                            blurRadius: 12,
-                          )
-                        ],
+                    if (widget.onWishlistTap != null)
+                      InkWell(
+                        onTap: widget.onWishlistTap,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            boxShadow: [
+                              BoxShadow(
+                                offset: const Offset(0, 2),
+                                color: Colors.black.withOpacity(.12),
+                                blurRadius: 12,
+                              )
+                            ],
+                          ),
+                          child: SvgPicture.asset(
+                            'assets/icons/favorite_outlined.svg',
+                            width: 24,
+                            colorFilter: const ColorFilter.mode(
+                                Colors.white, BlendMode.srcIn),
+                          ),
+                        ),
                       ),
-                      child: SvgPicture.asset(
-                        'assets/icons/favorite_outlined.svg',
-                        width: 24,
-                        colorFilter: const ColorFilter.mode(
-                            Colors.white, BlendMode.srcIn),
-                      ),
-                    ),
                   ],
                 ),
               )
@@ -147,23 +154,27 @@ class _ProductCardState extends State<ProductCard> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
-                        Container(
-                          decoration: BoxDecoration(
-                            boxShadow: [
-                              BoxShadow(
-                                offset: const Offset(0, 2),
-                                color: Colors.black.withOpacity(.12),
-                                blurRadius: 12,
-                              )
-                            ],
+                        if (widget.onWishlistTap != null)
+                          InkWell(
+                            onTap: widget.onWishlistTap,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                boxShadow: [
+                                  BoxShadow(
+                                    offset: const Offset(0, 2),
+                                    color: Colors.black.withOpacity(.12),
+                                    blurRadius: 12,
+                                  )
+                                ],
+                              ),
+                              child: SvgPicture.asset(
+                                'assets/icons/favorite_outlined.svg',
+                                width: 24,
+                                colorFilter: const ColorFilter.mode(
+                                    Colors.white, BlendMode.srcIn),
+                              ),
+                            ),
                           ),
-                          child: SvgPicture.asset(
-                            'assets/icons/favorite_outlined.svg',
-                            width: 24,
-                            colorFilter: const ColorFilter.mode(
-                                Colors.white, BlendMode.srcIn),
-                          ),
-                        ),
                       ],
                     ),
                   ],

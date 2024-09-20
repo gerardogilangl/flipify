@@ -107,24 +107,25 @@ class ChatCardWidget extends StatelessWidget {
                               ),
                             ),
                           ),
-
-                          // Container(
-                          //   margin: const EdgeInsets.only(top: 5),
-                          //   padding: const EdgeInsets.symmetric(
-                          //       horizontal: 12, vertical: 4),
-                          //   decoration: BoxDecoration(
-                          //     borderRadius: BorderRadius.circular(8),
-                          //     color: data.backgroundOffer,
-                          //   ),
-                          //   child: Text(
-                          //     'Offered you ${data.offer}',
-                          //     style: MainFonts.mainFonts.copyWith(
-                          //       fontSize: 14,
-                          //       fontWeight: FontWeight.bold,
-                          //       color: data.offerTextColor,
-                          //     ),
-                          //   ),
-                          // ),
+                          if (chat.data().containsKey('offer') &&
+                              chat.data()['offer'] != null)
+                            Container(
+                              margin: const EdgeInsets.only(top: 5),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 4),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8),
+                                color: MainColors.blue50,
+                              ),
+                              child: Text(
+                                'Offered you ${chat.data()['offer']}',
+                                style: MainFonts.mainFonts.copyWith(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                  color: MainColors.blue700,
+                                ),
+                              ),
+                            ),
                         ],
                       ),
                     ],

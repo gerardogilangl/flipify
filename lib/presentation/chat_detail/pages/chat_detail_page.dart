@@ -16,12 +16,14 @@ import 'package:secondhand_ecommerce/presentation/chat_detail/chat_detail_bloc/c
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/chat_bubble_widget.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/make_offer_bottom_widget.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/chat_detail_header.dart';
+import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/receive_offer_bottom_sheet.dart';
 
 class ChatDetailPage extends StatefulWidget {
   final String chatId;
   final String secondId;
   final String productId;
   final String secondUsername;
+
   final ProductSeller? seller;
   final ProductData? productData;
   const ChatDetailPage({
@@ -50,6 +52,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
   ScrollController scrollController = ScrollController();
 
   FocusNode chatFocusNode = FocusNode();
+  String lastChat = '';
 
   @override
   void initState() {
@@ -57,6 +60,9 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
     setState(() {
       chatDetailBloc =
           ChatDetailBloc(localDatasource: context.read<LocalDatasource>());
+      if (widget.productData != null) {
+        productDetail = widget.productData;
+      }
     });
   }
 
@@ -72,185 +78,188 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
       child: DefaultTabController(
         length: 2,
         child: Scaffold(
-            resizeToAvoidBottomInset: false,
-            backgroundColor: MainColors.teal50,
-            appBar: ChatDetailHeader(
-              secondName: login != null && widget.secondId == login!.pid
-                  ? widget.secondUsername
-                  : '',
-              product: widget.productData ?? productDetail,
-            ),
-            body: BlocConsumer<ChatDetailBloc, ChatDetailState>(
-              listener: (context, state) {
-                if (state is FetchChatDetailResourcesSuccess) {
-                  setState(() {
-                    login = state.login;
-                    productDetail = state.productData;
-                    scrollToMax();
-                  });
-                }
-                if (state is SendChatMessageSuccess) {
-                  setState(() {
-                    scrollToMax();
-                    chatFocusNode.unfocus();
-                    FocusManager.instance.primaryFocus?.unfocus();
-                    messageController.text = '';
-                  });
-                }
-                if (state is SendChatMessageFailure) {
+          resizeToAvoidBottomInset: false,
+          backgroundColor: MainColors.teal50,
+          appBar: ChatDetailHeader(
+            secondName: widget.secondUsername,
+            product: widget.productData ?? productDetail,
+            isSeller: productDetail != null &&
+                login != null &&
+                productDetail!.seller.sellerPid != login!.pid,
+          ),
+          body: BlocConsumer<ChatDetailBloc, ChatDetailState>(
+            listener: (context, state) {
+              if (state is FetchChatDetailResourcesSuccess) {
+                setState(() {
+                  login = state.login;
+                  productDetail = state.productData;
+                  scrollToMax();
+                });
+              }
+              if (state is SendChatMessageSuccess) {
+                setState(() {
                   scrollToMax();
                   chatFocusNode.unfocus();
                   FocusManager.instance.primaryFocus?.unfocus();
-                  setState(() {
-                    messageController.text = '';
-                  });
-                }
-              },
-              builder: (context, state) {
-                return StreamBuilder(
-                    stream: FirebaseFirestore.instance
-                        .collection('messages')
-                        .doc(widget.chatId)
-                        .collection('details')
-                        .orderBy('timeStamp')
-                        .snapshots(),
-                    builder: (context, snapshot) {
-                      if (snapshot.hasData && login != null) {
-                        var list = snapshot.data!.docs.map((e) {
-                          return e.data();
-                        }).toList();
-                        return GroupedListView<Map<String, dynamic>, String>(
-                          controller: scrollController,
-                          padding: const EdgeInsets.all(16),
-                          elements: list,
-                          groupBy: (element) => DateFormat('yyyy-MM-dd').format(
-                              DateTime.fromMillisecondsSinceEpoch(
-                                  element['timeStamp'].seconds * 1000)),
-                          groupSeparatorBuilder: (String groupByValue) {
-                            var type = '';
-                            var difference = DateTime.parse(groupByValue)
-                                .difference(DateTime.now())
-                                .inDays;
+                  messageController.text = '';
+                });
+              }
+              if (state is SendChatMessageFailure) {
+                scrollToMax();
+                chatFocusNode.unfocus();
+                FocusManager.instance.primaryFocus?.unfocus();
+                setState(() {
+                  messageController.text = '';
+                });
+              }
+            },
+            builder: (context, state) {
+              return StreamBuilder(
+                  stream: FirebaseFirestore.instance
+                      .collection('messages')
+                      .doc(widget.chatId)
+                      .collection('details')
+                      .orderBy('timeStamp')
+                      .snapshots(),
+                  builder: (context, snapshot) {
+                    if (snapshot.hasData && login != null) {
+                      var list = snapshot.data!.docs.map((e) {
+                        return e.data();
+                      }).toList();
+                      lastChat = list.last['lastMessage'];
+                      return GroupedListView<Map<String, dynamic>, String>(
+                        controller: scrollController,
+                        padding: const EdgeInsets.all(16),
+                        elements: list,
+                        groupBy: (element) => DateFormat('yyyy-MM-dd').format(
+                            DateTime.fromMillisecondsSinceEpoch(
+                                element['timeStamp'].seconds * 1000)),
+                        groupSeparatorBuilder: (String groupByValue) {
+                          var type = '';
+                          var difference = DateTime.parse(groupByValue)
+                              .difference(DateTime.now())
+                              .inDays;
 
-                            if (difference == 0) {
-                              type = 'Today';
-                            } else if (difference == -1) {
-                              type = 'Yesterday';
-                            } else if (difference <= -6) {
-                              type = DateFormat('EEEE')
-                                  .format(DateTime.parse(groupByValue));
-                            } else {
-                              type = groupByValue;
-                            }
-                            return Center(
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 12, vertical: 4),
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(200),
-                                  color: MainColors.gray500,
-                                ),
-                                child: Text(
-                                  type,
-                                  style: MainFonts.mainFonts.copyWith(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w400,
-                                    color: Colors.white,
-                                  ),
+                          if (difference == 0) {
+                            type = 'Today';
+                          } else if (difference == -1) {
+                            type = 'Yesterday';
+                          } else if (difference <= -6) {
+                            type = DateFormat('EEEE')
+                                .format(DateTime.parse(groupByValue));
+                          } else {
+                            type = groupByValue;
+                          }
+                          return Center(
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 4),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(200),
+                                color: MainColors.gray500,
+                              ),
+                              child: Text(
+                                type,
+                                style: MainFonts.mainFonts.copyWith(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.w400,
+                                  color: Colors.white,
                                 ),
                               ),
-                            );
-                          },
-                          itemBuilder: (context, Map<String, dynamic> element) {
-                            return ChatBubbleWidget(
-                              e: element,
-                              userId: login!.pid,
-                            );
-                          },
-                          useStickyGroupSeparators: false,
-                          floatingHeader: true,
-                          order: GroupedListOrder.ASC,
-                        );
-                      }
-                      return Center(child: const CircularProgressIndicator());
+                            ),
+                          );
+                        },
+                        itemBuilder: (context, Map<String, dynamic> element) {
+                          return ChatBubbleWidget(
+                            e: element,
+                            userId: login!.pid,
+                          );
+                        },
+                        useStickyGroupSeparators: false,
+                        floatingHeader: true,
+                        order: GroupedListOrder.ASC,
+                      );
+                    }
+                    return Center(child: const CircularProgressIndicator());
+                  });
+            },
+          ),
+          bottomNavigationBar: productDetail != null &&
+                  login != null &&
+                  productDetail!.seller.sellerPid != login!.pid
+              ? Padding(
+                  padding: MediaQuery.of(context).viewInsets,
+                  child: ChatDetailBottomWidget(
+                    index: bottomIndex,
+                    onTabChanged: (val) {
+                      setState(() {
+                        bottomIndex = val;
+                      });
+                    },
+                    priceController: priceController,
+                    onSelectedPrice: (String val) {
+                      setState(() {
+                        priceController.text = val;
+                      });
+                    },
+                    messageController: messageController,
+                    onSendMessageTap: () {
+                      chatDetailBloc!.add(
+                        SendChatMessage(
+                            chatId: widget.chatId,
+                            secondId: widget.seller != null
+                                ? widget.seller!.sellerPid
+                                : widget.secondId,
+                            message: messageController.text,
+                            productId: widget.productData != null
+                                ? widget.productData!.id.toString()
+                                : widget.productId,
+                            secondUsername: widget.seller != null
+                                ? '${widget.seller!.firstName} ${widget.seller!.lastName}'
+                                : widget.secondUsername),
+                      );
+                    },
+                    focusNode: chatFocusNode,
+                    onSubmitOffer: () {
+                      chatDetailBloc!.add(
+                        SendChatMessage(
+                            offer: priceController.text,
+                            chatId: widget.chatId,
+                            secondId: widget.seller != null
+                                ? widget.seller!.sellerPid
+                                : widget.secondId,
+                            message: lastChat,
+                            productId: widget.productData != null
+                                ? widget.productData!.id.toString()
+                                : widget.productId,
+                            secondUsername: widget.seller != null
+                                ? '${widget.seller!.firstName} ${widget.seller!.lastName}'
+                                : widget.secondUsername),
+                      );
+                    },
+                  ),
+                )
+              : ReceiveOfferBottomSheet(
+                  index: bottomIndex,
+                  onTabChanged: (val) {
+                    setState(() {
+                      bottomIndex = val;
                     });
-              },
-            ),
-            bottomNavigationBar:
-                // widget.chatDummies.type == 'make-offer'
-                //     ?
-                Padding(
-              padding: MediaQuery.of(context).viewInsets,
-              child: ChatDetailBottomWidget(
-                index: bottomIndex,
-                onTabChanged: (val) {
-                  setState(() {
-                    bottomIndex = val;
-                  });
-                },
-                priceController: priceController,
-                onSelectedPrice: (String val) {
-                  setState(() {
-                    priceController.text = val;
-                  });
-                },
-                messageController: messageController,
-                onSendMessageTap: () {
-                  chatDetailBloc!.add(
-                    SendChatMessage(
-                        chatId: widget.chatId,
-                        secondId: widget.seller != null
-                            ? widget.seller!.sellerPid
-                            : widget.secondId,
-                        message: messageController.text,
-                        productId: widget.productData != null
-                            ? widget.productData!.id.toString()
-                            : widget.productId,
-                        secondUsername: widget.seller != null
-                            ? '${widget.seller!.firstName} ${widget.seller!.lastName}'
-                            : widget.secondUsername),
-                  );
-                },
-                focusNode: chatFocusNode,
-                onSubmitOffer: () {
-                  chatDetailBloc!.add(
-                    SendChatMessage(
-                        offer: priceController.text,
-                        chatId: widget.chatId,
-                        secondId: widget.seller != null
-                            ? widget.seller!.sellerPid
-                            : widget.secondId,
-                        message: '',
-                        productId: widget.productData != null
-                            ? widget.productData!.id.toString()
-                            : widget.productId,
-                        secondUsername: widget.seller != null
-                            ? '${widget.seller!.firstName} ${widget.seller!.lastName}'
-                            : widget.secondUsername),
-                  );
-                },
-              ),
-            )
-            // : ReceiveOfferBottomSheet(
-            //     index: bottomIndex,
-            //     onTabChanged: (val) {
-            //       setState(() {
-            //         bottomIndex = val;
-            //       });
-            //     },
-            //     messageController: messageController,
-            //     onSendMessageTap: () {
-            //       chatDetailBloc!.add(
-            //         SendChatMessage(
-            //             secondId: widget.seller!.sellerPid,
-            //             message: messageController.text,
-            //             productId: widget.productData!.id.toString(),
-            //             secondUsername:
-            //                 '${widget.seller!.firstName} ${widget.seller!.lastName}'),
-            //       );
-            //     },
-            //   ),
-            ),
+                  },
+                  messageController: messageController,
+                  onSendMessageTap: () {
+                    chatDetailBloc!.add(
+                      SendChatMessage(
+                          secondId: widget.seller!.sellerPid,
+                          message: messageController.text,
+                          productId: widget.productData!.id.toString(),
+                          secondUsername:
+                              '${widget.seller!.firstName} ${widget.seller!.lastName}'),
+                    );
+                  },
+                  focusNode: chatFocusNode,
+                ),
+        ),
       ),
     );
   }

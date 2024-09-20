@@ -8,3 +8,18 @@ class ShopEvent extends Equatable {
 }
 
 class FetchShopResources extends ShopEvent {}
+
+class AddWishlist extends ShopEvent {
+  final String id;
+  final String location;
+  final ProductModels products;
+
+  const AddWishlist({
+    required this.location,
+    required this.products,
+    required this.id,
+  });
+
+  @override
+  List<Object> get props => [id];
+}

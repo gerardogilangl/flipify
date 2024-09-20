@@ -36,6 +36,8 @@ abstract class ProductRemoteDatasource {
   Future<Map<String, dynamic>> wishlistNew({
     required String productId,
   });
+
+  Future<List<dynamic>> fetchWishlist();
 }
 
 class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
@@ -43,6 +45,10 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
   @override
   Future<List<dynamic>> fetchProducts() async {
     try {
+      var token = !localDatasource.loginDataIsEmpty
+          ? localDatasource.loginData!.token
+          : '';
+      print(token);
       final response =
           await http.get(Uri.parse(ApiClients.productsUrl), headers: {
         HttpHeaders.contentTypeHeader: 'application/json',
@@ -178,18 +184,43 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
       var token = localDatasource.loginData != null
           ? localDatasource.loginData!.token
           : '';
-      var userId = localDatasource.loginData != null
-          ? localDatasource.loginData!.pid
-          : '';
-      final response =
-          await http.post(Uri.parse(ApiClients.wishlistNewUrl), headers: {
-        HttpHeaders.authorizationHeader: 'Bearer $token',
-      }, body: {
-        "product_id": productId,
-        "user_id": userId
+
+      final response = await http.post(Uri.parse(ApiClients.wishlistNewUrl),
+          headers: {
+            HttpHeaders.authorizationHeader: 'Bearer $token',
+            HttpHeaders.contentTypeHeader: 'application/json',
+            HttpHeaders.acceptHeader: 'application/json',
+          },
+          body: json.encode(
+            {
+              "product_id": int.parse(productId),
+            },
+          ));
+
+      print({
+        "product_id": int.parse(productId),
       });
 
-      return json.decode(response.body) as Map<String, dynamic>;
+      if (response.statusCode == 200) {
+        return {'status': true};
+      }
+
+      return {'status': false, 'message': json.decode(response.body)['error']};
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List<dynamic>> fetchWishlist() async {
+    try {
+      var token = localDatasource.loginData != null
+          ? localDatasource.loginData!.token
+          : '';
+      final response = await http.get(Uri.parse(ApiClients.wishlistUrl),
+          headers: {HttpHeaders.authorizationHeader: 'Bearer $token'});
+
+      return json.decode(response.body);
     } catch (e) {
       rethrow;
     }

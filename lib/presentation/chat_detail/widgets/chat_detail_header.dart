@@ -10,12 +10,14 @@ class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
   // final ChatDummies chat;
   final ProductData? product;
   final String? secondName;
+  final bool isSeller;
 
   const ChatDetailHeader({
     super.key,
     // required this.chat,
     this.product,
     this.secondName,
+    required this.isSeller,
   });
 
   @override
@@ -59,38 +61,35 @@ class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                product != null
-                    ? '${product!.seller.firstName} ${product!.seller.lastName}'
-                    : secondName != null
-                        ? secondName!
-                        : 'Ben',
+                secondName ?? 'N/A',
                 style: MainFonts.mainFonts.copyWith(
                   fontSize: 16,
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              Container(
-                margin: const EdgeInsets.only(top: 4),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 8,
-                  vertical: 2,
-                ),
-                decoration: BoxDecoration(
-                  color: MainColors.green100,
-                  border: Border.all(
-                    color: MainColors.green700,
+              if (isSeller)
+                Container(
+                  margin: const EdgeInsets.only(top: 4),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 2,
                   ),
-                  borderRadius: BorderRadius.circular(5),
-                ),
-                child: Text(
-                  'Seller',
-                  style: MainFonts.mainFonts.copyWith(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                    color: MainColors.green700,
+                  decoration: BoxDecoration(
+                    color: MainColors.green100,
+                    border: Border.all(
+                      color: MainColors.green700,
+                    ),
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  child: Text(
+                    'Seller',
+                    style: MainFonts.mainFonts.copyWith(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w500,
+                      color: MainColors.green700,
+                    ),
                   ),
                 ),
-              ),
             ],
           ),
         ],

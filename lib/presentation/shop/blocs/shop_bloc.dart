@@ -24,48 +24,78 @@ class ShopBloc extends Bloc<ShopEvent, ShopState> {
     required this.localDatasource,
   }) : super(ShopInitial()) {
     on<FetchShopResources>(mapFetchShopResourcesToState);
+
+    on<AddWishlist>(mapAddWishlistToState);
   }
 
   void mapFetchShopResourcesToState(FetchShopResources event, emit) async {
     emit(FetchShopResourcesLoading());
-    // try {
-    var location = '-';
-    if (await Permission.location.isDenied) {
-      var request = await Permission.location.request();
+    try {
+      var location = '-';
+      if (await Permission.location.isDenied) {
+        var request = await Permission.location.request();
 
-      if (request.isGranted) {
+        if (request.isGranted) {
+          var currentLocation = await Geolocator.getCurrentPosition();
+          var data = await placemarkFromCoordinates(
+                  currentLocation.latitude, currentLocation.longitude)
+              .catchError((e) {});
+          location = '${data.first.locality}, ${data.first.country}';
+
+          await userRemoteDatasource.updateLocation(
+            location: data.first.locality ?? '',
+            latitude: currentLocation.latitude.toString(),
+            longitude: currentLocation.longitude.toString(),
+          );
+        }
+      } else {
         var currentLocation = await Geolocator.getCurrentPosition();
         var data = await placemarkFromCoordinates(
                 currentLocation.latitude, currentLocation.longitude)
             .catchError((e) {});
+
         location = '${data.first.locality}, ${data.first.country}';
-
         await userRemoteDatasource.updateLocation(
-            location: data.first.locality ?? '');
+          location: data.first.locality ?? '',
+          latitude: currentLocation.latitude.toString(),
+          longitude: currentLocation.longitude.toString(),
+        );
       }
-    } else {
-      var currentLocation = await Geolocator.getCurrentPosition();
-      var data = await placemarkFromCoordinates(
-              currentLocation.latitude, currentLocation.longitude)
-          .catchError((e) {});
 
-      location = '${data.first.locality}, ${data.first.country}';
-      await userRemoteDatasource.updateLocation(
-          location: data.first.locality ?? '');
+      final response = await productRemoteDatasource.fetchProducts();
+
+      final login =
+          !localDatasource.loginDataIsEmpty ? localDatasource.loginData : null;
+
+      emit(FetchShopResourcesSuccess(
+          login: login,
+          location: location,
+          products: ProductModels(
+              products:
+                  response.map((e) => ProductData.fromJson(e)).toList())));
+    } catch (e) {
+      emit(FetchShopResourcesFailure(message: e.toString()));
     }
+  }
 
-    final response = await productRemoteDatasource.fetchProducts();
-
-    final login =
-        !localDatasource.loginDataIsEmpty ? localDatasource.loginData : null;
-
-    emit(FetchShopResourcesSuccess(
-        login: login,
-        location: location,
-        products: ProductModels(
-            products: response.map((e) => ProductData.fromJson(e)).toList())));
-    // } catch (e) {
-    //   emit(FetchShopResourcesFailure(message: e.toString()));
-    // }
+  void mapAddWishlistToState(AddWishlist event, emit) async {
+    emit(AddWishlistLoading());
+    try {
+      final response =
+          await productRemoteDatasource.wishlistNew(productId: event.id);
+      final login =
+          !localDatasource.loginDataIsEmpty ? localDatasource.loginData : null;
+      if (response['status']) {
+        emit(AddWishlistSuccess());
+        emit(FetchShopResourcesSuccess(
+            login: login, location: event.location, products: event.products));
+      } else {
+        emit(AddWishlistFailure(message: response['message']));
+        emit(FetchShopResourcesSuccess(
+            login: login, location: event.location, products: event.products));
+      }
+    } catch (e) {
+      emit(AddWishlistFailure(message: e.toString()));
+    }
   }
 }

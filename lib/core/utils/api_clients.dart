@@ -5,7 +5,7 @@ class ApiClients {
   static String userUrl = '$apiBaseUrl/user';
   static String locationUrl = '$userUrl/update_location';
   static String wishlistUrl = '$userUrl/wishlists';
-  static String wishlistNewUrl = '$wishlistNewUrl/new';
+  static String wishlistNewUrl = '$wishlistUrl/new';
   static String productsUrl = '$apiBaseUrl/products';
   static String productUrl = '$userUrl/product';
   static String uploadUrl = '$apiBaseUrl/upload';

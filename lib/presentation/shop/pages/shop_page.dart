@@ -23,6 +23,8 @@ import 'package:secondhand_ecommerce/presentation/shop/widgets/product_card.dart
 import 'package:secondhand_ecommerce/presentation/shop/widgets/shop_header.dart';
 import 'package:secondhand_ecommerce/presentation/shop/widgets/shop_shimmer_header.dart';
 import 'package:secondhand_ecommerce/presentation/update/pages/update_page.dart';
+import 'package:secondhand_ecommerce/presentation/widgets/snackbars/failure_snackbar.dart';
+import 'package:secondhand_ecommerce/presentation/widgets/snackbars/success_snackbar.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ShopPage extends StatefulWidget {
@@ -63,10 +65,20 @@ class _ShopPageState extends State<ShopPage> {
               login = state.login;
             });
           }
+          if (state is AddWishlistSuccess) {
+            // shopBloc.add(FetchShopResources());
+          }
+          if (state is AddWishlistSuccess) {
+            SuccessSnackbar.showSuccessSnackbar(context,
+                title: 'Wishlist has been added.');
+          }
+          if (state is AddWishlistFailure) {
+            FailureSnackbar.showFailureSnackbar(context, title: state.message);
+          }
         },
         builder: (context, state) {
           if (state is FetchShopResourcesLoading) {
-            return ShopShimmerPage();
+            return const ShopShimmerPage();
           }
           if (state is FetchShopResourcesSuccess) {
             return Scaffold(
@@ -101,6 +113,13 @@ class _ShopPageState extends State<ShopPage> {
                               .map((e) {
                             return ProductCard(
                               productData: e,
+                              onWishlistTap: () {
+                                context.read<ShopBloc>().add(AddWishlist(
+                                      id: e.id.toString(),
+                                      location: state.location,
+                                      products: state.products,
+                                    ));
+                              },
                             );
                           }).toList(),
                         ),

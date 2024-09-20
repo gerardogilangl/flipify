@@ -118,6 +118,7 @@ final GoRouter router = GoRouter(
             final secondId = extra['secondId'] as String;
             final productId = extra['productId'] as String;
             final secondUsername = extra['secondUsername'] as String;
+            final firstUsername = extra['firstUsername'] as String;
             return ChatDetailPage(
               seller: seller,
               productData: product,
