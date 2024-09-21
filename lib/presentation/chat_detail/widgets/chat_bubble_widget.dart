@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
 import 'package:secondhand_ecommerce/data/entities/chat_detail_dummies/chat_detail_dummies.dart';
 
 class ChatBubbleWidget extends StatelessWidget {
@@ -49,7 +50,8 @@ class ChatBubbleWidget extends StatelessWidget {
                       ),
                     ),
                     Text(
-                      e['offer'],
+                      CurrencyFormatter.formatCurrency.format(
+                          int.parse(e['offer'].toString().replaceAll('.', ''))),
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 24,
                         fontWeight: FontWeight.w700,

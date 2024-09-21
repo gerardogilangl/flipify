@@ -10,6 +10,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:secondhand_ecommerce/data/datasource/product_remote_datasource.dart';
+import 'package:secondhand_ecommerce/data/entities/category_models/category_models.dart';
 import 'package:secondhand_ecommerce/injection/injection_container.dart';
 import 'dart:io' show Platform;
 
@@ -19,6 +20,8 @@ part 'add_product_state.dart';
 class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
   var productRemoteDatasource = sl<ProductRemoteDatasource>();
   AddProductBloc() : super(AddProductInitial()) {
+    on<FetchAddProductResource>(mapFetchAddProductResourceToState);
+
     on<OpenGalleryEvent>(mapOpenGalleryEventToState);
 
     on<OpenCameraEvent>(mapOpenCameraEventToState);
@@ -28,6 +31,23 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
     on<CompleteGalleryPicker>(mapCompleteGalleryPickerToState);
 
     on<SubmitNewProduct>(mapSubmitNewProductToState);
+  }
+
+  void mapFetchAddProductResourceToState(
+      FetchAddProductResource event, emit) async {
+    emit(FetchAddProductResourceLoading());
+    try {
+      final categoryResponse = await productRemoteDatasource.fetchCategory();
+
+      emit(FetchAddProductResourceSuccess(
+          category: CategoryModels(
+              result: categoryResponse
+                  .map((e) => CategoryData.fromJson(e))
+                  .toList())));
+    } catch (e) {
+      print(state);
+      emit(FetchAddProductResourceFailure(message: e.toString()));
+    }
   }
 
   void mapOpenGalleryEventToState(OpenGalleryEvent event, emit) async {
@@ -169,7 +189,6 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
         emit(SubmitNewProductFailure(message: 'Upload failure'));
       }
     } catch (e) {
-      print(e);
       emit(SubmitNewProductFailure(message: e.toString()));
     }
   }
@@ -191,7 +210,7 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
   Future<bool> permissionStorage() async {
     bool hasStoragePermission = false;
     final PermissionStatus try0 = await Permission.storage.status;
-    print(try0);
+
     if (try0 == PermissionStatus.granted) {
       hasStoragePermission = true;
     } else {

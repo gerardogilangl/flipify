@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
 import 'package:secondhand_ecommerce/data/entities/chat_dummies/chat_dummies.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/checkout_bottom_sheet.dart';
+import 'package:shimmer/shimmer.dart';
 
 class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
   // final ChatDummies chat;
@@ -116,37 +118,83 @@ class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Row(
                       children: [
-                        Container(
-                          margin: const EdgeInsets.only(right: 8),
-                          child: Image.asset(
-                            'assets/shop/nb.jpg',
-                            width: 60,
-                            height: 60,
-                          ),
-                        ),
+                        product != null
+                            ? Container(
+                                margin: const EdgeInsets.only(right: 8),
+                                child: Image.asset(
+                                  'assets/shop/nb.jpg',
+                                  width: 60,
+                                  height: 60,
+                                ),
+                              )
+                            : Container(
+                                margin: const EdgeInsets.only(right: 8),
+                                child: Shimmer.fromColors(
+                                  highlightColor: Colors.grey[100]!,
+                                  baseColor: Colors.grey[300]!,
+                                  child: Container(
+                                    width: 60,
+                                    height: 60,
+                                    decoration: BoxDecoration(
+                                      color: Colors.grey[400],
+                                    ),
+                                  ),
+                                ),
+                              ),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(
-                              product != null ? product!.title : 'N/A',
-                              style: MainFonts.mainFonts.copyWith(
-                                fontSize: 16,
-                                color: Colors.black,
-                              ),
-                            ),
-                            Text(
-                              product != null
-                                  ? 'Rp${product!.price}'
-                                  : 'Rp5.000.000',
-                              style: MainFonts.mainFonts.copyWith(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
+                            product == null
+                                ? Shimmer.fromColors(
+                                    highlightColor: Colors.grey[100]!,
+                                    baseColor: Colors.grey[300]!,
+                                    child: Container(
+                                      width: 60,
+                                      height: 15,
+                                      decoration: BoxDecoration(
+                                        color: Colors.grey[400],
+                                      ),
+                                    ),
+                                  )
+                                : Text(
+                                    product != null ? product!.title : 'N/A',
+                                    style: MainFonts.mainFonts.copyWith(
+                                      fontSize: 16,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                            product == null
+                                ? Container(
+                                    margin: const EdgeInsets.only(top: 5),
+                                    child: Shimmer.fromColors(
+                                      highlightColor: Colors.grey[100]!,
+                                      baseColor: Colors.grey[300]!,
+                                      child: Container(
+                                        width: 100,
+                                        height: 20,
+                                        decoration: BoxDecoration(
+                                          color: Colors.grey[400],
+                                        ),
+                                      ),
+                                    ),
+                                  )
+                                : Text(
+                                    product != null
+                                        ? CurrencyFormatter.formatCurrency
+                                            .format(int.parse(product!.price
+                                                .split('.')
+                                                .first))
+                                        : '',
+                                    style: MainFonts.mainFonts.copyWith(
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
                           ],
                         ),
                       ],

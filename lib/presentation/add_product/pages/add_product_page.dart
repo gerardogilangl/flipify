@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/category_models/category_models.dart';
 import 'package:secondhand_ecommerce/data/entities/product_condition/product_condition.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/blocs/add_product_bloc.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/add_product_bottom_navbar.dart';
@@ -26,6 +28,7 @@ import 'package:secondhand_ecommerce/presentation/main_widgets/main_checkbox_wid
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_dropdown_form_field.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_form_field.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/switch_button_widget.dart';
+import 'package:secondhand_ecommerce/presentation/widgets/snackbars/failure_snackbar.dart';
 import 'package:video_trimmer/video_trimmer.dart';
 
 class AddProductPage extends StatefulWidget {
@@ -58,13 +61,19 @@ class _AddProductPageState extends State<AddProductPage> {
   TextEditingController brandController = TextEditingController();
   TextEditingController materialController = TextEditingController();
 
+  CategoryModels? category;
+  CategoryData? selectedCategory;
+
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => addProductBloc,
+      create: (context) => addProductBloc..add(FetchAddProductResource()),
       child: BlocConsumer<AddProductBloc, AddProductState>(
         listener: (context, state) {
-          if (state is OpenGalleryFailure) {}
+          print(state);
+          if (state is OpenGalleryFailure) {
+            FailureSnackbar.showFailureSnackbar(context, title: state.message);
+          }
           if (state is CompleteGalleryEditVideoLoading) {
             LoadingDialog.showLoadingDialog(context);
           }
@@ -81,11 +90,17 @@ class _AddProductPageState extends State<AddProductPage> {
             LoadingDialog.showLoadingDialog(context);
           }
           if (state is SubmitNewProductFailure) {
+            FailureSnackbar.showFailureSnackbar(context, title: state.message);
             context.pop();
           }
           if (state is SubmitNewProductSuccess) {
             context.pop();
             context.pushReplacement('/shop-now');
+          }
+          if (state is FetchAddProductResourceSuccess) {
+            setState(() {
+              category = state.category;
+            });
           }
         },
         builder: (context, state) {
@@ -205,15 +220,18 @@ class _AddProductPageState extends State<AddProductPage> {
                           title: '- Select category -',
                           controller: categoryController,
                           onTap: () {
-                            SubCategoryBottomSheet.showSubCategoryBottomSheet(
-                              context,
-                              onCategorySelected: (val) {
-                                Navigator.pop(context);
-                                setState(() {
-                                  categoryController.text = val;
-                                });
-                              },
-                            );
+                            if (category != null) {
+                              SubCategoryBottomSheet.showSubCategoryBottomSheet(
+                                context,
+                                onCategorySelected: (val) {
+                                  setState(() {
+                                    categoryController.text = val.name;
+                                    selectedCategory = val;
+                                  });
+                                },
+                                category: category!.result,
+                              );
+                            }
                           },
                         ),
                         Container(
@@ -725,10 +743,11 @@ class _AddProductPageState extends State<AddProductPage> {
             ),
             bottomNavigationBar: AddProductBottomNavbar(
               onCreateTap: () {
-                if (selectedProductCondition != null) {
+                if (selectedProductCondition != null &&
+                    selectedCategory != null) {
                   addProductBloc.add(SubmitNewProduct(
                     title: titleController.text,
-                    category: categoryController.text,
+                    category: selectedCategory!.id.toString(),
                     description: descriptionController.text,
                     price: int.parse(priceController.text),
                     dimensionWidth: int.parse(widthController.text),
@@ -740,6 +759,9 @@ class _AddProductPageState extends State<AddProductPage> {
                     condition: selectedProductCondition!.code,
                     file: selectedFiles,
                   ));
+                } else {
+                  FailureSnackbar.showFailureSnackbar(context,
+                      title: 'Please fill the blank fields!');
                 }
               },
             ),

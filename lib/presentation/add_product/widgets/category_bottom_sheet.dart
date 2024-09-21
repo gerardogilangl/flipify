@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/category_models/category_models.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/sub_category_bottom_sheet.dart';
 
 class CategoryBottomSheet {
@@ -9,6 +10,7 @@ class CategoryBottomSheet {
     BuildContext context, {
     required String subcategory,
     required Function(String val) onSelected,
+    required CategoryModels? category,
   }) {
     List<String> listCategory = [
       'Racket',
@@ -49,9 +51,9 @@ class CategoryBottomSheet {
                       GestureDetector(
                         onTap: () {
                           context.pop();
-                          SubCategoryBottomSheet.showSubCategoryBottomSheet(
-                              context,
-                              onCategorySelected: onSelected);
+                          // SubCategoryBottomSheet.showSubCategoryBottomSheet(
+                          //     context,
+                          //     onCategorySelected: onSelected);
                         },
                         child: Container(
                           margin: const EdgeInsets.only(right: 5),
@@ -89,13 +91,13 @@ class CategoryBottomSheet {
                     margin: const EdgeInsets.symmetric(vertical: 14.5),
                   ),
                   Column(
-                    children: listCategory.map((e) {
+                    children: category!.result.map((e) {
                       return GestureDetector(
                         onTap: () {
-                          onSelected(e);
-                          state(() {
-                            selectedCategory = e;
-                          });
+                          // onSelected(e);
+                          // state(() {
+                          //   selectedCategory = e;
+                          // });
                         },
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -104,7 +106,7 @@ class CategoryBottomSheet {
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  e,
+                                  e.name,
                                   style: MainFonts.mainFonts.copyWith(
                                     fontSize: 16,
                                     color: Colors.black,

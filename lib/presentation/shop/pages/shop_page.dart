@@ -66,9 +66,6 @@ class _ShopPageState extends State<ShopPage> {
             });
           }
           if (state is AddWishlistSuccess) {
-            // shopBloc.add(FetchShopResources());
-          }
-          if (state is AddWishlistSuccess) {
             SuccessSnackbar.showSuccessSnackbar(context,
                 title: 'Wishlist has been added.');
           }

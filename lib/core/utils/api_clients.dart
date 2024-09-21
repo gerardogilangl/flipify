@@ -3,6 +3,7 @@ class ApiClients {
   static String mediaUrl = '$baseUrl/media';
   static String apiBaseUrl = '$baseUrl/api';
   static String userUrl = '$apiBaseUrl/user';
+  static String categoriesUrl = '$apiBaseUrl/categories';
   static String locationUrl = '$userUrl/update_location';
   static String wishlistUrl = '$userUrl/wishlists';
   static String wishlistNewUrl = '$wishlistUrl/new';

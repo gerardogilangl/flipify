@@ -54,6 +54,8 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
   FocusNode chatFocusNode = FocusNode();
   String lastChat = '';
 
+  bool isLoading = true;
+
   @override
   void initState() {
     super.initState();
@@ -123,6 +125,8 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                       .snapshots(),
                   builder: (context, snapshot) {
                     if (snapshot.hasData && login != null) {
+                      isLoading = false;
+
                       var list = snapshot.data!.docs.map((e) {
                         return e.data();
                       }).toList();

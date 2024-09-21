@@ -38,6 +38,8 @@ abstract class ProductRemoteDatasource {
   });
 
   Future<List<dynamic>> fetchWishlist();
+
+  Future<List<dynamic>> fetchCategory();
 }
 
 class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
@@ -103,7 +105,7 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
           },
           body: json.encode({
             "title": title,
-            "category_id": 1,
+            "category_id": int.parse(category),
             "description": description,
             "price": price,
             "dimension_width": dimensionWidth,
@@ -219,6 +221,17 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
           : '';
       final response = await http.get(Uri.parse(ApiClients.wishlistUrl),
           headers: {HttpHeaders.authorizationHeader: 'Bearer $token'});
+
+      return json.decode(response.body);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<List> fetchCategory() async {
+    try {
+      final response = await http.get(Uri.parse(ApiClients.categoriesUrl));
 
       return json.decode(response.body);
     } catch (e) {

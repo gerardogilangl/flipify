@@ -88,3 +88,29 @@ class SubmitNewProductFailure extends AddProductState {
 }
 
 class SubmitNewProductSuccess extends AddProductState {}
+
+class FetchAddProductResourceLoading extends AddProductState {}
+
+class FetchAddProductResourceFailure extends AddProductState {
+  final String message;
+
+  FetchAddProductResourceFailure({
+    required this.message,
+  });
+
+  @override
+  List<Object> get props => [
+        message,
+      ];
+}
+
+class FetchAddProductResourceSuccess extends AddProductState {
+  final CategoryModels category;
+
+  FetchAddProductResourceSuccess({
+    required this.category,
+  });
+
+  @override
+  List<Object> get props => [category];
+}
