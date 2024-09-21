@@ -81,23 +81,6 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
           ? localDatasource.loginData!.token
           : '';
 
-      // print(json.encode({
-      //   "title": title,
-      //   "category_id": 0,
-      //   "description": description,
-      //   "price": price,
-      //   "dimension_width": dimensionWidth,
-      //   "dimension_height": dimensionHeight,
-      //   "dimension_length": dimensionLength,
-      //   "dimension_weight": dimensionWeight,
-      //   "brand": brand,
-      //   "material": material,
-      //   "stock": 3,
-      //   "sku": "12899944",
-      //   "condition": condition,
-      //   "tags": ["ok", "yes"]
-      // }));
-
       final response = await http.post(Uri.parse(ApiClients.newProductUrl),
           headers: {
             HttpHeaders.authorizationHeader: "Bearer $token",
@@ -120,7 +103,6 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
             "tags": ["ok", "yes"]
           }));
 
-      print(response.body);
       return json.decode(response.body) as Map<String, dynamic>;
     } catch (e) {
       throw RemoteException(message: e.toString());

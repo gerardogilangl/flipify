@@ -10,7 +10,7 @@ import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
 import 'package:secondhand_ecommerce/firebase_options.dart';
 import 'package:secondhand_ecommerce/injection/injection_container.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-import 'package:secondhand_ecommerce/presentation/bloc/translation_bloc.dart';
+import 'package:secondhand_ecommerce/presentation/translation_bloc/translation_bloc.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

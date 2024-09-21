@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/data/entities/language_models/language_models.dart';
-import 'package:secondhand_ecommerce/presentation/bloc/translation_bloc.dart';
+import 'package:secondhand_ecommerce/presentation/translation_bloc/translation_bloc.dart';
 import 'package:secondhand_ecommerce/presentation/language/widgets/language_bottom_nav_widget.dart';
 import 'package:secondhand_ecommerce/presentation/language/widgets/language_card_widget.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/radio_button_widget.dart';
