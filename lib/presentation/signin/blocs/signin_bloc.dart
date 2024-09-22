@@ -28,7 +28,7 @@ class SigninBloc extends Bloc<SigninEvent, SigninState> {
         localDatasource.insertLoginData(LoginModels.fromJson(response));
         emit(RequestLoginSuccess());
       } else {
-        emit(const RequestLoginFailure(message: 'Login failure'));
+        emit(RequestLoginFailure(message: response['description'].toString()));
       }
     } catch (e) {
       emit(RequestLoginFailure(message: e.toString()));

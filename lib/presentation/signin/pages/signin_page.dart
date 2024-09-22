@@ -12,6 +12,7 @@ import 'package:secondhand_ecommerce/presentation/signin/widgets/dont_have_accou
 import 'package:secondhand_ecommerce/presentation/signin/widgets/forgot_password_text.dart';
 import 'package:secondhand_ecommerce/presentation/signin/widgets/signin_header_widget.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:secondhand_ecommerce/presentation/widgets/snackbars/failure_snackbar.dart';
 
 class SigninPage extends StatefulWidget {
   const SigninPage({super.key});
@@ -49,6 +50,9 @@ class _SigninPageState extends State<SigninPage> {
           print(state);
           if (state is RequestLoginSuccess) {
             context.pushReplacement('/');
+          }
+          if (state is RequestLoginFailure) {
+            FailureSnackbar.showFailureSnackbar(context, title: state.message);
           }
         },
         builder: (context, state) {

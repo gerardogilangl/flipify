@@ -247,7 +247,11 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                     child: MainSubmitButton(
                         isEnabled: true,
                         title: 'View insights',
-                        onPressed: () {}),
+                        onPressed: () {
+                          context.push('/view-insight', extra: {
+                            'product': widget.productDetail,
+                          });
+                        }),
                   )
                 : ProductDetailBottomNavbar(
                     onAddcartTap: () {},

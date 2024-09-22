@@ -27,6 +27,7 @@ import 'package:secondhand_ecommerce/presentation/setting/pages/setting_page.dar
 import 'package:secondhand_ecommerce/presentation/shop/pages/shop_page.dart';
 import 'package:secondhand_ecommerce/presentation/signin/pages/signin_page.dart';
 import 'package:secondhand_ecommerce/presentation/signup/pages/signup_page.dart';
+import 'package:secondhand_ecommerce/presentation/view_insight/pages/view_insight_page.dart';
 import 'package:secondhand_ecommerce/presentation/wishlist/pages/wishlist_page.dart';
 import 'package:secondhand_ecommerce/presentation/withdrawl/pages/withdrawl_page.dart';
 import 'package:secondhand_ecommerce/presentation/withdrawl_confirmation/pages/withdrawl_confirmation_page.dart';
@@ -214,6 +215,15 @@ final GoRouter router = GoRouter(
               var locale = extra['locale'] as String;
               return LanguagePage(
                 locale: locale,
+              );
+            }),
+        GoRoute(
+            path: 'view-insight',
+            builder: (context, state) {
+              var extra = state.extra as Map<String, dynamic>;
+              var product = extra['product'] as ProductData;
+              return ViewInsightPage(
+                product: product,
               );
             }),
       ],

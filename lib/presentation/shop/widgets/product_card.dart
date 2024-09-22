@@ -40,16 +40,16 @@ class _ProductCardState extends State<ProductCard> {
       setState(() {
         mediaType =
             lookupMimeType(widget.productData!.images.first.image) ?? '';
-        if (mediaType.contains('video')) {
-          videoPlayerController = VideoPlayerController.networkUrl(
-            Uri.parse(
-                '${ApiClients.mediaUrl}/${widget.productData!.images.first.image}'),
-            videoPlayerOptions: VideoPlayerOptions(),
-          )..initialize().then((_) {
-              setState(() {});
-            });
-          videoPlayerController!.play();
-        }
+        // if (mediaType.contains('video')) {
+        //   videoPlayerController = VideoPlayerController.networkUrl(
+        //     Uri.parse(
+        //         '${ApiClients.mediaUrl}/${widget.productData!.images.first.image}'),
+        //     videoPlayerOptions: VideoPlayerOptions(),
+        //   )..initialize().then((_) {
+        //       setState(() {});
+        //     }).catchError((e) {});
+        //   videoPlayerController!.play();
+        // }
       });
     }
   }
@@ -148,10 +148,11 @@ class _ProductCardState extends State<ProductCard> {
                 child: Stack(
                   children: [
                     ClipRRect(
-                        borderRadius: const BorderRadius.only(
-                            topLeft: Radius.circular(8),
-                            topRight: Radius.circular(8)),
-                        child: VideoPlayer(videoPlayerController!)),
+                      borderRadius: const BorderRadius.only(
+                          topLeft: Radius.circular(8),
+                          topRight: Radius.circular(8)),
+                      // child: VideoPlayer(videoPlayerController!)
+                    ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: [
