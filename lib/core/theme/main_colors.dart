@@ -31,6 +31,7 @@ class MainColors {
   static const blue100 = Color(0xFFE1EFFE);
   static const blue700 = Color(0xFF1A56DB);
   static const yellow50 = Color(0xFFFDFDEA);
+  static const yellow300 = Color(0xFFFACA15);
   static const yellow700 = Color(0XFF8E4B10);
   static const cupertinoBlue = Color(0xFF007AFF);
   static const inactiveSwitchGray = Color(0xFF787880);
