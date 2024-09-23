@@ -47,9 +47,13 @@ class _InsightOfferSectionState extends State<InsightOfferSection> {
                             width: 48,
                             height: 48,
                             decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: Colors.grey,
-                            ),
+                                shape: BoxShape.circle,
+                                color: Colors.grey,
+                                image: DecorationImage(
+                                  image: NetworkImage(
+                                    'https://static-00.iconduck.com/assets.00/profile-default-icon-2048x2045-u3j7s5nj.png',
+                                  ),
+                                )),
                           ),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,14 +82,18 @@ class _InsightOfferSectionState extends State<InsightOfferSection> {
                                     horizontal: 12, vertical: 4),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(8),
-                                  color: MainColors.blue50,
+                                  color: index.isOdd
+                                      ? MainColors.red50
+                                      : MainColors.blue50,
                                 ),
                                 child: Text(
                                   'Offered you Rp4.900.000',
                                   style: MainFonts.mainFonts.copyWith(
                                     fontSize: 14,
                                     fontWeight: FontWeight.bold,
-                                    color: MainColors.blue700,
+                                    color: index.isOdd
+                                        ? MainColors.red700
+                                        : MainColors.blue700,
                                   ),
                                 ),
                               ),
