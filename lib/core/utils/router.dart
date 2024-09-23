@@ -27,6 +27,7 @@ import 'package:secondhand_ecommerce/presentation/setting/pages/setting_page.dar
 import 'package:secondhand_ecommerce/presentation/shop/pages/shop_page.dart';
 import 'package:secondhand_ecommerce/presentation/signin/pages/signin_page.dart';
 import 'package:secondhand_ecommerce/presentation/signup/pages/signup_page.dart';
+import 'package:secondhand_ecommerce/presentation/user_rating/pages/user_rating_page.dart';
 import 'package:secondhand_ecommerce/presentation/view_insight/pages/view_insight_page.dart';
 import 'package:secondhand_ecommerce/presentation/wishlist/pages/wishlist_page.dart';
 import 'package:secondhand_ecommerce/presentation/withdrawl/pages/withdrawl_page.dart';
@@ -225,6 +226,11 @@ final GoRouter router = GoRouter(
               return ViewInsightPage(
                 product: product,
               );
+            }),
+        GoRoute(
+            path: 'user-rating',
+            builder: (context, state) {
+              return const UserRatingPage();
             }),
       ],
     ),

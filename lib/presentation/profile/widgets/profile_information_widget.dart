@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
@@ -80,23 +81,28 @@ class ProfileInformationWidget extends StatelessWidget {
               ],
             ),
           ),
-          Row(
-            children: [
-              Container(
-                margin: const EdgeInsets.only(right: 4),
-                child: SvgPicture.asset(
-                  'assets/icons/star_filled.svg',
-                  width: 12,
+          InkWell(
+            onTap: () {
+              context.push('/user-rating');
+            },
+            child: Row(
+              children: [
+                Container(
+                  margin: const EdgeInsets.only(right: 4),
+                  child: SvgPicture.asset(
+                    'assets/icons/star_filled.svg',
+                    width: 12,
+                  ),
                 ),
-              ),
-              Text(
-                '5.0 • Very Responsive',
-                style: MainFonts.mainFonts.copyWith(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
+                Text(
+                  '5.0 • Very Responsive',
+                  style: MainFonts.mainFonts.copyWith(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ],
       ),

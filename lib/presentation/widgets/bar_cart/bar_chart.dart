@@ -282,7 +282,7 @@ class BarChartSample1State extends State<BarChartSample1> {
         ),
         leftTitles: const AxisTitles(
           sideTitles: SideTitles(
-            showTitles: false,
+            showTitles: true,
           ),
         ),
         topTitles: const AxisTitles(
