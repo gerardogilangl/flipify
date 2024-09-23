@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
+import 'package:secondhand_ecommerce/presentation/view_insight/widgets/clicks_section.dart';
 import 'package:secondhand_ecommerce/presentation/view_insight/widgets/impression_section.dart';
 import 'package:secondhand_ecommerce/presentation/view_insight/widgets/insight_offer_section.dart';
 import 'package:secondhand_ecommerce/presentation/view_insight/widgets/insight_product_section.dart';
@@ -92,12 +93,10 @@ class _ViewInsightPageState extends State<ViewInsightPage> {
             Expanded(
               child: PageView(
                 controller: pageController,
-                children: [
+                children: const [
                   InsightOfferSection(),
                   ImpressionSection(),
-                  Container(
-                    child: Text('page3'),
-                  ),
+                  ClicksSection(),
                 ],
               ),
             ),
