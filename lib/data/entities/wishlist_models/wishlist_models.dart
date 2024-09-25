@@ -17,26 +17,25 @@ class WishlistModels with _$WishlistModels {
 @freezed
 class WishlistData with _$WishlistData {
   factory WishlistData({
-    required String brand,
-    required int? category_id,
-    required String condition,
-    required String created_at,
-    required String description,
-    required int dimension_height,
-    required int dimension_length,
-    required int dimension_weight,
-    required int dimension_width,
     required int id,
-    required List<String> images,
-    required String material,
-    required String price,
-    required ProductSeller seller,
-    required String sku,
-    required int stock,
-    required List<String> tags,
-    required String title,
+    @JsonKey(name: 'product_detail')
+    required WishlistProductDetail productDetail,
   }) = _WishlistData;
 
   factory WishlistData.fromJson(Map<String, dynamic> json) =>
       _$WishlistDataFromJson(json);
+}
+
+@freezed
+class WishlistProductDetail with _$WishlistProductDetail {
+  factory WishlistProductDetail({
+    required int id,
+    required List<String> images,
+    required double price,
+    required ProductSeller? seller,
+    required String title,
+  }) = _WishlistProductDetail;
+
+  factory WishlistProductDetail.fromJson(Map<String, dynamic> json) =>
+      _$WishlistProductDetailFromJson(json);
 }

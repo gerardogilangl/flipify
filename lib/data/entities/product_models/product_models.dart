@@ -78,6 +78,7 @@ class ProductSeller extends HiveObject with _$ProductSeller {
     @HiveField(1) @JsonKey(name: 'first_name') required String firstName,
     @HiveField(2) @JsonKey(name: 'last_name') required String lastName,
     @HiveField(3) @JsonKey(name: 'joined_date') required String joinedDate,
+    @HiveField(4) required String? location,
   }) = _ProductSeller;
 
   factory ProductSeller.fromJson(Map<String, dynamic> json) =>

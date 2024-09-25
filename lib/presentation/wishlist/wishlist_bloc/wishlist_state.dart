@@ -23,7 +23,7 @@ class FetchWishlistResourceFailure extends WishlistState {
 }
 
 class FetchWishlistResourceSuccess extends WishlistState {
-  final ProductModels wishlist;
+  final WishlistModels wishlist;
 
   const FetchWishlistResourceSuccess({
     required this.wishlist,

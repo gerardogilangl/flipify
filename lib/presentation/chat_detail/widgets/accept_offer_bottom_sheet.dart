@@ -214,6 +214,9 @@ class AcceptOfferBottomSheet {
                       ),
                     ],
                   ),
+                  const SizedBox(
+                    height: 30,
+                  ),
                 ],
               ),
             );

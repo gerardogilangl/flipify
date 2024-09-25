@@ -270,8 +270,10 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
 
   void scrollToMax() {
     Future.delayed(const Duration(milliseconds: 100)).then((e) {
-      scrollController.animateTo(scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 100), curve: Curves.easeIn);
+      scrollController.animateTo(
+          scrollController.position.maxScrollExtent + 100,
+          duration: const Duration(milliseconds: 100),
+          curve: Curves.easeIn);
     });
   }
 }

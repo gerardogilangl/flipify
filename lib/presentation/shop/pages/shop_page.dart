@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
@@ -39,6 +40,7 @@ class _ShopPageState extends State<ShopPage> {
   List<String> data = ['1', '2', '3', '4', '5', '6'];
   BottomNavMenu activeBottomNav = BottomNavMenu.bottomNavList().first;
   PageController pageController = PageController();
+  RefreshController refreshController = RefreshController();
   LoginModels? login;
   List<ProductData> productsList = [];
 
@@ -63,6 +65,7 @@ class _ShopPageState extends State<ShopPage> {
           if (state is FetchShopResourcesSuccess) {
             setState(() {
               login = state.login;
+              refreshController.refreshCompleted();
             });
           }
           if (state is AddWishlistSuccess) {
@@ -93,33 +96,46 @@ class _ShopPageState extends State<ShopPage> {
                   controller: pageController,
                   physics: const NeverScrollableScrollPhysics(),
                   children: [
-                    SingleChildScrollView(
-                      padding: const EdgeInsets.only(bottom: 20),
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Wrap(
-                          runAlignment: WrapAlignment.start,
-                          alignment: WrapAlignment.start,
-                          verticalDirection: VerticalDirection.down,
-                          crossAxisAlignment: WrapCrossAlignment.start,
-                          clipBehavior: Clip.antiAliasWithSaveLayer,
-                          spacing: 16,
-                          runSpacing: 16,
-                          children: state.products.products.reversed
-                              .toList()
-                              .map((e) {
-                            // return Text(e.title);
-                            return ProductCard(
-                              productData: e,
-                              onWishlistTap: () {
-                                context.read<ShopBloc>().add(AddWishlist(
-                                      id: e.id.toString(),
-                                      location: state.location,
-                                      products: state.products,
-                                    ));
-                              },
-                            );
-                          }).toList(),
+                    SmartRefresher(
+                      enablePullDown: true,
+                      enablePullUp: false,
+                      controller: refreshController,
+                      onRefresh: () {
+                        shopBloc.add(FetchShopResources());
+                      },
+                      child: SingleChildScrollView(
+                        padding: const EdgeInsets.only(bottom: 20),
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Wrap(
+                            runAlignment: WrapAlignment.start,
+                            alignment: WrapAlignment.start,
+                            verticalDirection: VerticalDirection.down,
+                            crossAxisAlignment: WrapCrossAlignment.start,
+                            clipBehavior: Clip.antiAliasWithSaveLayer,
+                            spacing: 16,
+                            runSpacing: 16,
+                            children: state.products.products.reversed
+                                .toList()
+                                .map((e) {
+                              // return Text(e.title);
+                              return ProductCard(
+                                productData: e,
+                                onWishlistTap: login != null &&
+                                        e.seller.sellerPid == login!.pid
+                                    ? null
+                                    : () {
+                                        context
+                                            .read<ShopBloc>()
+                                            .add(AddWishlist(
+                                              id: e.id.toString(),
+                                              location: state.location,
+                                              products: state.products,
+                                            ));
+                                      },
+                              );
+                            }).toList(),
+                          ),
                         ),
                       ),
                     ),

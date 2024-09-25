@@ -36,7 +36,7 @@ class _WishlistPageState extends State<WishlistPage> {
             },
             builder: (context, state) {
               if (state is FetchWishlistResourceSuccess) {
-                if (state.wishlist.products.isEmpty) {
+                if (state.wishlist.data.isEmpty) {
                   return WishlistEmptyState();
                 }
                 return SingleChildScrollView(
@@ -51,10 +51,9 @@ class _WishlistPageState extends State<WishlistPage> {
                       clipBehavior: Clip.antiAliasWithSaveLayer,
                       spacing: 16,
                       runSpacing: 16,
-                      children:
-                          state.wishlist.products.reversed.toList().map((e) {
+                      children: state.wishlist.data.reversed.toList().map((e) {
                         return ProductCard(
-                          productData: e,
+                          wishlistData: e,
                         );
                       }).toList(),
                     ),

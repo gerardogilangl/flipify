@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
@@ -22,6 +23,7 @@ class ChatPage extends StatefulWidget {
 class _ChatPageState extends State<ChatPage> {
   ChatBloc? chatBloc;
   LoginModels? login;
+  RefreshController refreshController = RefreshController();
 
   @override
   void initState() {
@@ -55,29 +57,36 @@ class _ChatPageState extends State<ChatPage> {
                   if (snapshot.hasData && login != null) {
                     var data = snapshot.data!.docs;
 
-                    return SingleChildScrollView(
-                      child: Column(
-                          children: data.reversed.map((e) {
-                        return ChatCardWidget(
-                          data: null,
-                          onTap: () {
-                            context.push('/chat-detail', extra: {
-                              'chatId': e.id,
-                              'secondId': e.data()['firstId'] == login!.pid
-                                  ? e.data()['secondId']
-                                  : e.data()['firstId'],
-                              'productId': e.data()['productId'],
-                              'secondUsername':
-                                  e.data()['firstId'].toString() ==
-                                          login!.pid.toString()
-                                      ? e.data()['secondUsername']
-                                      : e.data()['firstUsername'],
-                            });
-                          },
-                          chat: e,
-                          login: login!,
-                        );
-                      }).toList()),
+                    return SmartRefresher(
+                      controller: refreshController,
+                      onRefresh: () {
+                        setState(() {});
+                        refreshController.refreshCompleted();
+                      },
+                      child: SingleChildScrollView(
+                        child: Column(
+                            children: data.reversed.map((e) {
+                          return ChatCardWidget(
+                            data: null,
+                            onTap: () {
+                              context.push('/chat-detail', extra: {
+                                'chatId': e.id,
+                                'secondId': e.data()['firstId'] == login!.pid
+                                    ? e.data()['secondId']
+                                    : e.data()['firstId'],
+                                'productId': e.data()['productId'],
+                                'secondUsername':
+                                    e.data()['firstId'].toString() ==
+                                            login!.pid.toString()
+                                        ? e.data()['secondUsername']
+                                        : e.data()['firstUsername'],
+                              });
+                            },
+                            chat: e,
+                            login: login!,
+                          );
+                        }).toList()),
+                      ),
                     );
                   }
                   return ListView.builder(

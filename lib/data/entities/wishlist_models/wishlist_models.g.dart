@@ -21,45 +21,36 @@ Map<String, dynamic> _$$WishlistModelsImplToJson(
 
 _$WishlistDataImpl _$$WishlistDataImplFromJson(Map<String, dynamic> json) =>
     _$WishlistDataImpl(
-      brand: json['brand'] as String,
-      category_id: (json['category_id'] as num?)?.toInt(),
-      condition: json['condition'] as String,
-      created_at: json['created_at'] as String,
-      description: json['description'] as String,
-      dimension_height: (json['dimension_height'] as num).toInt(),
-      dimension_length: (json['dimension_length'] as num).toInt(),
-      dimension_weight: (json['dimension_weight'] as num).toInt(),
-      dimension_width: (json['dimension_width'] as num).toInt(),
       id: (json['id'] as num).toInt(),
-      images:
-          (json['images'] as List<dynamic>).map((e) => e as String).toList(),
-      material: json['material'] as String,
-      price: json['price'] as String,
-      seller: ProductSeller.fromJson(json['seller'] as Map<String, dynamic>),
-      sku: json['sku'] as String,
-      stock: (json['stock'] as num).toInt(),
-      tags: (json['tags'] as List<dynamic>).map((e) => e as String).toList(),
-      title: json['title'] as String,
+      productDetail: WishlistProductDetail.fromJson(
+          json['product_detail'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$WishlistDataImplToJson(_$WishlistDataImpl instance) =>
     <String, dynamic>{
-      'brand': instance.brand,
-      'category_id': instance.category_id,
-      'condition': instance.condition,
-      'created_at': instance.created_at,
-      'description': instance.description,
-      'dimension_height': instance.dimension_height,
-      'dimension_length': instance.dimension_length,
-      'dimension_weight': instance.dimension_weight,
-      'dimension_width': instance.dimension_width,
+      'id': instance.id,
+      'product_detail': instance.productDetail,
+    };
+
+_$WishlistProductDetailImpl _$$WishlistProductDetailImplFromJson(
+        Map<String, dynamic> json) =>
+    _$WishlistProductDetailImpl(
+      id: (json['id'] as num).toInt(),
+      images:
+          (json['images'] as List<dynamic>).map((e) => e as String).toList(),
+      price: (json['price'] as num).toDouble(),
+      seller: json['seller'] == null
+          ? null
+          : ProductSeller.fromJson(json['seller'] as Map<String, dynamic>),
+      title: json['title'] as String,
+    );
+
+Map<String, dynamic> _$$WishlistProductDetailImplToJson(
+        _$WishlistProductDetailImpl instance) =>
+    <String, dynamic>{
       'id': instance.id,
       'images': instance.images,
-      'material': instance.material,
       'price': instance.price,
       'seller': instance.seller,
-      'sku': instance.sku,
-      'stock': instance.stock,
-      'tags': instance.tags,
       'title': instance.title,
     };

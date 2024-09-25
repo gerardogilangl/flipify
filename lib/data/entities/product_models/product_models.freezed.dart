@@ -977,6 +977,8 @@ mixin _$ProductSeller {
   @HiveField(3)
   @JsonKey(name: 'joined_date')
   String get joinedDate => throw _privateConstructorUsedError;
+  @HiveField(4)
+  String? get location => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -994,7 +996,8 @@ abstract class $ProductSellerCopyWith<$Res> {
       {@HiveField(0) @JsonKey(name: 'pid') String sellerPid,
       @HiveField(1) @JsonKey(name: 'first_name') String firstName,
       @HiveField(2) @JsonKey(name: 'last_name') String lastName,
-      @HiveField(3) @JsonKey(name: 'joined_date') String joinedDate});
+      @HiveField(3) @JsonKey(name: 'joined_date') String joinedDate,
+      @HiveField(4) String? location});
 }
 
 /// @nodoc
@@ -1014,6 +1017,7 @@ class _$ProductSellerCopyWithImpl<$Res, $Val extends ProductSeller>
     Object? firstName = null,
     Object? lastName = null,
     Object? joinedDate = null,
+    Object? location = freezed,
   }) {
     return _then(_value.copyWith(
       sellerPid: null == sellerPid
@@ -1032,6 +1036,10 @@ class _$ProductSellerCopyWithImpl<$Res, $Val extends ProductSeller>
           ? _value.joinedDate
           : joinedDate // ignore: cast_nullable_to_non_nullable
               as String,
+      location: freezed == location
+          ? _value.location
+          : location // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 }
@@ -1048,7 +1056,8 @@ abstract class _$$ProductSellerImplCopyWith<$Res>
       {@HiveField(0) @JsonKey(name: 'pid') String sellerPid,
       @HiveField(1) @JsonKey(name: 'first_name') String firstName,
       @HiveField(2) @JsonKey(name: 'last_name') String lastName,
-      @HiveField(3) @JsonKey(name: 'joined_date') String joinedDate});
+      @HiveField(3) @JsonKey(name: 'joined_date') String joinedDate,
+      @HiveField(4) String? location});
 }
 
 /// @nodoc
@@ -1066,6 +1075,7 @@ class __$$ProductSellerImplCopyWithImpl<$Res>
     Object? firstName = null,
     Object? lastName = null,
     Object? joinedDate = null,
+    Object? location = freezed,
   }) {
     return _then(_$ProductSellerImpl(
       sellerPid: null == sellerPid
@@ -1084,6 +1094,10 @@ class __$$ProductSellerImplCopyWithImpl<$Res>
           ? _value.joinedDate
           : joinedDate // ignore: cast_nullable_to_non_nullable
               as String,
+      location: freezed == location
+          ? _value.location
+          : location // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -1096,7 +1110,8 @@ class _$ProductSellerImpl extends _ProductSeller {
       {@HiveField(0) @JsonKey(name: 'pid') required this.sellerPid,
       @HiveField(1) @JsonKey(name: 'first_name') required this.firstName,
       @HiveField(2) @JsonKey(name: 'last_name') required this.lastName,
-      @HiveField(3) @JsonKey(name: 'joined_date') required this.joinedDate})
+      @HiveField(3) @JsonKey(name: 'joined_date') required this.joinedDate,
+      @HiveField(4) required this.location})
       : super._();
 
   factory _$ProductSellerImpl.fromJson(Map<String, dynamic> json) =>
@@ -1118,10 +1133,13 @@ class _$ProductSellerImpl extends _ProductSeller {
   @HiveField(3)
   @JsonKey(name: 'joined_date')
   final String joinedDate;
+  @override
+  @HiveField(4)
+  final String? location;
 
   @override
   String toString() {
-    return 'ProductSeller(sellerPid: $sellerPid, firstName: $firstName, lastName: $lastName, joinedDate: $joinedDate)';
+    return 'ProductSeller(sellerPid: $sellerPid, firstName: $firstName, lastName: $lastName, joinedDate: $joinedDate, location: $location)';
   }
 
   @override
@@ -1136,13 +1154,15 @@ class _$ProductSellerImpl extends _ProductSeller {
             (identical(other.lastName, lastName) ||
                 other.lastName == lastName) &&
             (identical(other.joinedDate, joinedDate) ||
-                other.joinedDate == joinedDate));
+                other.joinedDate == joinedDate) &&
+            (identical(other.location, location) ||
+                other.location == location));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, sellerPid, firstName, lastName, joinedDate);
+  int get hashCode => Object.hash(
+      runtimeType, sellerPid, firstName, lastName, joinedDate, location);
 
   @JsonKey(ignore: true)
   @override
@@ -1167,7 +1187,8 @@ abstract class _ProductSeller extends ProductSeller {
       @HiveField(2) @JsonKey(name: 'last_name') required final String lastName,
       @HiveField(3)
       @JsonKey(name: 'joined_date')
-      required final String joinedDate}) = _$ProductSellerImpl;
+      required final String joinedDate,
+      @HiveField(4) required final String? location}) = _$ProductSellerImpl;
   _ProductSeller._() : super._();
 
   factory _ProductSeller.fromJson(Map<String, dynamic> json) =
@@ -1189,6 +1210,9 @@ abstract class _ProductSeller extends ProductSeller {
   @HiveField(3)
   @JsonKey(name: 'joined_date')
   String get joinedDate;
+  @override
+  @HiveField(4)
+  String? get location;
   @override
   @JsonKey(ignore: true)
   _$$ProductSellerImplCopyWith<_$ProductSellerImpl> get copyWith =>

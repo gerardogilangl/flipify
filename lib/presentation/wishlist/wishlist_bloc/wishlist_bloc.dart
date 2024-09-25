@@ -23,8 +23,8 @@ class WishlistBloc extends Bloc<WishlistEvent, WishlistState> {
       final response = await productRemoteDatasource.fetchWishlist();
 
       emit(FetchWishlistResourceSuccess(
-        wishlist: ProductModels(
-            products: response.map((e) => ProductData.fromJson(e)).toList()),
+        wishlist: WishlistModels(
+            data: response.map((e) => WishlistData.fromJson(e)).toList()),
       ));
     } catch (e) {
       emit(FetchWishlistResourceFailure(message: e.toString()));

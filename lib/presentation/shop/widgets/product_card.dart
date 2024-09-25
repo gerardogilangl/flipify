@@ -9,6 +9,7 @@ import 'package:secondhand_ecommerce/core/utils/api_clients.dart';
 import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
 import 'package:secondhand_ecommerce/data/entities/product_dummies/product_dummies.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
+import 'package:secondhand_ecommerce/data/entities/wishlist_models/wishlist_models.dart';
 import 'package:secondhand_ecommerce/presentation/shop/widgets/product_condition_indicator.dart';
 import 'package:video_player/video_player.dart';
 import 'package:video_thumbnail/video_thumbnail.dart';
@@ -16,6 +17,7 @@ import 'package:video_thumbnail/video_thumbnail.dart';
 class ProductCard extends StatefulWidget {
   final ProductDummies? product;
   final ProductData? productData;
+  final WishlistData? wishlistData;
   final Function()? onWishlistTap;
 
   const ProductCard({
@@ -23,6 +25,7 @@ class ProductCard extends StatefulWidget {
     this.product,
     this.productData,
     this.onWishlistTap,
+    this.wishlistData,
   });
 
   @override
@@ -147,11 +150,10 @@ class _ProductCardState extends State<ProductCard> {
                 ),
                 child: Stack(
                   children: [
-                    ClipRRect(
-                      borderRadius: const BorderRadius.only(
+                    const ClipRRect(
+                      borderRadius: BorderRadius.only(
                           topLeft: Radius.circular(8),
                           topRight: Radius.circular(8)),
-                      // child: VideoPlayer(videoPlayerController!)
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -192,7 +194,9 @@ class _ProductCardState extends State<ProductCard> {
                   Text(
                     widget.product != null
                         ? widget.product!.title
-                        : widget.productData!.title,
+                        : widget.wishlistData != null
+                            ? widget.wishlistData!.productDetail.title
+                            : widget.productData!.title,
                     maxLines: 2,
                     style: MainFonts.mainFonts.copyWith(
                       fontSize: 20,
@@ -204,8 +208,17 @@ class _ProductCardState extends State<ProductCard> {
                     child: Text(
                       widget.product != null
                           ? widget.product!.price
-                          : CurrencyFormatter.formatCurrency.format(int.parse(
-                              widget.productData!.price.split('.').first)),
+                          : widget.wishlistData != null
+                              ? CurrencyFormatter.formatCurrency.format(
+                                  int.parse(widget
+                                      .wishlistData!.productDetail.price
+                                      .toString()
+                                      .split('.')
+                                      .first))
+                              : CurrencyFormatter.formatCurrency.format(
+                                  int.parse(widget.productData!.price
+                                      .split('.')
+                                      .first)),
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -225,7 +238,11 @@ class _ProductCardState extends State<ProductCard> {
                       Text(
                         widget.product != null
                             ? widget.product!.location
-                            : "Jakarta",
+                            : widget.wishlistData != null
+                                ? widget.wishlistData!.productDetail.seller!
+                                        .location ??
+                                    '-'
+                                : "-",
                         style: MainFonts.mainFonts.copyWith(
                           fontSize: 14,
                           color: MainColors.gray600,

@@ -177,13 +177,14 @@ class ProductSellerImplAdapter extends TypeAdapter<_$ProductSellerImpl> {
       firstName: fields[1] as String,
       lastName: fields[2] as String,
       joinedDate: fields[3] as String,
+      location: fields[4] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, _$ProductSellerImpl obj) {
     writer
-      ..writeByte(4)
+      ..writeByte(5)
       ..writeByte(0)
       ..write(obj.sellerPid)
       ..writeByte(1)
@@ -191,7 +192,9 @@ class ProductSellerImplAdapter extends TypeAdapter<_$ProductSellerImpl> {
       ..writeByte(2)
       ..write(obj.lastName)
       ..writeByte(3)
-      ..write(obj.joinedDate);
+      ..write(obj.joinedDate)
+      ..writeByte(4)
+      ..write(obj.location);
   }
 
   @override
@@ -285,6 +288,7 @@ _$ProductSellerImpl _$$ProductSellerImplFromJson(Map<String, dynamic> json) =>
       firstName: json['first_name'] as String,
       lastName: json['last_name'] as String,
       joinedDate: json['joined_date'] as String,
+      location: json['location'] as String?,
     );
 
 Map<String, dynamic> _$$ProductSellerImplToJson(_$ProductSellerImpl instance) =>
@@ -293,4 +297,5 @@ Map<String, dynamic> _$$ProductSellerImplToJson(_$ProductSellerImpl instance) =>
       'first_name': instance.firstName,
       'last_name': instance.lastName,
       'joined_date': instance.joinedDate,
+      'location': instance.location,
     };
