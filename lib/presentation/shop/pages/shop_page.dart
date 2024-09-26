@@ -118,7 +118,6 @@ class _ShopPageState extends State<ShopPage> {
                             children: state.products.products.reversed
                                 .toList()
                                 .map((e) {
-                              // return Text(e.title);
                               return ProductCard(
                                 productData: e,
                                 onWishlistTap: login != null &&

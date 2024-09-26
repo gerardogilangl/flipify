@@ -5,6 +5,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:injectable/injectable.dart';
 import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
 import 'package:secondhand_ecommerce/data/datasource/message_datasource.dart';
+import 'package:secondhand_ecommerce/data/datasource/offering_remote_datasource.dart';
 import 'package:secondhand_ecommerce/data/datasource/product_remote_datasource.dart';
 import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
@@ -16,6 +17,7 @@ part 'chat_detail_state.dart';
 class ChatDetailBloc extends Bloc<ChatDetailEvent, ChatDetailState> {
   var messageRemoteDatasource = sl<MessageDatasource>();
   var productRemoteDatasource = sl<ProductRemoteDatasource>();
+  var offeringRemoteDatasource = sl<OfferingRemoteDatasource>();
   LocalDatasource localDatasource;
   ChatDetailBloc({
     required this.localDatasource,
@@ -42,13 +44,20 @@ class ChatDetailBloc extends Bloc<ChatDetailEvent, ChatDetailState> {
         offer: event.offer,
       );
 
+      if (event.offer != null) {
+        await offeringRemoteDatasource.createOffer(
+          firebaseId: event.chatId.toString(),
+          offer: event.offer.toString(),
+          productId: event.productId,
+        );
+      }
+
       if (response['message'] == 'Success') {
         emit(SendChatMessageSuccess());
       } else {
         emit(SendChatMessageFailure(message: response['message']));
       }
     } catch (e) {
-      print(e);
       emit(SendChatMessageFailure(message: e.toString()));
     }
   }
@@ -68,6 +77,12 @@ class ChatDetailBloc extends Bloc<ChatDetailEvent, ChatDetailState> {
             productId: chat.data()!['productId']);
       }
 
+      final offeringResponse = await offeringRemoteDatasource.fetchOffer(
+        firebaseId: event.chatId.toString(),
+      );
+
+      print(offeringResponse);
+
       emit(
         FetchChatDetailResourcesSuccess(
           login: localDatasource.loginData,
@@ -77,6 +92,7 @@ class ChatDetailBloc extends Bloc<ChatDetailEvent, ChatDetailState> {
         ),
       );
     } catch (e) {
+      print(e);
       emit(FetchChatDetailResourcesFailure(message: e.toString()));
     }
   }

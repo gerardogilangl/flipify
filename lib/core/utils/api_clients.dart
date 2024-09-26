@@ -2,6 +2,9 @@ class ApiClients {
   static String baseUrl = 'https://seco.shuttleapp.rs';
   static String mediaUrl = '$baseUrl/media';
   static String apiBaseUrl = '$baseUrl/api';
+  static String offeringUrl = '$apiBaseUrl/offering';
+  static String negotiationUrl = '$offeringUrl/negotiations';
+  static String negotiationNewUrl = '$negotiationUrl/new';
   static String userUrl = '$apiBaseUrl/user';
   static String categoriesUrl = '$apiBaseUrl/categories';
   static String locationUrl = '$userUrl/update_location';

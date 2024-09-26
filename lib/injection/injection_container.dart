@@ -1,5 +1,6 @@
 import 'package:get_it/get_it.dart';
 import 'package:secondhand_ecommerce/injection/features/message_features.dart';
+import 'package:secondhand_ecommerce/injection/features/offering_features.dart';
 import 'package:secondhand_ecommerce/injection/features/product_features.dart';
 import 'package:secondhand_ecommerce/injection/features/signin_features.dart';
 import 'package:secondhand_ecommerce/injection/features/signup_features.dart';
@@ -13,4 +14,5 @@ void init() {
   initProductFeatures();
   initMessageFeatures();
   initUserFeatures();
+  initOfferingFeatures();
 }
