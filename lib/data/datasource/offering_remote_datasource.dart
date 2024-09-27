@@ -31,17 +31,28 @@ class OfferingRemoteDatasourceImpl implements OfferingRemoteDatasource {
     required String productId,
   }) async {
     try {
+      var token = localDatasource.loginData != null
+          ? localDatasource.loginData!.token
+          : '';
+
       final response = await http.post(
         Uri.parse(ApiClients.negotiationNewUrl),
-        body: {
-          "action": "string",
-          "firebase_id": firebaseId,
-          "offer": offer,
-          "product_id": productId,
+        headers: {
+          HttpHeaders.authorizationHeader: 'Bearer $token',
+          HttpHeaders.contentTypeHeader: 'application/json',
+          HttpHeaders.acceptHeader: "application/json",
         },
+        body: json.encode({
+          "firebase_id": firebaseId,
+          "offer": int.parse(offer),
+          "product_id": int.parse(productId),
+        }),
       );
 
+      print(response.body);
       return json.decode(response.body) as Map<String, dynamic>;
+    } on SocketException {
+      rethrow;
     } catch (e) {
       rethrow;
     }
@@ -75,13 +86,20 @@ class OfferingRemoteDatasourceImpl implements OfferingRemoteDatasource {
       var token = localDatasource.loginData != null
           ? localDatasource.loginData!.token
           : '';
+
       final response = await http.post(
         Uri.parse('${ApiClients.negotiationUrl}/$id/do'),
         headers: {
           HttpHeaders.authorizationHeader: 'Bearer $token',
+          HttpHeaders.contentTypeHeader: 'application/json',
+          HttpHeaders.acceptHeader: 'application/json',
         },
-        body: {"status": "Accepted/Declined"},
+        body: json.encode({
+          "status": status,
+        }),
       );
+
+      // "Accepted/Declined"
 
       return json.decode(response.body) as Map<String, dynamic>;
     } catch (e) {

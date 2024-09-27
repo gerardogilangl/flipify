@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:injectable/injectable.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/chat_write_form_widget.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/make_offer_widget.dart';
 
@@ -13,6 +15,7 @@ class ChatDetailBottomWidget extends StatelessWidget {
   final Function() onSendMessageTap;
   final Function() onSubmitOffer;
   final FocusNode focusNode;
+  final ProductData? productData;
   const ChatDetailBottomWidget({
     super.key,
     required this.index,
@@ -23,6 +26,7 @@ class ChatDetailBottomWidget extends StatelessWidget {
     required this.onSendMessageTap,
     required this.focusNode,
     required this.onSubmitOffer,
+    this.productData,
   });
 
   @override
@@ -64,6 +68,7 @@ class ChatDetailBottomWidget extends StatelessWidget {
             )
           else
             MakeOfferWidget(
+              productData: productData,
               priceController: priceController,
               onSelectedPrice: onSelectedPrice,
               onSubmitOffer: onSubmitOffer,

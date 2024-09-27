@@ -8,6 +8,7 @@ import 'package:secondhand_ecommerce/data/datasource/message_datasource.dart';
 import 'package:secondhand_ecommerce/data/datasource/offering_remote_datasource.dart';
 import 'package:secondhand_ecommerce/data/datasource/product_remote_datasource.dart';
 import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
+import 'package:secondhand_ecommerce/data/entities/offering_models/offering_models.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/injection/injection_container.dart';
 
@@ -25,6 +26,8 @@ class ChatDetailBloc extends Bloc<ChatDetailEvent, ChatDetailState> {
     on<SendChatMessage>(mapSendChatMessageToState);
 
     on<FetchChatDetailResources>(mapFetchChatDetailResourcesToState);
+
+    on<ResponseOffer>(mapResponseOfferToState);
   }
 
   void mapSendChatMessageToState(SendChatMessage event, emit) async {
@@ -42,20 +45,25 @@ class ChatDetailBloc extends Bloc<ChatDetailEvent, ChatDetailState> {
         message: event.message,
         chatId: event.chatId,
         offer: event.offer,
+        offerStatus: event.offerStatus,
       );
 
       if (event.offer != null) {
-        await offeringRemoteDatasource.createOffer(
+        final response = await offeringRemoteDatasource.createOffer(
           firebaseId: event.chatId.toString(),
           offer: event.offer.toString(),
           productId: event.productId,
         );
+
+        print(response);
       }
 
-      if (response['message'] == 'Success') {
-        emit(SendChatMessageSuccess());
-      } else {
-        emit(SendChatMessageFailure(message: response['message']));
+      if (response != null) {
+        if (response['message'] == 'Success') {
+          emit(SendChatMessageSuccess());
+        } else {
+          emit(SendChatMessageFailure(message: response['message']));
+        }
       }
     } catch (e) {
       emit(SendChatMessageFailure(message: e.toString()));
@@ -66,34 +74,52 @@ class ChatDetailBloc extends Bloc<ChatDetailEvent, ChatDetailState> {
       FetchChatDetailResources event, emit) async {
     emit(FetchChatDetailResourcesLoading());
     try {
+      OfferingModels? offeringModels;
       var chat = await FirebaseFirestore.instance
           .collection('messages')
           .doc(event.chatId)
           .get();
       Map<String, dynamic> productResponse = {};
+      print(chat.data());
 
-      if (chat.data() != null) {
-        productResponse = await productRemoteDatasource.fetchProductDetail(
-            productId: chat.data()!['productId']);
-      }
+      productResponse = await productRemoteDatasource.fetchProductDetail(
+          productId: event.productId);
 
       final offeringResponse = await offeringRemoteDatasource.fetchOffer(
         firebaseId: event.chatId.toString(),
       );
 
-      print(offeringResponse);
+      if (offeringResponse['offer_price'] != null) {
+        offeringModels = OfferingModels.fromJson(offeringResponse);
+      }
 
       emit(
         FetchChatDetailResourcesSuccess(
           login: localDatasource.loginData,
-          productData: chat.data() != null
-              ? ProductData.fromJson(productResponse)
-              : null,
+          productData: ProductData.fromJson(productResponse),
+          offeringModels: offeringModels,
         ),
       );
     } catch (e) {
-      print(e);
       emit(FetchChatDetailResourcesFailure(message: e.toString()));
+    }
+  }
+
+  void mapResponseOfferToState(ResponseOffer event, emit) async {
+    emit(ResponseOfferLoading());
+    try {
+      final response = await offeringRemoteDatasource.counterOffer(
+          status: event.action, id: event.id);
+
+      if (response['error'] == null) {
+        emit(ResponseOfferSuccess(
+          offerStatus: event.action,
+        ));
+      } else {
+        emit(ResponseOfferFailure(message: response['error']));
+      }
+    } catch (e) {
+      emit(ResponseOfferFailure(message: e.toString()));
     }
   }
 }

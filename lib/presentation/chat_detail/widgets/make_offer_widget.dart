@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:injectable/injectable.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
+import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 
 class MakeOfferWidget extends StatelessWidget {
   final TextEditingController priceController;
   final Function(String val) onSelectedPrice;
   final Function() onSubmitOffer;
+  final ProductData? productData;
   MakeOfferWidget({
     super.key,
     required this.priceController,
     required this.onSelectedPrice,
     required this.onSubmitOffer,
+    this.productData,
   });
 
   List<String> listPrice = [
@@ -59,7 +64,10 @@ class MakeOfferWidget extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'Rp5.000.000',
+                  productData != null
+                      ? CurrencyFormatter.formatCurrency.format(
+                          int.parse(productData!.price.split('.').first))
+                      : 'N/A',
                   style: MainFonts.mainFonts.copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
@@ -69,44 +77,57 @@ class MakeOfferWidget extends StatelessWidget {
               ],
             ),
           ),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Container(
-              margin: const EdgeInsets.symmetric(vertical: 12),
-              child: Row(
-                children: listPrice.map((e) {
-                  return InkWell(
-                    onTap: () {
-                      onSelectedPrice(e);
-                    },
-                    child: Container(
-                      margin: const EdgeInsets.symmetric(horizontal: 4),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 1),
-                      decoration: BoxDecoration(
-                        color: priceController.text == e
-                            ? MainColors.green100
-                            : Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: MainColors.green700,
+          if (productData != null)
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Container(
+                margin: const EdgeInsets.symmetric(vertical: 12),
+                child: Row(
+                  children: List.generate(5, (val) {
+                    var originalPrice =
+                        int.parse(productData!.price.split('.').first);
+                    var percentage = (5 * val);
+                    var minusVal = originalPrice * percentage / 100;
+                    var result = originalPrice - minusVal;
+
+                    if (val == 0) {
+                      return const SizedBox();
+                    }
+                    return InkWell(
+                      onTap: () {
+                        onSelectedPrice(result.toString());
+                      },
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 4),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 1),
+                        decoration: BoxDecoration(
+                          color: priceController.text == result.toString()
+                              ? MainColors.green100
+                              : Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: MainColors.green700,
+                          ),
+                        ),
+                        child: Text(
+                          CurrencyFormatter.formatCurrency.format(result),
+                          style: MainFonts.mainFonts.copyWith(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w500,
+                            color: MainColors.green700,
+                          ),
                         ),
                       ),
-                      child: Text(
-                        e,
-                        style: MainFonts.mainFonts.copyWith(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          color: MainColors.green700,
-                        ),
-                      ),
-                    ),
-                  );
-                }).toList(),
+                    );
+                  }),
+                  // children: listPrice.map((e) {
+
+                  // }).toList(),
+                ),
               ),
             ),
-          ),
           Container(
             margin: const EdgeInsets.all(16),
             child: Row(

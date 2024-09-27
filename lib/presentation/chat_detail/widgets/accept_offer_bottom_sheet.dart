@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 
 class AcceptOfferBottomSheet {
-  static void showAcceptOfferBottomSheet(BuildContext context) {
+  static void showAcceptOfferBottomSheet(
+    BuildContext context, {
+    required Function() onConfirm,
+  }) {
     showModalBottomSheet(
         context: context,
         backgroundColor: Colors.white,
@@ -169,7 +173,9 @@ class AcceptOfferBottomSheet {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       ElevatedButton(
-                        onPressed: () {},
+                        onPressed: () {
+                          context.pop();
+                        },
                         style: ElevatedButton.styleFrom(
                           minimumSize:
                               Size(MediaQuery.of(context).size.width / 2.3, 45),
@@ -193,7 +199,7 @@ class AcceptOfferBottomSheet {
                         ),
                       ),
                       ElevatedButton(
-                        onPressed: () {},
+                        onPressed: onConfirm,
                         style: ElevatedButton.styleFrom(
                           minimumSize:
                               Size(MediaQuery.of(context).size.width / 2.3, 45),

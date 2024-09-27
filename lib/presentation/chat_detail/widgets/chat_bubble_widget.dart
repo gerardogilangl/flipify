@@ -28,9 +28,11 @@ class ChatBubbleWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             color: e['secondId'] == userId && e['offer'] == null
                 ? Colors.white
-                : e['offer'] != null
+                : e['offer'] != null && e['offerStatus'] == null
                     ? MainColors.purple500
-                    : MainColors.green500,
+                    : e['offerStatus'].toString() == 'Declined'
+                        ? MainColors.red500
+                        : MainColors.green500,
           ),
           child: Column(
             crossAxisAlignment: e['secondId'] == userId
@@ -42,7 +44,11 @@ class ChatBubbleWidget extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
                     Text(
-                      e['secondId'] == userId ? 'OFFER' : 'YOUR OFFER',
+                      e['secondId'] == userId && e['offerStatus'] == null
+                          ? 'OFFER'
+                          : e['offerStatus'] != null
+                              ? '${e['offerStatus']}'
+                              : 'YOUR OFFER',
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,

@@ -9,9 +9,11 @@ class ChatDetailEvent extends Equatable {
 
 class FetchChatDetailResources extends ChatDetailEvent {
   final String chatId;
+  final String productId;
 
   const FetchChatDetailResources({
     required this.chatId,
+    required this.productId,
   });
 
   @override
@@ -25,6 +27,7 @@ class SendChatMessage extends ChatDetailEvent {
   final String productId;
   final String? chatId;
   final String? offer;
+  final String? offerStatus;
 
   const SendChatMessage({
     required this.secondId,
@@ -33,6 +36,7 @@ class SendChatMessage extends ChatDetailEvent {
     required this.productId,
     this.chatId,
     this.offer,
+    this.offerStatus,
   });
 
   @override
@@ -41,4 +45,17 @@ class SendChatMessage extends ChatDetailEvent {
         message,
         productId,
       ];
+}
+
+class ResponseOffer extends ChatDetailEvent {
+  final String action;
+  final String id;
+
+  const ResponseOffer({
+    required this.action,
+    required this.id,
+  });
+
+  @override
+  List<Object> get props => [action];
 }

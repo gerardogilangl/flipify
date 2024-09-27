@@ -40,12 +40,40 @@ class FetchChatDetailResourcesFailure extends ChatDetailState {
 class FetchChatDetailResourcesSuccess extends ChatDetailState {
   final LoginModels? login;
   final ProductData? productData;
+  final OfferingModels? offeringModels;
 
   const FetchChatDetailResourcesSuccess({
     required this.login,
     this.productData,
+    this.offeringModels,
   });
 
   @override
   List<Object> get props => [];
+}
+
+class ResponseOfferLoading extends ChatDetailState {}
+
+class ResponseOfferFailure extends ChatDetailState {
+  final String message;
+
+  const ResponseOfferFailure({
+    required this.message,
+  });
+
+  @override
+  List<Object> get props => [
+        message,
+      ];
+}
+
+class ResponseOfferSuccess extends ChatDetailState {
+  final String offerStatus;
+
+  const ResponseOfferSuccess({
+    required this.offerStatus,
+  });
+
+  @override
+  List<Object> get props => [offerStatus];
 }

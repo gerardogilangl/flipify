@@ -3,20 +3,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:grouped_list/grouped_list.dart';
+import 'package:injectable/injectable.dart';
 import 'package:intl/intl.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
-import 'package:secondhand_ecommerce/data/entities/chat_detail_dummies/chat_detail_dummies.dart';
-import 'package:secondhand_ecommerce/data/entities/chat_dummies/chat_dummies.dart';
+
 import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
+import 'package:secondhand_ecommerce/data/entities/offering_models/offering_models.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
-import 'package:secondhand_ecommerce/presentation/chat/chat_bloc/chat_bloc.dart';
+
 import 'package:secondhand_ecommerce/presentation/chat_detail/chat_detail_bloc/chat_detail_bloc.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/chat_bubble_widget.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/make_offer_bottom_widget.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/chat_detail_header.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/receive_offer_bottom_sheet.dart';
+import 'package:secondhand_ecommerce/presentation/widgets/snackbars/failure_snackbar.dart';
 
 class ChatDetailPage extends StatefulWidget {
   final String chatId;
@@ -56,6 +58,8 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
 
   bool isLoading = true;
 
+  OfferingModels? offering;
+
   @override
   void initState() {
     super.initState();
@@ -75,6 +79,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
         ..add(
           FetchChatDetailResources(
             chatId: widget.chatId,
+            productId: widget.productId,
           ),
         ),
       child: DefaultTabController(
@@ -91,10 +96,13 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
           ),
           body: BlocConsumer<ChatDetailBloc, ChatDetailState>(
             listener: (context, state) {
+              print(state);
               if (state is FetchChatDetailResourcesSuccess) {
                 setState(() {
+                  print("ini == " + state.productData.toString());
                   login = state.login;
                   productDetail = state.productData;
+                  offering = state.offeringModels;
                   scrollToMax();
                 });
               }
@@ -108,11 +116,34 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
               }
               if (state is SendChatMessageFailure) {
                 scrollToMax();
+                FailureSnackbar.showFailureSnackbar(context,
+                    title: state.message);
                 chatFocusNode.unfocus();
                 FocusManager.instance.primaryFocus?.unfocus();
                 setState(() {
                   messageController.text = '';
                 });
+              }
+              if (state is ResponseOfferSuccess) {
+                if (offering != null && state.offerStatus.isNotEmpty) {
+                  chatDetailBloc!.add(
+                    SendChatMessage(
+                      offer: offering!.offer_price.split('.').first,
+                      chatId: widget.chatId,
+                      secondId: widget.seller != null
+                          ? widget.seller!.sellerPid
+                          : widget.secondId,
+                      message: lastChat,
+                      productId: widget.productData != null
+                          ? widget.productData!.id.toString()
+                          : widget.productId,
+                      secondUsername: widget.seller != null
+                          ? '${widget.seller!.firstName} ${widget.seller!.lastName}'
+                          : widget.secondUsername,
+                      offerStatus: state.offerStatus,
+                    ),
+                  );
+                }
               }
             },
             builder: (context, state) {
@@ -130,7 +161,9 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                       var list = snapshot.data!.docs.map((e) {
                         return e.data();
                       }).toList();
-                      lastChat = list.last['lastMessage'];
+                      print(snapshot.data);
+                      lastChat =
+                          list.isNotEmpty ? list.last['lastMessage'] : '';
                       return GroupedListView<Map<String, dynamic>, String>(
                         controller: scrollController,
                         padding: const EdgeInsets.all(16),
@@ -194,6 +227,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
               ? Padding(
                   padding: MediaQuery.of(context).viewInsets,
                   child: ChatDetailBottomWidget(
+                    productData: productDetail,
                     index: bottomIndex,
                     onTabChanged: (val) {
                       setState(() {
@@ -227,7 +261,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                     onSubmitOffer: () {
                       chatDetailBloc!.add(
                         SendChatMessage(
-                            offer: priceController.text,
+                            offer: priceController.text.replaceAll(".", ""),
                             chatId: widget.chatId,
                             secondId: widget.seller != null
                                 ? widget.seller!.sellerPid
@@ -250,6 +284,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                       bottomIndex = val;
                     });
                   },
+                  productDetail: productDetail,
                   messageController: messageController,
                   onSendMessageTap: () {
                     chatDetailBloc!.add(
@@ -262,6 +297,11 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                     );
                   },
                   focusNode: chatFocusNode,
+                  offering: offering,
+                  onResponseOffer: (String val) {
+                    chatDetailBloc!.add(ResponseOffer(
+                        action: val, id: offering!.id.toString()));
+                  },
                 ),
         ),
       ),
