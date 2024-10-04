@@ -13,8 +13,12 @@ class ApiClients {
   static String productsUrl = '$apiBaseUrl/products';
   static String productUrl = '$userUrl/product';
   static String uploadUrl = '$apiBaseUrl/upload';
-  static String productDetaiUrl({required String id}) {
-    return '$apiBaseUrl/product/$id';
+  static String productDetaiUrl({required String id, String? buyerId}) {
+    var buyerParams = '';
+    if (buyerId != null) {
+      buyerParams = '?user_pid=$buyerId';
+    }
+    return '$apiBaseUrl/product/$id$buyerParams';
   }
 
   static String productImageUrl({required String id}) {

@@ -50,6 +50,7 @@ class OfferingRemoteDatasourceImpl implements OfferingRemoteDatasource {
       );
 
       print(response.body);
+
       return json.decode(response.body) as Map<String, dynamic>;
     } on SocketException {
       rethrow;
@@ -67,11 +68,15 @@ class OfferingRemoteDatasourceImpl implements OfferingRemoteDatasource {
           ? localDatasource.loginData!.token
           : '';
 
+      print('${ApiClients.negotiationUrl}/$firebaseId');
+
       final response = await http.get(
           Uri.parse('${ApiClients.negotiationUrl}/$firebaseId'),
           headers: {HttpHeaders.authorizationHeader: 'Bearer $token'});
 
-      return json.decode(response.body) as Map<String, dynamic>;
+      return json.decode(response.body) != null
+          ? json.decode(response.body) as Map<String, dynamic>
+          : {};
     } catch (e) {
       rethrow;
     }

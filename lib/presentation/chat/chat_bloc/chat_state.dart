@@ -31,3 +31,35 @@ class FetchChatResourcesSuccess extends ChatState {
   @override
   List<Object> get props => [];
 }
+
+class FetchChatDetailLoading extends ChatState {}
+
+class FetchChatDetailFailure extends ChatState {
+  final String message;
+
+  const FetchChatDetailFailure({
+    required this.message,
+  });
+
+  @override
+  List<Object> get props => [message];
+}
+
+class FetchChatDetailSuccess extends ChatState {
+  final ProductData productData;
+  final String chatId;
+  final String secondId;
+  final String productId;
+  final String secondUsername;
+
+  const FetchChatDetailSuccess({
+    required this.productData,
+    required this.chatId,
+    required this.secondId,
+    required this.productId,
+    required this.secondUsername,
+  });
+
+  @override
+  List<Object> get props => [productData];
+}

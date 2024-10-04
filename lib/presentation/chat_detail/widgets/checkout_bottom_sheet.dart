@@ -79,9 +79,7 @@ class CheckoutBottomSheet {
                     const SizedBox(
                       height: 16,
                     ),
-                    ProductConditionIndicator(
-                      product: ProductDummies.productList().first,
-                    ),
+                    ProductConditionIndicator(),
                     Text(
                       'Rp 5.000.000',
                       style: MainFonts.mainFonts.copyWith(

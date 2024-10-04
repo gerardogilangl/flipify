@@ -44,6 +44,17 @@ class _ChatPageState extends State<ChatPage> {
               login = state.login;
             });
           }
+
+          if (state is FetchChatDetailSuccess) {
+            context.push('/chat-detail', extra: {
+              'chatId': state.chatId,
+              'secondId': state.secondId,
+              'productId': state.productId,
+              'secondUsername': state.secondUsername,
+              'productData': state.productData,
+            });
+            chatBloc!.add(FetchChatResources());
+          }
         },
         builder: (context, state) {
           if (state is FetchChatResourcesSuccess) {
@@ -69,18 +80,17 @@ class _ChatPageState extends State<ChatPage> {
                           return ChatCardWidget(
                             data: null,
                             onTap: () {
-                              context.push('/chat-detail', extra: {
-                                'chatId': e.id,
-                                'secondId': e.data()['firstId'] == login!.pid
-                                    ? e.data()['secondId']
-                                    : e.data()['firstId'],
-                                'productId': e.data()['productId'],
-                                'secondUsername':
-                                    e.data()['firstId'].toString() ==
-                                            login!.pid.toString()
-                                        ? e.data()['secondUsername']
-                                        : e.data()['firstUsername'],
-                              });
+                              chatBloc!.add(FetchChatDetail(
+                                  chatId: e.id,
+                                  secondId: e.data()['firstId'] == login!.pid
+                                      ? e.data()['secondId']
+                                      : e.data()['firstId'],
+                                  productId: e.data()['productId'],
+                                  secondUsername:
+                                      e.data()['firstId'].toString() ==
+                                              login!.pid.toString()
+                                          ? e.data()['secondUsername']
+                                          : e.data()['firstUsername']));
                             },
                             chat: e,
                             login: login!,
@@ -92,14 +102,15 @@ class _ChatPageState extends State<ChatPage> {
                   return ListView.builder(
                       itemCount: 5,
                       itemBuilder: (context, index) {
-                        return ChatShimmerCard();
+                        return const ChatShimmerCard();
                       });
-                  return const Center(
-                    child: Text('no data'),
-                  );
                 });
           }
-          return CircularProgressIndicator();
+          return ListView.builder(
+              itemCount: 5,
+              itemBuilder: (context, index) {
+                return const ChatShimmerCard();
+              });
         },
       ),
     );

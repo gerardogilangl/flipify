@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/data/entities/product_dummies/product_dummies.dart';
+import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 
 class ProductConditionIndicator extends StatelessWidget {
-  final ProductDummies product;
+  final ProductData? productData;
   const ProductConditionIndicator({
     super.key,
-    required this.product,
+    this.productData,
   });
 
   @override
@@ -15,27 +16,27 @@ class ProductConditionIndicator extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
-          color: product.condition == 'Brand-new'
+          color: productData!.condition == 'BrandNew'
               ? MainColors.teal700
-              : product.condition == 'Like-new'
+              : productData!.condition == 'LikeNew'
                   ? MainColors.blue700
                   : MainColors.green700,
         ),
         borderRadius: BorderRadius.circular(5),
-        color: product.condition == 'Brand-new'
+        color: productData!.condition == 'BrandNew'
             ? MainColors.teal100
-            : product.condition == 'Like-new'
+            : productData!.condition == 'LikeNew'
                 ? MainColors.blue100
                 : MainColors.green100,
       ),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       child: Text(
-        product.condition,
+        productData!.condition,
         style: MainFonts.mainFonts.copyWith(
           fontSize: 12,
-          color: product.condition == 'Brand-new'
+          color: productData!.condition == 'BrandNew'
               ? MainColors.teal700
-              : product.condition == 'Like-new'
+              : productData!.condition == 'LikeNew'
                   ? MainColors.blue700
                   : MainColors.green700,
         ),

@@ -43,7 +43,6 @@ class _ReceiveOfferBottomSheetState extends State<ReceiveOfferBottomSheet> {
     Future.delayed(const Duration(seconds: 1)).then((e) {
       if (widget.productDetail != null && widget.offering != null) {
         setState(() {
-          print('kesini');
           priceDifference =
               int.parse(widget.productDetail!.price.split('.').first) -
                   int.parse(widget.offering!.offer_price.split('.').first);

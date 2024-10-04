@@ -10,10 +10,12 @@ class ChatDetailEvent extends Equatable {
 class FetchChatDetailResources extends ChatDetailEvent {
   final String chatId;
   final String productId;
+  final String buyerId;
 
   const FetchChatDetailResources({
     required this.chatId,
     required this.productId,
+    required this.buyerId,
   });
 
   @override

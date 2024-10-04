@@ -69,13 +69,14 @@ class ProductDataImplAdapter extends TypeAdapter<_$ProductDataImpl> {
       seller: fields[15] as ProductSeller,
       createdAt: fields[16] as String,
       images: (fields[17] as List).cast<ProductImage>(),
+      priceDeal: fields[18] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, _$ProductDataImpl obj) {
     writer
-      ..writeByte(18)
+      ..writeByte(19)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -108,6 +109,8 @@ class ProductDataImplAdapter extends TypeAdapter<_$ProductDataImpl> {
       ..write(obj.seller)
       ..writeByte(16)
       ..write(obj.createdAt)
+      ..writeByte(18)
+      ..write(obj.priceDeal)
       ..writeByte(13)
       ..write(obj.tags)
       ..writeByte(17)
@@ -246,6 +249,7 @@ _$ProductDataImpl _$$ProductDataImplFromJson(Map<String, dynamic> json) =>
       images: (json['images'] as List<dynamic>)
           .map((e) => ProductImage.fromJson(e as Map<String, dynamic>))
           .toList(),
+      priceDeal: json['price_deal'] as String?,
     );
 
 Map<String, dynamic> _$$ProductDataImplToJson(_$ProductDataImpl instance) =>
@@ -268,6 +272,7 @@ Map<String, dynamic> _$$ProductDataImplToJson(_$ProductDataImpl instance) =>
       'seller': instance.seller,
       'created_at': instance.createdAt,
       'images': instance.images,
+      'price_deal': instance.priceDeal,
     };
 
 _$ProductImageImpl _$$ProductImageImplFromJson(Map<String, dynamic> json) =>

@@ -10,9 +10,13 @@ import 'package:secondhand_ecommerce/presentation/shop/widgets/shop_filter_menu.
 
 class ShopHeader extends StatelessWidget implements PreferredSizeWidget {
   final String location;
+  final String selectedCondition;
+  final Function(String val) onFilterCondition;
   const ShopHeader({
     super.key,
+    required this.selectedCondition,
     required this.location,
+    required this.onFilterCondition,
   });
 
   @override
@@ -82,7 +86,9 @@ class ShopHeader extends StatelessWidget implements PreferredSizeWidget {
                       onTap: () {
                         if (e.title == 'Filter') {
                           ProductFilterBottomSheet.showProductFilterBottomSheet(
-                              context);
+                              context,
+                              onConditionSelected: onFilterCondition,
+                              selectedCondition: selectedCondition);
                         }
                       },
                     );

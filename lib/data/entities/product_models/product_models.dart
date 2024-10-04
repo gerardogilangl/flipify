@@ -48,7 +48,10 @@ class ProductData extends HiveObject with _$ProductData {
       @HiveField(14) required String condition,
       @HiveField(15) required ProductSeller seller,
       @HiveField(16) @JsonKey(name: 'created_at') required String createdAt,
-      @HiveField(17) required List<ProductImage> images}) = _ProductData;
+      @HiveField(17) required List<ProductImage> images,
+      @HiveField(18)
+      @JsonKey(name: 'price_deal')
+      required String? priceDeal}) = _ProductData;
 
   factory ProductData.fromJson(Map<String, dynamic> json) =>
       _$ProductDataFromJson(json);

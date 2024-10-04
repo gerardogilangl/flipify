@@ -25,7 +25,6 @@ class ChatDetailPage extends StatefulWidget {
   final String secondId;
   final String productId;
   final String secondUsername;
-
   final ProductSeller? seller;
   final ProductData? productData;
   const ChatDetailPage({
@@ -43,6 +42,7 @@ class ChatDetailPage extends StatefulWidget {
 }
 
 class _ChatDetailPageState extends State<ChatDetailPage> {
+  LocalDatasource localDatasource = LocalDatasource();
   ChatDetailBloc? chatDetailBloc;
   LoginModels? login;
   int bottomIndex = 0;
@@ -64,6 +64,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
   void initState() {
     super.initState();
     setState(() {
+      login = localDatasource.loginData;
       chatDetailBloc =
           ChatDetailBloc(localDatasource: context.read<LocalDatasource>());
       if (widget.productData != null) {
@@ -80,6 +81,9 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
           FetchChatDetailResources(
             chatId: widget.chatId,
             productId: widget.productId,
+            buyerId: productDetail!.seller.sellerPid != login!.pid
+                ? login!.pid
+                : widget.secondId,
           ),
         ),
       child: DefaultTabController(
@@ -89,7 +93,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
           backgroundColor: MainColors.teal50,
           appBar: ChatDetailHeader(
             secondName: widget.secondUsername,
-            product: widget.productData ?? productDetail,
+            product: productDetail,
             isSeller: productDetail != null &&
                 login != null &&
                 productDetail!.seller.sellerPid != login!.pid,
@@ -97,9 +101,10 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
           body: BlocConsumer<ChatDetailBloc, ChatDetailState>(
             listener: (context, state) {
               print(state);
+
               if (state is FetchChatDetailResourcesSuccess) {
                 setState(() {
-                  print("ini == " + state.productData.toString());
+                  print(state.offeringModels);
                   login = state.login;
                   productDetail = state.productData;
                   offering = state.offeringModels;
@@ -161,7 +166,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                       var list = snapshot.data!.docs.map((e) {
                         return e.data();
                       }).toList();
-                      print(snapshot.data);
+
                       lastChat =
                           list.isNotEmpty ? list.last['lastMessage'] : '';
                       return GroupedListView<Map<String, dynamic>, String>(
@@ -217,7 +222,11 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                         order: GroupedListOrder.ASC,
                       );
                     }
-                    return Center(child: const CircularProgressIndicator());
+                    return Center(
+                        child: Container(
+                            width: 50,
+                            height: 50,
+                            child: const CircularProgressIndicator()));
                   });
             },
           ),
@@ -261,7 +270,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                     onSubmitOffer: () {
                       chatDetailBloc!.add(
                         SendChatMessage(
-                            offer: priceController.text.replaceAll(".", ""),
+                            offer: priceController.text.split('.').first,
                             chatId: widget.chatId,
                             secondId: widget.seller != null
                                 ? widget.seller!.sellerPid

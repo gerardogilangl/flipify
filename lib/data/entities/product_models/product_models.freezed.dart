@@ -213,6 +213,9 @@ mixin _$ProductData {
   String get createdAt => throw _privateConstructorUsedError;
   @HiveField(17)
   List<ProductImage> get images => throw _privateConstructorUsedError;
+  @HiveField(18)
+  @JsonKey(name: 'price_deal')
+  String? get priceDeal => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -244,7 +247,8 @@ abstract class $ProductDataCopyWith<$Res> {
       @HiveField(14) String condition,
       @HiveField(15) ProductSeller seller,
       @HiveField(16) @JsonKey(name: 'created_at') String createdAt,
-      @HiveField(17) List<ProductImage> images});
+      @HiveField(17) List<ProductImage> images,
+      @HiveField(18) @JsonKey(name: 'price_deal') String? priceDeal});
 
   $ProductSellerCopyWith<$Res> get seller;
 }
@@ -280,6 +284,7 @@ class _$ProductDataCopyWithImpl<$Res, $Val extends ProductData>
     Object? seller = null,
     Object? createdAt = null,
     Object? images = null,
+    Object? priceDeal = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
@@ -354,6 +359,10 @@ class _$ProductDataCopyWithImpl<$Res, $Val extends ProductData>
           ? _value.images
           : images // ignore: cast_nullable_to_non_nullable
               as List<ProductImage>,
+      priceDeal: freezed == priceDeal
+          ? _value.priceDeal
+          : priceDeal // ignore: cast_nullable_to_non_nullable
+              as String?,
     ) as $Val);
   }
 
@@ -392,7 +401,8 @@ abstract class _$$ProductDataImplCopyWith<$Res>
       @HiveField(14) String condition,
       @HiveField(15) ProductSeller seller,
       @HiveField(16) @JsonKey(name: 'created_at') String createdAt,
-      @HiveField(17) List<ProductImage> images});
+      @HiveField(17) List<ProductImage> images,
+      @HiveField(18) @JsonKey(name: 'price_deal') String? priceDeal});
 
   @override
   $ProductSellerCopyWith<$Res> get seller;
@@ -427,6 +437,7 @@ class __$$ProductDataImplCopyWithImpl<$Res>
     Object? seller = null,
     Object? createdAt = null,
     Object? images = null,
+    Object? priceDeal = freezed,
   }) {
     return _then(_$ProductDataImpl(
       id: null == id
@@ -501,6 +512,10 @@ class __$$ProductDataImplCopyWithImpl<$Res>
           ? _value._images
           : images // ignore: cast_nullable_to_non_nullable
               as List<ProductImage>,
+      priceDeal: freezed == priceDeal
+          ? _value.priceDeal
+          : priceDeal // ignore: cast_nullable_to_non_nullable
+              as String?,
     ));
   }
 }
@@ -535,7 +550,8 @@ class _$ProductDataImpl extends _ProductData {
       @HiveField(14) required this.condition,
       @HiveField(15) required this.seller,
       @HiveField(16) @JsonKey(name: 'created_at') required this.createdAt,
-      @HiveField(17) required final List<ProductImage> images})
+      @HiveField(17) required final List<ProductImage> images,
+      @HiveField(18) @JsonKey(name: 'price_deal') required this.priceDeal})
       : _tags = tags,
         _images = images,
         super._();
@@ -616,8 +632,13 @@ class _$ProductDataImpl extends _ProductData {
   }
 
   @override
+  @HiveField(18)
+  @JsonKey(name: 'price_deal')
+  final String? priceDeal;
+
+  @override
   String toString() {
-    return 'ProductData(id: $id, categoryId: $categoryId, title: $title, description: $description, price: $price, dimensionWidth: $dimensionWidth, dimensionHeight: $dimensionHeight, dimensionLength: $dimensionLength, dimensionWeight: $dimensionWeight, brand: $brand, material: $material, stock: $stock, sku: $sku, tags: $tags, condition: $condition, seller: $seller, createdAt: $createdAt, images: $images)';
+    return 'ProductData(id: $id, categoryId: $categoryId, title: $title, description: $description, price: $price, dimensionWidth: $dimensionWidth, dimensionHeight: $dimensionHeight, dimensionLength: $dimensionLength, dimensionWeight: $dimensionWeight, brand: $brand, material: $material, stock: $stock, sku: $sku, tags: $tags, condition: $condition, seller: $seller, createdAt: $createdAt, images: $images, priceDeal: $priceDeal)';
   }
 
   @override
@@ -651,31 +672,35 @@ class _$ProductDataImpl extends _ProductData {
             (identical(other.seller, seller) || other.seller == seller) &&
             (identical(other.createdAt, createdAt) ||
                 other.createdAt == createdAt) &&
-            const DeepCollectionEquality().equals(other._images, _images));
+            const DeepCollectionEquality().equals(other._images, _images) &&
+            (identical(other.priceDeal, priceDeal) ||
+                other.priceDeal == priceDeal));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType,
-      id,
-      categoryId,
-      title,
-      description,
-      price,
-      dimensionWidth,
-      dimensionHeight,
-      dimensionLength,
-      dimensionWeight,
-      brand,
-      material,
-      stock,
-      sku,
-      const DeepCollectionEquality().hash(_tags),
-      condition,
-      seller,
-      createdAt,
-      const DeepCollectionEquality().hash(_images));
+  int get hashCode => Object.hashAll([
+        runtimeType,
+        id,
+        categoryId,
+        title,
+        description,
+        price,
+        dimensionWidth,
+        dimensionHeight,
+        dimensionLength,
+        dimensionWeight,
+        brand,
+        material,
+        stock,
+        sku,
+        const DeepCollectionEquality().hash(_tags),
+        condition,
+        seller,
+        createdAt,
+        const DeepCollectionEquality().hash(_images),
+        priceDeal
+      ]);
 
   @JsonKey(ignore: true)
   @override
@@ -693,37 +718,39 @@ class _$ProductDataImpl extends _ProductData {
 
 abstract class _ProductData extends ProductData {
   factory _ProductData(
-          {@HiveField(0) required final int id,
-          @HiveField(1)
-          @JsonKey(name: 'category_id')
-          required final int? categoryId,
-          @HiveField(2) required final String title,
-          @HiveField(3) required final String description,
-          @HiveField(4) required final String price,
-          @HiveField(5)
-          @JsonKey(name: 'dimension_width')
-          required final num dimensionWidth,
-          @HiveField(6)
-          @JsonKey(name: 'dimension_height')
-          required final num dimensionHeight,
-          @HiveField(7)
-          @JsonKey(name: 'dimension_length')
-          required final num dimensionLength,
-          @HiveField(8)
-          @JsonKey(name: 'dimension_weight')
-          required final num dimensionWeight,
-          @HiveField(9) required final String brand,
-          @HiveField(10) required final String material,
-          @HiveField(11) required final int stock,
-          @HiveField(12) required final String sku,
-          @HiveField(13) required final List<String> tags,
-          @HiveField(14) required final String condition,
-          @HiveField(15) required final ProductSeller seller,
-          @HiveField(16)
-          @JsonKey(name: 'created_at')
-          required final String createdAt,
-          @HiveField(17) required final List<ProductImage> images}) =
-      _$ProductDataImpl;
+      {@HiveField(0) required final int id,
+      @HiveField(1)
+      @JsonKey(name: 'category_id')
+      required final int? categoryId,
+      @HiveField(2) required final String title,
+      @HiveField(3) required final String description,
+      @HiveField(4) required final String price,
+      @HiveField(5)
+      @JsonKey(name: 'dimension_width')
+      required final num dimensionWidth,
+      @HiveField(6)
+      @JsonKey(name: 'dimension_height')
+      required final num dimensionHeight,
+      @HiveField(7)
+      @JsonKey(name: 'dimension_length')
+      required final num dimensionLength,
+      @HiveField(8)
+      @JsonKey(name: 'dimension_weight')
+      required final num dimensionWeight,
+      @HiveField(9) required final String brand,
+      @HiveField(10) required final String material,
+      @HiveField(11) required final int stock,
+      @HiveField(12) required final String sku,
+      @HiveField(13) required final List<String> tags,
+      @HiveField(14) required final String condition,
+      @HiveField(15) required final ProductSeller seller,
+      @HiveField(16)
+      @JsonKey(name: 'created_at')
+      required final String createdAt,
+      @HiveField(17) required final List<ProductImage> images,
+      @HiveField(18)
+      @JsonKey(name: 'price_deal')
+      required final String? priceDeal}) = _$ProductDataImpl;
   _ProductData._() : super._();
 
   factory _ProductData.fromJson(Map<String, dynamic> json) =
@@ -789,6 +816,10 @@ abstract class _ProductData extends ProductData {
   @override
   @HiveField(17)
   List<ProductImage> get images;
+  @override
+  @HiveField(18)
+  @JsonKey(name: 'price_deal')
+  String? get priceDeal;
   @override
   @JsonKey(ignore: true)
   _$$ProductDataImplCopyWith<_$ProductDataImpl> get copyWith =>

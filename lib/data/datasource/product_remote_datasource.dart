@@ -8,7 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
 
 abstract class ProductRemoteDatasource {
-  Future<List<dynamic>> fetchProducts();
+  Future<List<dynamic>> fetchProducts({String? condition});
 
   Future<Map<String, dynamic>> createProduct({
     required String title,
@@ -31,6 +31,7 @@ abstract class ProductRemoteDatasource {
 
   Future<Map<String, dynamic>> fetchProductDetail({
     required String productId,
+    required String? buyerId,
   });
 
   Future<Map<String, dynamic>> wishlistNew({
@@ -45,16 +46,23 @@ abstract class ProductRemoteDatasource {
 class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
   LocalDatasource localDatasource = LocalDatasource();
   @override
-  Future<List<dynamic>> fetchProducts() async {
+  Future<List<dynamic>> fetchProducts({String? condition}) async {
     try {
       var token = !localDatasource.loginDataIsEmpty
           ? localDatasource.loginData!.token
           : '';
-      print(token);
-      final response =
-          await http.get(Uri.parse(ApiClients.productsUrl), headers: {
-        HttpHeaders.contentTypeHeader: 'application/json',
-      });
+      var conditionFilter = '';
+
+      if (condition != null && condition.isNotEmpty) {
+        conditionFilter = '?condition=$condition';
+      }
+
+      print('${ApiClients.productsUrl}$conditionFilter');
+      final response = await http.get(
+          Uri.parse('${ApiClients.productsUrl}$conditionFilter'),
+          headers: {
+            HttpHeaders.contentTypeHeader: 'application/json',
+          });
 
       return json.decode(response.body) as List<dynamic>;
     } catch (e) {
@@ -151,10 +159,14 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
   @override
   Future<Map<String, dynamic>> fetchProductDetail({
     required String productId,
+    required String? buyerId,
   }) async {
     try {
-      final response =
-          await http.get(Uri.parse(ApiClients.productDetaiUrl(id: productId)));
+      final response = await http.get(
+        Uri.parse(ApiClients.productDetaiUrl(id: productId, buyerId: buyerId)),
+      );
+
+      print(response.body);
 
       return json.decode(response.body) as Map<String, dynamic>;
     } catch (e) {

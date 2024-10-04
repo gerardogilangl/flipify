@@ -189,8 +189,10 @@ class _ProductCardState extends State<ProductCard> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (widget.product != null)
-                    ProductConditionIndicator(product: widget.product!),
+                  if (widget.productData != null)
+                    ProductConditionIndicator(
+                      productData: widget.productData,
+                    ),
                   Text(
                     widget.product != null
                         ? widget.product!.title

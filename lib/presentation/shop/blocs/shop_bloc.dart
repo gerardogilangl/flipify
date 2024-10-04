@@ -7,6 +7,7 @@ import 'package:geolocator/geolocator.dart';
 
 import 'package:permission_handler/permission_handler.dart';
 import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
+import 'package:secondhand_ecommerce/data/datasource/message_datasource.dart';
 import 'package:secondhand_ecommerce/data/datasource/product_remote_datasource.dart';
 import 'package:secondhand_ecommerce/data/datasource/user_remote_datasource.dart';
 import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
@@ -20,6 +21,7 @@ class ShopBloc extends Bloc<ShopEvent, ShopState> {
   LocalDatasource localDatasource;
   var productRemoteDatasource = sl<ProductRemoteDatasource>();
   var userRemoteDatasource = sl<UserRemoteDatasource>();
+  var messageRemoteDatasource = sl<MessageDatasource>();
   ShopBloc({
     required this.localDatasource,
   }) : super(ShopInitial()) {
@@ -29,6 +31,7 @@ class ShopBloc extends Bloc<ShopEvent, ShopState> {
   }
 
   void mapFetchShopResourcesToState(FetchShopResources event, emit) async {
+    print('kesini');
     emit(FetchShopResourcesLoading());
     try {
       var location = '-';
@@ -62,7 +65,9 @@ class ShopBloc extends Bloc<ShopEvent, ShopState> {
         );
       }
 
-      final response = await productRemoteDatasource.fetchProducts();
+      final response = await productRemoteDatasource.fetchProducts(
+        condition: event.selectedCondition,
+      );
 
       final login =
           !localDatasource.loginDataIsEmpty ? localDatasource.loginData : null;

@@ -67,8 +67,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            ProductConditionIndicator(
-                                product: ProductDummies.productList().first),
+                            ProductConditionIndicator(),
                             Container(
                               margin: const EdgeInsets.symmetric(vertical: 4),
                               child: Text(

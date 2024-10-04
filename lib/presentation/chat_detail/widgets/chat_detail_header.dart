@@ -185,10 +185,16 @@ class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
                                   )
                                 : Text(
                                     product != null
-                                        ? CurrencyFormatter.formatCurrency
-                                            .format(int.parse(product!.price
-                                                .split('.')
-                                                .first))
+                                        ? product!.priceDeal != null
+                                            ? CurrencyFormatter.formatCurrency
+                                                .format(int.parse(product!
+                                                    .priceDeal!
+                                                    .split('.')
+                                                    .first))
+                                            : CurrencyFormatter.formatCurrency
+                                                .format(int.parse(product!.price
+                                                    .split('.')
+                                                    .first))
                                         : '',
                                     style: MainFonts.mainFonts.copyWith(
                                       fontSize: 16,

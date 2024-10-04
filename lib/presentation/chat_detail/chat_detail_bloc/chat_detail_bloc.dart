@@ -54,8 +54,6 @@ class ChatDetailBloc extends Bloc<ChatDetailEvent, ChatDetailState> {
           offer: event.offer.toString(),
           productId: event.productId,
         );
-
-        print(response);
       }
 
       if (response != null) {
@@ -72,37 +70,38 @@ class ChatDetailBloc extends Bloc<ChatDetailEvent, ChatDetailState> {
 
   void mapFetchChatDetailResourcesToState(
       FetchChatDetailResources event, emit) async {
-    emit(FetchChatDetailResourcesLoading());
-    try {
-      OfferingModels? offeringModels;
-      var chat = await FirebaseFirestore.instance
-          .collection('messages')
-          .doc(event.chatId)
-          .get();
-      Map<String, dynamic> productResponse = {};
-      print(chat.data());
+    // emit(FetchChatDetailResourcesLoading());
+    // try {
+    OfferingModels? offeringModels;
+    var chat = await FirebaseFirestore.instance
+        .collection('messages')
+        .doc(event.chatId)
+        .get();
+    Map<String, dynamic> productResponse = {};
 
-      productResponse = await productRemoteDatasource.fetchProductDetail(
-          productId: event.productId);
+    productResponse = await productRemoteDatasource.fetchProductDetail(
+        productId: event.productId, buyerId: event.buyerId);
 
-      final offeringResponse = await offeringRemoteDatasource.fetchOffer(
-        firebaseId: event.chatId.toString(),
-      );
+    print(event.buyerId);
 
-      if (offeringResponse['offer_price'] != null) {
-        offeringModels = OfferingModels.fromJson(offeringResponse);
-      }
+    final offeringResponse = await offeringRemoteDatasource.fetchOffer(
+      firebaseId: event.chatId.toString(),
+    );
 
-      emit(
-        FetchChatDetailResourcesSuccess(
-          login: localDatasource.loginData,
-          productData: ProductData.fromJson(productResponse),
-          offeringModels: offeringModels,
-        ),
-      );
-    } catch (e) {
-      emit(FetchChatDetailResourcesFailure(message: e.toString()));
+    if (offeringResponse['offer_price'] != null) {
+      offeringModels = OfferingModels.fromJson(offeringResponse);
     }
+
+    emit(
+      FetchChatDetailResourcesSuccess(
+        login: localDatasource.loginData,
+        productData: ProductData.fromJson(productResponse),
+        offeringModels: offeringModels,
+      ),
+    );
+    // } catch (e) {
+    //   emit(FetchChatDetailResourcesFailure(message: e.toString()));
+    // }
   }
 
   void mapResponseOfferToState(ResponseOffer event, emit) async {

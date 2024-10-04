@@ -1,19 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/product_condition/product_condition.dart';
 
 class ProductFilterBottomSheet {
-  static void showProductFilterBottomSheet(BuildContext context) {
-    List<String> listFilter = [
-      'All Condition',
-      'Mint condition',
-      'Brand new',
-      'Like new',
-      'Excellent',
-    ];
-    String selectedFilter = listFilter.first;
+  static void showProductFilterBottomSheet(
+    BuildContext context, {
+    required String selectedCondition,
+    required Function(String val) onConditionSelected,
+  }) {
+    ProductCondition? selectedFilter = ProductCondition.fetchProductCondition()
+        .where((e) => e.code == selectedCondition)
+        .firstOrNull;
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(20),
@@ -54,11 +55,13 @@ class ProductFilterBottomSheet {
                       ),
                     ),
                     Column(
-                      children: listFilter.map((e) {
+                      children: ProductCondition.fetchProductConditionFilter()
+                          .map((e) {
                         return GestureDetector(
                           onTap: () {
                             state(() {
                               selectedFilter = e;
+                              onConditionSelected(e.code);
                             });
                           },
                           child: Column(
@@ -68,7 +71,7 @@ class ProductFilterBottomSheet {
                                     MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    e,
+                                    e.name,
                                     style: MainFonts.mainFonts.copyWith(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w400,
@@ -83,7 +86,9 @@ class ProductFilterBottomSheet {
                                     ),
                                 ],
                               ),
-                              if (e != listFilter.last)
+                              if (e !=
+                                  ProductCondition.fetchProductConditionFilter()
+                                      .last)
                                 Container(
                                   margin:
                                       const EdgeInsets.symmetric(vertical: 14),

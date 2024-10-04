@@ -43,15 +43,16 @@ class _ShopPageState extends State<ShopPage> {
   RefreshController refreshController = RefreshController();
   LoginModels? login;
   List<ProductData> productsList = [];
+  String selectedCondition = '';
 
   @override
   void initState() {
     super.initState();
     setState(() {
       shopBloc = ShopBloc(localDatasource: context.read<LocalDatasource>())
-        ..add(FetchShopResources());
+        ..add(FetchShopResources(selectedCondition: selectedCondition));
       Future.delayed(const Duration(milliseconds: 100)).then((e) {
-        shopBloc.add(FetchShopResources());
+        shopBloc.add(FetchShopResources(selectedCondition: selectedCondition));
       });
     });
   }
@@ -62,6 +63,7 @@ class _ShopPageState extends State<ShopPage> {
       create: (context) => shopBloc,
       child: BlocConsumer<ShopBloc, ShopState>(
         listener: (context, state) {
+          print(state);
           if (state is FetchShopResourcesSuccess) {
             setState(() {
               login = state.login;
@@ -91,6 +93,16 @@ class _ShopPageState extends State<ShopPage> {
                             ? null
                             : ShopHeader(
                                 location: state.location,
+                                onFilterCondition: (String val) {
+                                  print(val);
+                                  setState(() {
+                                    selectedCondition = val;
+                                  });
+                                  shopBloc.add(FetchShopResources(
+                                      selectedCondition: selectedCondition));
+                                  context.pop();
+                                },
+                                selectedCondition: selectedCondition,
                               ),
                 body: PageView(
                   controller: pageController,
@@ -101,7 +113,8 @@ class _ShopPageState extends State<ShopPage> {
                       enablePullUp: false,
                       controller: refreshController,
                       onRefresh: () {
-                        shopBloc.add(FetchShopResources());
+                        shopBloc.add(FetchShopResources(
+                            selectedCondition: selectedCondition));
                       },
                       child: SingleChildScrollView(
                         padding: const EdgeInsets.only(bottom: 20),
