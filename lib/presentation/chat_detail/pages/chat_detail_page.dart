@@ -11,6 +11,7 @@ import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
 
 import 'package:secondhand_ecommerce/data/entities/login_models/login_models.dart';
 import 'package:secondhand_ecommerce/data/entities/offering_models/offering_models.dart';
+import 'package:secondhand_ecommerce/data/entities/product_detail_models/product_detail_models.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 
 import 'package:secondhand_ecommerce/presentation/chat_detail/chat_detail_bloc/chat_detail_bloc.dart';
@@ -25,15 +26,14 @@ class ChatDetailPage extends StatefulWidget {
   final String secondId;
   final String productId;
   final String secondUsername;
-  final ProductSeller? seller;
-  final ProductData? productData;
+
+  final ProductDetailModels? productData;
   const ChatDetailPage({
     super.key,
     required this.chatId,
     required this.secondId,
     required this.productId,
     required this.secondUsername,
-    this.seller,
     this.productData,
   });
 
@@ -46,7 +46,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
   ChatDetailBloc? chatDetailBloc;
   LoginModels? login;
   int bottomIndex = 0;
-  ProductData? productDetail;
+  ProductDetailModels? productDetail;
 
   TextEditingController priceController = TextEditingController();
   TextEditingController messageController = TextEditingController();
@@ -68,7 +68,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
       chatDetailBloc =
           ChatDetailBloc(localDatasource: context.read<LocalDatasource>());
       if (widget.productData != null) {
-        productDetail = widget.productData;
+        // productDetail = widget.productData;
       }
     });
   }
@@ -81,8 +81,8 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
           FetchChatDetailResources(
             chatId: widget.chatId,
             productId: widget.productId,
-            buyerId: productDetail!.seller.sellerPid != login!.pid
-                ? login!.pid
+            buyerId: widget.productData!.result.product.userId != login!.user.id
+                ? login!.user.id
                 : widget.secondId,
           ),
         ),
@@ -93,21 +93,20 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
           backgroundColor: MainColors.teal50,
           appBar: ChatDetailHeader(
             secondName: widget.secondUsername,
-            product: productDetail,
             isSeller: productDetail != null &&
                 login != null &&
-                productDetail!.seller.sellerPid != login!.pid,
+                productDetail!.result.product.userId != login!.user.id,
+            productDetail: productDetail,
           ),
           body: BlocConsumer<ChatDetailBloc, ChatDetailState>(
             listener: (context, state) {
               print(state);
-
               if (state is FetchChatDetailResourcesSuccess) {
                 setState(() {
-                  print(state.offeringModels);
                   login = state.login;
                   productDetail = state.productData;
                   offering = state.offeringModels;
+
                   scrollToMax();
                 });
               }
@@ -130,21 +129,25 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                 });
               }
               if (state is ResponseOfferSuccess) {
-                if (offering != null && state.offerStatus.isNotEmpty) {
+                chatDetailBloc!.add(
+                  FetchChatDetailResources(
+                    chatId: widget.chatId,
+                    productId: widget.productId,
+                    buyerId: widget.secondId,
+                  ),
+                );
+                if (offering != null && offering!.result != null) {
                   chatDetailBloc!.add(
                     SendChatMessage(
-                      offer: offering!.offer_price.split('.').first,
+                      isCreateOffer: false,
+                      offer: offering!.result!.first.value.toString(),
                       chatId: widget.chatId,
-                      secondId: widget.seller != null
-                          ? widget.seller!.sellerPid
-                          : widget.secondId,
+                      secondId: widget.secondId,
                       message: lastChat,
                       productId: widget.productData != null
-                          ? widget.productData!.id.toString()
+                          ? widget.productData!.result.product.id.toString()
                           : widget.productId,
-                      secondUsername: widget.seller != null
-                          ? '${widget.seller!.firstName} ${widget.seller!.lastName}'
-                          : widget.secondUsername,
+                      secondUsername: widget.secondUsername,
                       offerStatus: state.offerStatus,
                     ),
                   );
@@ -214,7 +217,7 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                         itemBuilder: (context, Map<String, dynamic> element) {
                           return ChatBubbleWidget(
                             e: element,
-                            userId: login!.pid,
+                            userId: login!.user.id,
                           );
                         },
                         useStickyGroupSeparators: false,
@@ -232,11 +235,11 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
           ),
           bottomNavigationBar: productDetail != null &&
                   login != null &&
-                  productDetail!.seller.sellerPid != login!.pid
+                  productDetail!.result.product.userId != login!.user.id
               ? Padding(
                   padding: MediaQuery.of(context).viewInsets,
                   child: ChatDetailBottomWidget(
-                    productData: productDetail,
+                    productData: widget.productData,
                     index: bottomIndex,
                     onTabChanged: (val) {
                       setState(() {
@@ -254,16 +257,14 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                       chatDetailBloc!.add(
                         SendChatMessage(
                             chatId: widget.chatId,
-                            secondId: widget.seller != null
-                                ? widget.seller!.sellerPid
-                                : widget.secondId,
+                            secondId: widget.secondId,
                             message: messageController.text,
                             productId: widget.productData != null
-                                ? widget.productData!.id.toString()
+                                ? widget.productData!.result.product.id
+                                    .toString()
                                 : widget.productId,
-                            secondUsername: widget.seller != null
-                                ? '${widget.seller!.firstName} ${widget.seller!.lastName}'
-                                : widget.secondUsername),
+                            secondUsername: widget.secondUsername,
+                            isCreateOffer: false),
                       );
                     },
                     focusNode: chatFocusNode,
@@ -272,16 +273,14 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                         SendChatMessage(
                             offer: priceController.text.split('.').first,
                             chatId: widget.chatId,
-                            secondId: widget.seller != null
-                                ? widget.seller!.sellerPid
-                                : widget.secondId,
+                            secondId: widget.secondId,
                             message: lastChat,
                             productId: widget.productData != null
-                                ? widget.productData!.id.toString()
+                                ? widget.productData!.result.product.id
+                                    .toString()
                                 : widget.productId,
-                            secondUsername: widget.seller != null
-                                ? '${widget.seller!.firstName} ${widget.seller!.lastName}'
-                                : widget.secondUsername),
+                            secondUsername: widget.secondUsername,
+                            isCreateOffer: true),
                       );
                     },
                   ),
@@ -293,23 +292,27 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                       bottomIndex = val;
                     });
                   },
-                  productDetail: productDetail,
+                  productDetail: widget.productData,
                   messageController: messageController,
                   onSendMessageTap: () {
                     chatDetailBloc!.add(
                       SendChatMessage(
-                          secondId: widget.seller!.sellerPid,
+                          chatId: widget.chatId,
+                          secondId: widget.secondId,
                           message: messageController.text,
-                          productId: widget.productData!.id.toString(),
-                          secondUsername:
-                              '${widget.seller!.firstName} ${widget.seller!.lastName}'),
+                          productId:
+                              widget.productData!.result.product.id.toString(),
+                          secondUsername: widget.secondUsername,
+                          isCreateOffer: false),
                     );
                   },
                   focusNode: chatFocusNode,
                   offering: offering,
                   onResponseOffer: (String val) {
                     chatDetailBloc!.add(ResponseOffer(
-                        action: val, id: offering!.id.toString()));
+                      action: val,
+                      id: offering!.result!.first.id,
+                    ));
                   },
                 ),
         ),

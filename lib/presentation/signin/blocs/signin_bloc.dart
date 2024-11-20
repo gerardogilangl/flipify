@@ -20,18 +20,20 @@ class SigninBloc extends Bloc<SigninEvent, SigninState> {
 
   void mapRequestLoginToState(RequestLogin event, emit) async {
     emit(RequestLoginLoading());
-    try {
-      final response = await signinRemoteDatasource.requestLogin(
-          email: event.username, password: event.password);
+    // try {
+    final response = await signinRemoteDatasource.requestLogin(
+        email: event.username, password: event.password);
 
-      if (response['token'] != null) {
-        localDatasource.insertLoginData(LoginModels.fromJson(response));
-        emit(RequestLoginSuccess());
-      } else {
-        emit(RequestLoginFailure(message: response['description'].toString()));
-      }
-    } catch (e) {
-      emit(RequestLoginFailure(message: e.toString()));
+    if (response['status'] == true) {
+      var parse = LoginModels.fromJson(response);
+
+      localDatasource.insertLoginData(LoginModels.fromJson(response));
+      emit(RequestLoginSuccess());
+    } else {
+      emit(RequestLoginFailure(message: response['message'].toString()));
     }
+    // } catch (e) {
+    //   emit(RequestLoginFailure(message: e.toString()));
+    // }
   }
 }

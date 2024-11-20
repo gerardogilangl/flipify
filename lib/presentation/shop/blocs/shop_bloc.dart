@@ -31,53 +31,48 @@ class ShopBloc extends Bloc<ShopEvent, ShopState> {
   }
 
   void mapFetchShopResourcesToState(FetchShopResources event, emit) async {
-    print('kesini');
     emit(FetchShopResourcesLoading());
     try {
       var location = '-';
-      if (await Permission.location.isDenied) {
-        var request = await Permission.location.request();
+      // if (await Permission.location.isDenied) {
+      //   var request = await Permission.location.request();
 
-        if (request.isGranted) {
-          var currentLocation = await Geolocator.getCurrentPosition();
-          var data = await placemarkFromCoordinates(
-                  currentLocation.latitude, currentLocation.longitude)
-              .catchError((e) {});
-          location = '${data.first.locality}, ${data.first.country}';
+      //   if (request.isGranted) {
+      //     var currentLocation = await Geolocator.getCurrentPosition();
+      //     var data = await placemarkFromCoordinates(
+      //             currentLocation.latitude, currentLocation.longitude)
+      //         .catchError((e) {});
+      //     location = '${data.first.locality}, ${data.first.country}';
 
-          await userRemoteDatasource.updateLocation(
-            location: data.first.locality ?? '',
-            latitude: currentLocation.latitude.toString(),
-            longitude: currentLocation.longitude.toString(),
-          );
-        }
-      } else {
-        var currentLocation = await Geolocator.getCurrentPosition();
-        var data = await placemarkFromCoordinates(
-                currentLocation.latitude, currentLocation.longitude)
-            .catchError((e) {});
+      //     await userRemoteDatasource.updateLocation(
+      //       location: data.first.locality ?? '',
+      //       latitude: currentLocation.latitude.toString(),
+      //       longitude: currentLocation.longitude.toString(),
+      //     );
+      //   }
+      // } else {
+      //   var currentLocation = await Geolocator.getCurrentPosition();
+      //   var data = await placemarkFromCoordinates(
+      //           currentLocation.latitude, currentLocation.longitude)
+      //       .catchError((e) {});
 
-        location = '${data.first.locality}, ${data.first.country}';
-        await userRemoteDatasource.updateLocation(
-          location: data.first.locality ?? '',
-          latitude: currentLocation.latitude.toString(),
-          longitude: currentLocation.longitude.toString(),
-        );
-      }
+      //   location = '${data.first.locality}, ${data.first.country}';
+      //   await userRemoteDatasource.updateLocation(
+      //     location: data.first.locality ?? '',
+      //     latitude: currentLocation.latitude.toString(),
+      //     longitude: currentLocation.longitude.toString(),
+      //   );
+      // }
 
-      final response = await productRemoteDatasource.fetchProducts(
-        condition: event.selectedCondition,
-      );
+      final response = await productRemoteDatasource.fetchProducts();
+
+      final productParse = ProductModels.fromJson(response);
 
       final login =
           !localDatasource.loginDataIsEmpty ? localDatasource.loginData : null;
 
       emit(FetchShopResourcesSuccess(
-          login: login,
-          location: location,
-          products: ProductModels(
-              products:
-                  response.map((e) => ProductData.fromJson(e)).toList())));
+          login: login, location: location, products: productParse));
     } catch (e) {
       emit(FetchShopResourcesFailure(message: e.toString()));
     }

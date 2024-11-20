@@ -20,6 +20,8 @@ CategoryModels _$CategoryModelsFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$CategoryModels {
+  bool get status => throw _privateConstructorUsedError;
+  String get message => throw _privateConstructorUsedError;
   List<CategoryData> get result => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -34,7 +36,7 @@ abstract class $CategoryModelsCopyWith<$Res> {
           CategoryModels value, $Res Function(CategoryModels) then) =
       _$CategoryModelsCopyWithImpl<$Res, CategoryModels>;
   @useResult
-  $Res call({List<CategoryData> result});
+  $Res call({bool status, String message, List<CategoryData> result});
 }
 
 /// @nodoc
@@ -50,9 +52,19 @@ class _$CategoryModelsCopyWithImpl<$Res, $Val extends CategoryModels>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? status = null,
+    Object? message = null,
     Object? result = null,
   }) {
     return _then(_value.copyWith(
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as bool,
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
       result: null == result
           ? _value.result
           : result // ignore: cast_nullable_to_non_nullable
@@ -69,7 +81,7 @@ abstract class _$$CategoryModelsImplCopyWith<$Res>
       __$$CategoryModelsImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({List<CategoryData> result});
+  $Res call({bool status, String message, List<CategoryData> result});
 }
 
 /// @nodoc
@@ -83,9 +95,19 @@ class __$$CategoryModelsImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
+    Object? status = null,
+    Object? message = null,
     Object? result = null,
   }) {
     return _then(_$CategoryModelsImpl(
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as bool,
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
+              as String,
       result: null == result
           ? _value._result
           : result // ignore: cast_nullable_to_non_nullable
@@ -99,12 +121,19 @@ class __$$CategoryModelsImplCopyWithImpl<$Res>
 class _$CategoryModelsImpl
     with DiagnosticableTreeMixin
     implements _CategoryModels {
-  _$CategoryModelsImpl({required final List<CategoryData> result})
+  _$CategoryModelsImpl(
+      {required this.status,
+      required this.message,
+      required final List<CategoryData> result})
       : _result = result;
 
   factory _$CategoryModelsImpl.fromJson(Map<String, dynamic> json) =>
       _$$CategoryModelsImplFromJson(json);
 
+  @override
+  final bool status;
+  @override
+  final String message;
   final List<CategoryData> _result;
   @override
   List<CategoryData> get result {
@@ -115,7 +144,7 @@ class _$CategoryModelsImpl
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'CategoryModels(result: $result)';
+    return 'CategoryModels(status: $status, message: $message, result: $result)';
   }
 
   @override
@@ -123,6 +152,8 @@ class _$CategoryModelsImpl
     super.debugFillProperties(properties);
     properties
       ..add(DiagnosticsProperty('type', 'CategoryModels'))
+      ..add(DiagnosticsProperty('status', status))
+      ..add(DiagnosticsProperty('message', message))
       ..add(DiagnosticsProperty('result', result));
   }
 
@@ -131,13 +162,15 @@ class _$CategoryModelsImpl
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$CategoryModelsImpl &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.message, message) || other.message == message) &&
             const DeepCollectionEquality().equals(other._result, _result));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, const DeepCollectionEquality().hash(_result));
+  int get hashCode => Object.hash(runtimeType, status, message,
+      const DeepCollectionEquality().hash(_result));
 
   @JsonKey(ignore: true)
   @override
@@ -155,12 +188,18 @@ class _$CategoryModelsImpl
 }
 
 abstract class _CategoryModels implements CategoryModels {
-  factory _CategoryModels({required final List<CategoryData> result}) =
-      _$CategoryModelsImpl;
+  factory _CategoryModels(
+      {required final bool status,
+      required final String message,
+      required final List<CategoryData> result}) = _$CategoryModelsImpl;
 
   factory _CategoryModels.fromJson(Map<String, dynamic> json) =
       _$CategoryModelsImpl.fromJson;
 
+  @override
+  bool get status;
+  @override
+  String get message;
   @override
   List<CategoryData> get result;
   @override
@@ -175,9 +214,9 @@ CategoryData _$CategoryDataFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$CategoryData {
-  int get id => throw _privateConstructorUsedError;
+  String get id => throw _privateConstructorUsedError;
   String get name => throw _privateConstructorUsedError;
-  List<CategoryData>? get child => throw _privateConstructorUsedError;
+  String get code => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -191,7 +230,7 @@ abstract class $CategoryDataCopyWith<$Res> {
           CategoryData value, $Res Function(CategoryData) then) =
       _$CategoryDataCopyWithImpl<$Res, CategoryData>;
   @useResult
-  $Res call({int id, String name, List<CategoryData>? child});
+  $Res call({String id, String name, String code});
 }
 
 /// @nodoc
@@ -209,21 +248,21 @@ class _$CategoryDataCopyWithImpl<$Res, $Val extends CategoryData>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? child = freezed,
+    Object? code = null,
   }) {
     return _then(_value.copyWith(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as int,
+              as String,
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      child: freezed == child
-          ? _value.child
-          : child // ignore: cast_nullable_to_non_nullable
-              as List<CategoryData>?,
+      code: null == code
+          ? _value.code
+          : code // ignore: cast_nullable_to_non_nullable
+              as String,
     ) as $Val);
   }
 }
@@ -236,7 +275,7 @@ abstract class _$$CategoryDataImplCopyWith<$Res>
       __$$CategoryDataImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({int id, String name, List<CategoryData>? child});
+  $Res call({String id, String name, String code});
 }
 
 /// @nodoc
@@ -252,21 +291,21 @@ class __$$CategoryDataImplCopyWithImpl<$Res>
   $Res call({
     Object? id = null,
     Object? name = null,
-    Object? child = freezed,
+    Object? code = null,
   }) {
     return _then(_$CategoryDataImpl(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
-              as int,
+              as String,
       name: null == name
           ? _value.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
-      child: freezed == child
-          ? _value._child
-          : child // ignore: cast_nullable_to_non_nullable
-              as List<CategoryData>?,
+      code: null == code
+          ? _value.code
+          : code // ignore: cast_nullable_to_non_nullable
+              as String,
     ));
   }
 }
@@ -275,31 +314,21 @@ class __$$CategoryDataImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$CategoryDataImpl with DiagnosticableTreeMixin implements _CategoryData {
   const _$CategoryDataImpl(
-      {required this.id,
-      required this.name,
-      required final List<CategoryData>? child})
-      : _child = child;
+      {required this.id, required this.name, required this.code});
 
   factory _$CategoryDataImpl.fromJson(Map<String, dynamic> json) =>
       _$$CategoryDataImplFromJson(json);
 
   @override
-  final int id;
+  final String id;
   @override
   final String name;
-  final List<CategoryData>? _child;
   @override
-  List<CategoryData>? get child {
-    final value = _child;
-    if (value == null) return null;
-    if (_child is EqualUnmodifiableListView) return _child;
-    // ignore: implicit_dynamic_type
-    return EqualUnmodifiableListView(value);
-  }
+  final String code;
 
   @override
   String toString({DiagnosticLevel minLevel = DiagnosticLevel.info}) {
-    return 'CategoryData(id: $id, name: $name, child: $child)';
+    return 'CategoryData(id: $id, name: $name, code: $code)';
   }
 
   @override
@@ -309,7 +338,7 @@ class _$CategoryDataImpl with DiagnosticableTreeMixin implements _CategoryData {
       ..add(DiagnosticsProperty('type', 'CategoryData'))
       ..add(DiagnosticsProperty('id', id))
       ..add(DiagnosticsProperty('name', name))
-      ..add(DiagnosticsProperty('child', child));
+      ..add(DiagnosticsProperty('code', code));
   }
 
   @override
@@ -319,13 +348,12 @@ class _$CategoryDataImpl with DiagnosticableTreeMixin implements _CategoryData {
             other is _$CategoryDataImpl &&
             (identical(other.id, id) || other.id == id) &&
             (identical(other.name, name) || other.name == name) &&
-            const DeepCollectionEquality().equals(other._child, _child));
+            (identical(other.code, code) || other.code == code));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, id, name, const DeepCollectionEquality().hash(_child));
+  int get hashCode => Object.hash(runtimeType, id, name, code);
 
   @JsonKey(ignore: true)
   @override
@@ -343,19 +371,19 @@ class _$CategoryDataImpl with DiagnosticableTreeMixin implements _CategoryData {
 
 abstract class _CategoryData implements CategoryData {
   const factory _CategoryData(
-      {required final int id,
+      {required final String id,
       required final String name,
-      required final List<CategoryData>? child}) = _$CategoryDataImpl;
+      required final String code}) = _$CategoryDataImpl;
 
   factory _CategoryData.fromJson(Map<String, dynamic> json) =
       _$CategoryDataImpl.fromJson;
 
   @override
-  int get id;
+  String get id;
   @override
   String get name;
   @override
-  List<CategoryData>? get child;
+  String get code;
   @override
   @JsonKey(ignore: true)
   _$$CategoryDataImplCopyWith<_$CategoryDataImpl> get copyWith =>

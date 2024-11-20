@@ -22,7 +22,16 @@ class OnChatSellerFailure extends ProductDetailState {
   List<Object> get props => [message];
 }
 
-class OnChatSellerSuccess extends ProductDetailState {}
+class OnChatSellerSuccess extends ProductDetailState {
+  final ProductDetailModels productDetail;
+
+  const OnChatSellerSuccess({
+    required this.productDetail,
+  });
+
+  @override
+  List<Object> get props => [productDetail];
+}
 
 class FetchProductDetailResourceLoading extends ProductDetailState {}
 

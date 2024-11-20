@@ -59,17 +59,17 @@ class SubCategoryBottomSheet {
                         return InkWell(
                           onTap: () {
                             context.pop();
-                            if (e.child != null && e.child!.isNotEmpty) {
-                              SubCategoryBottomSheet.showSubCategoryBottomSheet(
-                                  context,
-                                  onCategorySelected: onCategorySelected,
-                                  category: e.child!);
-                            } else {
-                              onCategorySelected(e);
-                              // state(() {
-                              // selecteSubCategory = e;
-                              // });
-                            }
+                            // if (e.child != null && e.child!.isNotEmpty) {
+                            //   SubCategoryBottomSheet.showSubCategoryBottomSheet(
+                            //       context,
+                            //       onCategorySelected: onCategorySelected,
+                            //       category: e.child!);
+                            // } else {
+                            onCategorySelected(e);
+                            // state(() {
+                            // selecteSubCategory = e;
+                            // });
+                            // }
 
                             // CategoryBottomSheet.showSubCategoryBottomSheet(
                             //   context,

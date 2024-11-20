@@ -166,7 +166,8 @@ WishlistData _$WishlistDataFromJson(Map<String, dynamic> json) {
 mixin _$WishlistData {
   int get id => throw _privateConstructorUsedError;
   @JsonKey(name: 'product_detail')
-  WishlistProductDetail get productDetail => throw _privateConstructorUsedError;
+  WishlistProductDetail? get productDetail =>
+      throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -182,9 +183,9 @@ abstract class $WishlistDataCopyWith<$Res> {
   @useResult
   $Res call(
       {int id,
-      @JsonKey(name: 'product_detail') WishlistProductDetail productDetail});
+      @JsonKey(name: 'product_detail') WishlistProductDetail? productDetail});
 
-  $WishlistProductDetailCopyWith<$Res> get productDetail;
+  $WishlistProductDetailCopyWith<$Res>? get productDetail;
 }
 
 /// @nodoc
@@ -201,24 +202,28 @@ class _$WishlistDataCopyWithImpl<$Res, $Val extends WishlistData>
   @override
   $Res call({
     Object? id = null,
-    Object? productDetail = null,
+    Object? productDetail = freezed,
   }) {
     return _then(_value.copyWith(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
               as int,
-      productDetail: null == productDetail
+      productDetail: freezed == productDetail
           ? _value.productDetail
           : productDetail // ignore: cast_nullable_to_non_nullable
-              as WishlistProductDetail,
+              as WishlistProductDetail?,
     ) as $Val);
   }
 
   @override
   @pragma('vm:prefer-inline')
-  $WishlistProductDetailCopyWith<$Res> get productDetail {
-    return $WishlistProductDetailCopyWith<$Res>(_value.productDetail, (value) {
+  $WishlistProductDetailCopyWith<$Res>? get productDetail {
+    if (_value.productDetail == null) {
+      return null;
+    }
+
+    return $WishlistProductDetailCopyWith<$Res>(_value.productDetail!, (value) {
       return _then(_value.copyWith(productDetail: value) as $Val);
     });
   }
@@ -234,10 +239,10 @@ abstract class _$$WishlistDataImplCopyWith<$Res>
   @useResult
   $Res call(
       {int id,
-      @JsonKey(name: 'product_detail') WishlistProductDetail productDetail});
+      @JsonKey(name: 'product_detail') WishlistProductDetail? productDetail});
 
   @override
-  $WishlistProductDetailCopyWith<$Res> get productDetail;
+  $WishlistProductDetailCopyWith<$Res>? get productDetail;
 }
 
 /// @nodoc
@@ -252,17 +257,17 @@ class __$$WishlistDataImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? id = null,
-    Object? productDetail = null,
+    Object? productDetail = freezed,
   }) {
     return _then(_$WishlistDataImpl(
       id: null == id
           ? _value.id
           : id // ignore: cast_nullable_to_non_nullable
               as int,
-      productDetail: null == productDetail
+      productDetail: freezed == productDetail
           ? _value.productDetail
           : productDetail // ignore: cast_nullable_to_non_nullable
-              as WishlistProductDetail,
+              as WishlistProductDetail?,
     ));
   }
 }
@@ -281,7 +286,7 @@ class _$WishlistDataImpl implements _WishlistData {
   final int id;
   @override
   @JsonKey(name: 'product_detail')
-  final WishlistProductDetail productDetail;
+  final WishlistProductDetail? productDetail;
 
   @override
   String toString() {
@@ -318,9 +323,10 @@ class _$WishlistDataImpl implements _WishlistData {
 
 abstract class _WishlistData implements WishlistData {
   factory _WishlistData(
-      {required final int id,
-      @JsonKey(name: 'product_detail')
-      required final WishlistProductDetail productDetail}) = _$WishlistDataImpl;
+          {required final int id,
+          @JsonKey(name: 'product_detail')
+          required final WishlistProductDetail? productDetail}) =
+      _$WishlistDataImpl;
 
   factory _WishlistData.fromJson(Map<String, dynamic> json) =
       _$WishlistDataImpl.fromJson;
@@ -329,7 +335,7 @@ abstract class _WishlistData implements WishlistData {
   int get id;
   @override
   @JsonKey(name: 'product_detail')
-  WishlistProductDetail get productDetail;
+  WishlistProductDetail? get productDetail;
   @override
   @JsonKey(ignore: true)
   _$$WishlistDataImplCopyWith<_$WishlistDataImpl> get copyWith =>
@@ -346,7 +352,6 @@ mixin _$WishlistProductDetail {
   int get id => throw _privateConstructorUsedError;
   List<String> get images => throw _privateConstructorUsedError;
   double get price => throw _privateConstructorUsedError;
-  ProductSeller? get seller => throw _privateConstructorUsedError;
   String get title => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
@@ -361,14 +366,7 @@ abstract class $WishlistProductDetailCopyWith<$Res> {
           $Res Function(WishlistProductDetail) then) =
       _$WishlistProductDetailCopyWithImpl<$Res, WishlistProductDetail>;
   @useResult
-  $Res call(
-      {int id,
-      List<String> images,
-      double price,
-      ProductSeller? seller,
-      String title});
-
-  $ProductSellerCopyWith<$Res>? get seller;
+  $Res call({int id, List<String> images, double price, String title});
 }
 
 /// @nodoc
@@ -388,7 +386,6 @@ class _$WishlistProductDetailCopyWithImpl<$Res,
     Object? id = null,
     Object? images = null,
     Object? price = null,
-    Object? seller = freezed,
     Object? title = null,
   }) {
     return _then(_value.copyWith(
@@ -404,27 +401,11 @@ class _$WishlistProductDetailCopyWithImpl<$Res,
           ? _value.price
           : price // ignore: cast_nullable_to_non_nullable
               as double,
-      seller: freezed == seller
-          ? _value.seller
-          : seller // ignore: cast_nullable_to_non_nullable
-              as ProductSeller?,
       title: null == title
           ? _value.title
           : title // ignore: cast_nullable_to_non_nullable
               as String,
     ) as $Val);
-  }
-
-  @override
-  @pragma('vm:prefer-inline')
-  $ProductSellerCopyWith<$Res>? get seller {
-    if (_value.seller == null) {
-      return null;
-    }
-
-    return $ProductSellerCopyWith<$Res>(_value.seller!, (value) {
-      return _then(_value.copyWith(seller: value) as $Val);
-    });
   }
 }
 
@@ -437,15 +418,7 @@ abstract class _$$WishlistProductDetailImplCopyWith<$Res>
       __$$WishlistProductDetailImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {int id,
-      List<String> images,
-      double price,
-      ProductSeller? seller,
-      String title});
-
-  @override
-  $ProductSellerCopyWith<$Res>? get seller;
+  $Res call({int id, List<String> images, double price, String title});
 }
 
 /// @nodoc
@@ -463,7 +436,6 @@ class __$$WishlistProductDetailImplCopyWithImpl<$Res>
     Object? id = null,
     Object? images = null,
     Object? price = null,
-    Object? seller = freezed,
     Object? title = null,
   }) {
     return _then(_$WishlistProductDetailImpl(
@@ -479,10 +451,6 @@ class __$$WishlistProductDetailImplCopyWithImpl<$Res>
           ? _value.price
           : price // ignore: cast_nullable_to_non_nullable
               as double,
-      seller: freezed == seller
-          ? _value.seller
-          : seller // ignore: cast_nullable_to_non_nullable
-              as ProductSeller?,
       title: null == title
           ? _value.title
           : title // ignore: cast_nullable_to_non_nullable
@@ -498,7 +466,6 @@ class _$WishlistProductDetailImpl implements _WishlistProductDetail {
       {required this.id,
       required final List<String> images,
       required this.price,
-      required this.seller,
       required this.title})
       : _images = images;
 
@@ -518,13 +485,11 @@ class _$WishlistProductDetailImpl implements _WishlistProductDetail {
   @override
   final double price;
   @override
-  final ProductSeller? seller;
-  @override
   final String title;
 
   @override
   String toString() {
-    return 'WishlistProductDetail(id: $id, images: $images, price: $price, seller: $seller, title: $title)';
+    return 'WishlistProductDetail(id: $id, images: $images, price: $price, title: $title)';
   }
 
   @override
@@ -535,14 +500,13 @@ class _$WishlistProductDetailImpl implements _WishlistProductDetail {
             (identical(other.id, id) || other.id == id) &&
             const DeepCollectionEquality().equals(other._images, _images) &&
             (identical(other.price, price) || other.price == price) &&
-            (identical(other.seller, seller) || other.seller == seller) &&
             (identical(other.title, title) || other.title == title));
   }
 
   @JsonKey(ignore: true)
   @override
   int get hashCode => Object.hash(runtimeType, id,
-      const DeepCollectionEquality().hash(_images), price, seller, title);
+      const DeepCollectionEquality().hash(_images), price, title);
 
   @JsonKey(ignore: true)
   @override
@@ -564,7 +528,6 @@ abstract class _WishlistProductDetail implements WishlistProductDetail {
       {required final int id,
       required final List<String> images,
       required final double price,
-      required final ProductSeller? seller,
       required final String title}) = _$WishlistProductDetailImpl;
 
   factory _WishlistProductDetail.fromJson(Map<String, dynamic> json) =
@@ -576,8 +539,6 @@ abstract class _WishlistProductDetail implements WishlistProductDetail {
   List<String> get images;
   @override
   double get price;
-  @override
-  ProductSeller? get seller;
   @override
   String get title;
   @override

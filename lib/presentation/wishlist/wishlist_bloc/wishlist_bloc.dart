@@ -18,16 +18,16 @@ class WishlistBloc extends Bloc<WishlistEvent, WishlistState> {
 
   void mapFetchWishlistResourceToState(
       FetchWishlistResource event, emit) async {
-    emit(FetchWishlistResourceLoading());
-    try {
-      final response = await productRemoteDatasource.fetchWishlist();
+    // emit(FetchWishlistResourceLoading());
+    // try {
+    final response = await productRemoteDatasource.fetchWishlist();
 
-      emit(FetchWishlistResourceSuccess(
-        wishlist: WishlistModels(
-            data: response.map((e) => WishlistData.fromJson(e)).toList()),
-      ));
-    } catch (e) {
-      emit(FetchWishlistResourceFailure(message: e.toString()));
-    }
+    emit(FetchWishlistResourceSuccess(
+      wishlist: WishlistModels(
+          data: response.map((e) => WishlistData.fromJson(e)).toList()),
+    ));
+    // } catch (e) {
+    //   emit(FetchWishlistResourceFailure(message: e.toString()));
+    // }
   }
 }

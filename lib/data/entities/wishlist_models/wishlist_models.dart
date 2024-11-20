@@ -19,7 +19,7 @@ class WishlistData with _$WishlistData {
   factory WishlistData({
     required int id,
     @JsonKey(name: 'product_detail')
-    required WishlistProductDetail productDetail,
+    required WishlistProductDetail? productDetail,
   }) = _WishlistData;
 
   factory WishlistData.fromJson(Map<String, dynamic> json) =>
@@ -32,7 +32,6 @@ class WishlistProductDetail with _$WishlistProductDetail {
     required int id,
     required List<String> images,
     required double price,
-    required ProductSeller? seller,
     required String title,
   }) = _WishlistProductDetail;
 

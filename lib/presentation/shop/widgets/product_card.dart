@@ -39,10 +39,11 @@ class _ProductCardState extends State<ProductCard> {
   @override
   void initState() {
     super.initState();
-    if (widget.productData != null && widget.productData!.images.isNotEmpty) {
+    if (widget.productData != null && widget.productData!.image.isNotEmpty) {
       setState(() {
-        mediaType =
-            lookupMimeType(widget.productData!.images.first.image) ?? '';
+        mediaType = widget.productData!.image.first != null
+            ? lookupMimeType(widget.productData!.image.first!) ?? ''
+            : '';
         // if (mediaType.contains('video')) {
         //   videoPlayerController = VideoPlayerController.networkUrl(
         //     Uri.parse(
@@ -94,12 +95,10 @@ class _ProductCardState extends State<ProductCard> {
                   image: DecorationImage(
                     image: errorImage ??
                         NetworkImage(
-                          widget.product != null
-                              ? widget.product!.image
-                              : widget.productData != null &&
-                                      widget.productData!.images.isNotEmpty
-                                  ? '${ApiClients.mediaUrl}/${widget.productData!.images.first.image}'
-                                  : 'https://images.tokopedia.net/img/cache/700/VqbcmM/2023/11/7/8effe035-c2e0-4785-8f60-60079ff785ab.jpg',
+                          widget.productData != null &&
+                                  widget.productData!.image.isNotEmpty
+                              ? '${ApiClients.mediaUrl}/${widget.productData!.image.first}'
+                              : 'https://images.tokopedia.net/img/cache/700/VqbcmM/2023/11/7/8effe035-c2e0-4785-8f60-60079ff785ab.jpg',
                         ),
                     fit: BoxFit.cover,
                     onError: (err, stack) {
@@ -196,9 +195,12 @@ class _ProductCardState extends State<ProductCard> {
                   Text(
                     widget.product != null
                         ? widget.product!.title
-                        : widget.wishlistData != null
-                            ? widget.wishlistData!.productDetail.title
-                            : widget.productData!.title,
+                        : widget.wishlistData != null &&
+                                widget.wishlistData!.productDetail != null
+                            ? widget.wishlistData!.productDetail!.title
+                            : widget.productData != null
+                                ? widget.productData!.title
+                                : '',
                     maxLines: 2,
                     style: MainFonts.mainFonts.copyWith(
                       fontSize: 20,
@@ -210,17 +212,20 @@ class _ProductCardState extends State<ProductCard> {
                     child: Text(
                       widget.product != null
                           ? widget.product!.price
-                          : widget.wishlistData != null
+                          : widget.wishlistData != null &&
+                                  widget.wishlistData!.productDetail != null
                               ? CurrencyFormatter.formatCurrency.format(
                                   int.parse(widget
-                                      .wishlistData!.productDetail.price
+                                      .wishlistData!.productDetail!.price
                                       .toString()
                                       .split('.')
                                       .first))
-                              : CurrencyFormatter.formatCurrency.format(
-                                  int.parse(widget.productData!.price
-                                      .split('.')
-                                      .first)),
+                              : widget.productData != null
+                                  ? CurrencyFormatter.formatCurrency.format(
+                                      int.parse(widget.productData!.price
+                                          .split('.')
+                                          .first))
+                                  : '',
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -238,13 +243,15 @@ class _ProductCardState extends State<ProductCard> {
                         ),
                       ),
                       Text(
-                        widget.product != null
-                            ? widget.product!.location
-                            : widget.wishlistData != null
-                                ? widget.wishlistData!.productDetail.seller!
-                                        .location ??
-                                    '-'
-                                : "-",
+                        // widget.product != null
+                        // ? widget.product!.location
+                        // : widget.wishlistData != null &&
+                        //         widget.wishlistData!.productDetail != null
+                        //     ? widget.wishlistData!.productDetail!.seller!
+                        //             .location ??
+                        //         '-'
+                        // :
+                        "-",
                         style: MainFonts.mainFonts.copyWith(
                           fontSize: 14,
                           color: MainColors.gray600,

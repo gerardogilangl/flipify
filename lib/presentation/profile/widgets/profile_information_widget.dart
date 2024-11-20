@@ -25,7 +25,7 @@ class ProfileInformationWidget extends StatelessWidget {
               children: [
                 Text(
                   login != null
-                      ? '${login!.firstName} ${login!.lastName}'
+                      ? '${login!.user.firstName} ${login!.user.lastName}'
                       : 'Ben',
                   style: MainFonts.mainFonts.copyWith(
                     fontSize: 16,

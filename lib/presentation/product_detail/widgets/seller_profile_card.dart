@@ -50,7 +50,7 @@ class _SellerProfileCardState extends State<SellerProfileCard> {
                   children: [
                     Text(
                       widget.product != null
-                          ? widget.product!.seller.firstName
+                          ? '${widget.product!.sellerFirstName} ${widget.product!.sellerLastName}'
                           : 'Ben',
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 16,
@@ -59,8 +59,9 @@ class _SellerProfileCardState extends State<SellerProfileCard> {
                       ),
                     ),
                     Text(
-                      widget.product != null
-                          ? 'Member since ${DateFormat('MMM yyyy').format(DateTime.parse(widget.product!.seller.joinedDate))}'
+                      widget.product != null &&
+                              widget.product!.sellerJoindate != null
+                          ? 'Member since ${DateFormat('MMM yyyy').format(DateTime.parse(widget.product!.sellerJoindate!))}'
                           : '-',
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 12,

@@ -46,7 +46,7 @@ class FetchChatDetailFailure extends ChatState {
 }
 
 class FetchChatDetailSuccess extends ChatState {
-  final ProductData productData;
+  final ProductDetailModels productData;
   final String chatId;
   final String secondId;
   final String productId;

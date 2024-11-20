@@ -36,11 +36,7 @@ class SignupRemoteDatasourceImpl implements SignupRemoteDatasource {
             },
           ));
 
-      if (response.statusCode == 200) {
-        return {'message': 'success'};
-      } else {
-        throw const RemoteException(message: 'Client exception');
-      }
+      return json.decode(response.body);
     } on SocketException {
       throw const RemoteException(message: 'Timeout');
     } catch (e) {

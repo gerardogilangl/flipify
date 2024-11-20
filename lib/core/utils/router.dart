@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/data/entities/chat_dummies/chat_dummies.dart';
 import 'package:secondhand_ecommerce/data/entities/order_dummies/order_dummies.dart';
+import 'package:secondhand_ecommerce/data/entities/product_detail_models/product_detail_models.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/presentation/add_delivery_address/pages/add_delivery_address_page.dart';
 import 'package:secondhand_ecommerce/presentation/add_payment_method/pages/add_payment_method_page.dart';
@@ -114,15 +115,15 @@ final GoRouter router = GoRouter(
           path: 'chat-detail',
           builder: (BuildContext context, GoRouterState state) {
             var extra = state.extra as Map<String, dynamic>;
-            var seller = extra['productSeller'] as ProductSeller?;
-            var product = extra['productData'] as ProductData?;
+            // var seller = extra['productSeller'] as ProductSeller?;
+            var product = extra['productData'] as ProductDetailModels?;
             var chatId = extra['chatId'] as String;
             final secondId = extra['secondId'] as String;
             final productId = extra['productId'] as String;
             final secondUsername = extra['secondUsername'] as String;
 
             return ChatDetailPage(
-              seller: seller,
+              // seller: seller,p
               productData: product,
               chatId: chatId,
               secondId: secondId,

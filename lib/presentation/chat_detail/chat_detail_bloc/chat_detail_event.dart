@@ -30,12 +30,14 @@ class SendChatMessage extends ChatDetailEvent {
   final String? chatId;
   final String? offer;
   final String? offerStatus;
+  final bool isCreateOffer;
 
   const SendChatMessage({
     required this.secondId,
     required this.secondUsername,
     required this.message,
     required this.productId,
+    required this.isCreateOffer,
     this.chatId,
     this.offer,
     this.offerStatus,

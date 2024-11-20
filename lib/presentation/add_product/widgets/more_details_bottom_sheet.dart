@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/data/entities/material_models/material_models.dart';
 
 class MoreDetailBottomSheet {
   static void showMoreDetailBottomSheet(
     BuildContext context, {
     required String title,
-    required List<String> list,
+    required MaterialModels list,
+    required Function(MaterialData data) onSelected,
   }) {
     showModalBottomSheet(
         context: context,
@@ -50,25 +52,30 @@ class MoreDetailBottomSheet {
                     ),
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: list.map((e) {
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              e,
-                              style: MainFonts.mainFonts.copyWith(
-                                fontSize: 16,
-                                color: Colors.black,
+                      children: list.result.map((e) {
+                        return InkWell(
+                          onTap: () {
+                            onSelected(e);
+                          },
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                e.name,
+                                style: MainFonts.mainFonts.copyWith(
+                                  fontSize: 16,
+                                  color: Colors.black,
+                                ),
                               ),
-                            ),
-                            Container(
-                              margin:
-                                  const EdgeInsets.symmetric(vertical: 14.5),
-                              width: MediaQuery.of(context).size.width,
-                              height: 1,
-                              color: MainColors.gray200,
-                            ),
-                          ],
+                              Container(
+                                margin:
+                                    const EdgeInsets.symmetric(vertical: 14.5),
+                                width: MediaQuery.of(context).size.width,
+                                height: 1,
+                                color: MainColors.gray200,
+                              ),
+                            ],
+                          ),
                         );
                       }).toList(),
                     ),

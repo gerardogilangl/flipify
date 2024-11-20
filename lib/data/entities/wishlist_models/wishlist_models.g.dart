@@ -22,8 +22,10 @@ Map<String, dynamic> _$$WishlistModelsImplToJson(
 _$WishlistDataImpl _$$WishlistDataImplFromJson(Map<String, dynamic> json) =>
     _$WishlistDataImpl(
       id: (json['id'] as num).toInt(),
-      productDetail: WishlistProductDetail.fromJson(
-          json['product_detail'] as Map<String, dynamic>),
+      productDetail: json['product_detail'] == null
+          ? null
+          : WishlistProductDetail.fromJson(
+              json['product_detail'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$$WishlistDataImplToJson(_$WishlistDataImpl instance) =>
@@ -39,9 +41,6 @@ _$WishlistProductDetailImpl _$$WishlistProductDetailImplFromJson(
       images:
           (json['images'] as List<dynamic>).map((e) => e as String).toList(),
       price: (json['price'] as num).toDouble(),
-      seller: json['seller'] == null
-          ? null
-          : ProductSeller.fromJson(json['seller'] as Map<String, dynamic>),
       title: json['title'] as String,
     );
 
@@ -51,6 +50,5 @@ Map<String, dynamic> _$$WishlistProductDetailImplToJson(
       'id': instance.id,
       'images': instance.images,
       'price': instance.price,
-      'seller': instance.seller,
       'title': instance.title,
     };

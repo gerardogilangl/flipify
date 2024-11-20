@@ -106,9 +106,13 @@ class FetchAddProductResourceFailure extends AddProductState {
 
 class FetchAddProductResourceSuccess extends AddProductState {
   final CategoryModels category;
+  final ConditionModels conditon;
+  final MaterialModels material;
 
   FetchAddProductResourceSuccess({
     required this.category,
+    required this.conditon,
+    required this.material,
   });
 
   @override

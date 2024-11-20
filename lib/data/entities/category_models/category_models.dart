@@ -7,6 +7,8 @@ part 'category_models.freezed.dart';
 @freezed
 class CategoryModels with _$CategoryModels {
   factory CategoryModels({
+    required bool status,
+    required String message,
     required List<CategoryData> result,
   }) = _CategoryModels;
 
@@ -17,9 +19,9 @@ class CategoryModels with _$CategoryModels {
 @freezed
 class CategoryData with _$CategoryData {
   const factory CategoryData({
-    required int id,
+    required String id,
     required String name,
-    required List<CategoryData>? child,
+    required String code,
   }) = _CategoryData;
 
   factory CategoryData.fromJson(Map<String, dynamic> json) =>

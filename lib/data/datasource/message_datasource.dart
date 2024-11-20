@@ -21,6 +21,9 @@ abstract class MessageDatasource {
   });
 
   Future<Map<String, dynamic>> fetchMessage();
+
+  Future<Map<String, dynamic>> readMessage(
+      {required String type, required String chatId});
 }
 
 class MessageDatasourceImpl implements MessageDatasource {
@@ -49,6 +52,7 @@ class MessageDatasourceImpl implements MessageDatasource {
         'lastMessage': message,
         'productId': productId,
         'offer': offer,
+        'isRead': 0,
         'offerStatus': offerStatus,
         'timeStamp': DateTime.now(),
       }).then((val) {
@@ -73,6 +77,7 @@ class MessageDatasourceImpl implements MessageDatasource {
     } on SocketException {
       rethrow;
     } catch (e) {
+      print(e);
       throw RemoteException(message: e.toString());
     }
   }
@@ -83,6 +88,20 @@ class MessageDatasourceImpl implements MessageDatasource {
       final response = await messages.get();
       print(response);
       return {'res': response.docs};
+    } catch (e) {
+      throw RemoteException(message: e.toString());
+    }
+  }
+
+  @override
+  Future<Map<String, dynamic>> readMessage({
+    required String type,
+    required String chatId,
+  }) async {
+    try {
+      await messages.doc(chatId).update({'isRead': 1});
+
+      return {'res': 'success'};
     } catch (e) {
       throw RemoteException(message: e.toString());
     }

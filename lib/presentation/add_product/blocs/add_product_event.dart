@@ -34,6 +34,7 @@ class SubmitNewProduct extends AddProductEvent {
   final String brand;
   final String material;
   final String condition;
+  final String stock;
   final List<Map<String, dynamic>> file;
 
   SubmitNewProduct({
@@ -49,6 +50,7 @@ class SubmitNewProduct extends AddProductEvent {
     required this.material,
     required this.condition,
     required this.file,
+    required this.stock,
   });
 
   @override

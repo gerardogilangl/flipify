@@ -30,15 +30,17 @@ class _ChatPageState extends State<ChatPage> {
     super.initState();
     setState(() {
       chatBloc = ChatBloc(localDatasource: context.read<LocalDatasource>());
+      chatBloc!.add(FetchChatResources());
     });
   }
 
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => chatBloc!..add(FetchChatResources()),
+      create: (context) => chatBloc!,
       child: BlocConsumer<ChatBloc, ChatState>(
         listener: (context, state) {
+          print(state);
           if (state is FetchChatResourcesSuccess) {
             setState(() {
               login = state.login;
@@ -61,13 +63,17 @@ class _ChatPageState extends State<ChatPage> {
             return StreamBuilder(
                 stream: FirebaseFirestore.instance
                     .collection('messages')
-                    .where(Filter.or(Filter('firstId', isEqualTo: login!.pid),
-                        Filter('secondId', isEqualTo: login!.pid)))
+                    .orderBy('timeStamp', descending: true)
                     .snapshots(),
                 builder: (context, snapshot) {
-                  if (snapshot.hasData && login != null) {
+                  //   .where(Filter.or(
+                  // Filter('firstId', isEqualTo: login!.user.id),
+                  // Filter('secondId', isEqualTo: login!.user.id)))
+                  if (snapshot.connectionState == ConnectionState.active) {
                     var data = snapshot.data!.docs;
-
+                    data.where((e) =>
+                        e.data()['firstId'] == login!.user.id ||
+                        e.data()['secondId'] == login!.user.id);
                     return SmartRefresher(
                       controller: refreshController,
                       onRefresh: () {
@@ -76,21 +82,24 @@ class _ChatPageState extends State<ChatPage> {
                       },
                       child: SingleChildScrollView(
                         child: Column(
-                            children: data.reversed.map((e) {
+                            children: data.map((e) {
                           return ChatCardWidget(
                             data: null,
                             onTap: () {
                               chatBloc!.add(FetchChatDetail(
                                   chatId: e.id,
-                                  secondId: e.data()['firstId'] == login!.pid
-                                      ? e.data()['secondId']
-                                      : e.data()['firstId'],
+                                  secondId:
+                                      e.data()['firstId'] == login!.user.id
+                                          ? e.data()['secondId']
+                                          : e.data()['firstId'],
                                   productId: e.data()['productId'],
                                   secondUsername:
                                       e.data()['firstId'].toString() ==
-                                              login!.pid.toString()
+                                              login!.user.id.toString()
                                           ? e.data()['secondUsername']
-                                          : e.data()['firstUsername']));
+                                          : e.data()['firstUsername'],
+                                  isReceiver: e.data()['secondId'].toString() ==
+                                      login!.user.id.toString()));
                             },
                             chat: e,
                             login: login!,

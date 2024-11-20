@@ -4,20 +4,23 @@ import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
 import 'package:secondhand_ecommerce/data/entities/chat_dummies/chat_dummies.dart';
+import 'package:secondhand_ecommerce/data/entities/product_detail_models/product_detail_models.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/checkout_bottom_sheet.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
   // final ChatDummies chat;
-  final ProductData? product;
+
+  final ProductDetailModels? productDetail;
   final String? secondName;
   final bool isSeller;
 
   const ChatDetailHeader({
     super.key,
+    required this.productDetail,
     // required this.chat,
-    this.product,
+
     this.secondName,
     required this.isSeller,
   });
@@ -123,7 +126,7 @@ class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
                   children: [
                     Row(
                       children: [
-                        product != null
+                        productDetail != null
                             ? Container(
                                 margin: const EdgeInsets.only(right: 8),
                                 child: Image.asset(
@@ -149,7 +152,7 @@ class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            product == null
+                            productDetail == null
                                 ? Shimmer.fromColors(
                                     highlightColor: Colors.grey[100]!,
                                     baseColor: Colors.grey[300]!,
@@ -162,13 +165,15 @@ class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
                                     ),
                                   )
                                 : Text(
-                                    product != null ? product!.title : 'N/A',
+                                    productDetail != null
+                                        ? productDetail!.result.product.title
+                                        : 'N/A',
                                     style: MainFonts.mainFonts.copyWith(
                                       fontSize: 16,
                                       color: Colors.black,
                                     ),
                                   ),
-                            product == null
+                            productDetail == null
                                 ? Container(
                                     margin: const EdgeInsets.only(top: 5),
                                     child: Shimmer.fromColors(
@@ -184,18 +189,9 @@ class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
                                     ),
                                   )
                                 : Text(
-                                    product != null
-                                        ? product!.priceDeal != null
-                                            ? CurrencyFormatter.formatCurrency
-                                                .format(int.parse(product!
-                                                    .priceDeal!
-                                                    .split('.')
-                                                    .first))
-                                            : CurrencyFormatter.formatCurrency
-                                                .format(int.parse(product!.price
-                                                    .split('.')
-                                                    .first))
-                                        : '',
+                                    CurrencyFormatter.formatCurrency.format(
+                                        double.parse(productDetail!
+                                            .result.product.price)),
                                     style: MainFonts.mainFonts.copyWith(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w600,

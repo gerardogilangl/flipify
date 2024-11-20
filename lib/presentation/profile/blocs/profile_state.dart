@@ -13,9 +13,11 @@ class FetchProfileResourcesLoading extends ProfileState {}
 
 class FetchProfileResourcesSuccess extends ProfileState {
   final LoginModels? login;
+  final ProductModels? products;
 
   const FetchProfileResourcesSuccess({
     required this.login,
+    required this.products,
   });
 
   @override

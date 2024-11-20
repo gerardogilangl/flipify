@@ -14,12 +14,14 @@ class FetchChatDetail extends ChatEvent {
   final String secondId;
   final String productId;
   final String secondUsername;
+  final bool isReceiver;
 
   const FetchChatDetail({
     required this.chatId,
     required this.secondId,
     required this.productId,
     required this.secondUsername,
+    required this.isReceiver,
   });
 
   @override

@@ -4,6 +4,7 @@ import 'package:bloc/bloc.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
+import 'package:injectable/injectable.dart';
 import 'package:meta/meta.dart';
 import 'package:mime/mime.dart';
 import 'package:path_provider/path_provider.dart';
@@ -11,6 +12,8 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:photo_manager/photo_manager.dart';
 import 'package:secondhand_ecommerce/data/datasource/product_remote_datasource.dart';
 import 'package:secondhand_ecommerce/data/entities/category_models/category_models.dart';
+import 'package:secondhand_ecommerce/data/entities/condition_models/condition_models.dart';
+import 'package:secondhand_ecommerce/data/entities/material_models/material_models.dart';
 import 'package:secondhand_ecommerce/injection/injection_container.dart';
 import 'dart:io' show Platform;
 
@@ -38,14 +41,15 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
     emit(FetchAddProductResourceLoading());
     try {
       final categoryResponse = await productRemoteDatasource.fetchCategory();
+      final conditionResponse = await productRemoteDatasource.fetchCondition();
+      final materialResponse = await productRemoteDatasource.fetchMaterial();
 
       emit(FetchAddProductResourceSuccess(
-          category: CategoryModels(
-              result: categoryResponse
-                  .map((e) => CategoryData.fromJson(e))
-                  .toList())));
+        category: CategoryModels.fromJson(categoryResponse),
+        conditon: ConditionModels.fromJson(conditionResponse),
+        material: MaterialModels.fromJson(materialResponse),
+      ));
     } catch (e) {
-      print(state);
       emit(FetchAddProductResourceFailure(message: e.toString()));
     }
   }
@@ -143,6 +147,7 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
   void mapSubmitNewProductToState(SubmitNewProduct event, emit) async {
     emit(SubmitNewProductLoading());
     try {
+      List<File> assets = event.file.map((e) => e['file'] as File).toList();
       final directoryDefault = await getApplicationDocumentsDirectory();
       final response = await productRemoteDatasource.createProduct(
         title: event.title,
@@ -156,38 +161,12 @@ class AddProductBloc extends Bloc<AddProductEvent, AddProductState> {
         brand: event.brand,
         material: event.material,
         condition: event.condition,
+        assets: assets,
+        stock: event.stock,
       );
-      List<int> uploaded = [];
 
-      if (response['id'] != null) {
-        for (var e in event.file) {
-          var files = e['file'] as File;
-
-          if (!lookupMimeType(files.path)!.contains('video')) {
-            final compress = await FlutterImageCompress.compressAndGetFile(
-                files.path,
-                '${directoryDefault.path}${files.path.split('/').last}',
-                quality: 50);
-            files = File(compress!.path);
-          }
-
-          await productRemoteDatasource
-              .uploadImage(
-            id: response['id'].toString(),
-            file: files,
-          )
-              .then((e) {
-            if (e['message'] == 'UPLOADED') {
-              uploaded.add(1);
-            }
-          });
-        }
-        if (uploaded.length == event.file.length) {
-          emit(SubmitNewProductSuccess());
-        }
-      } else {
-        emit(SubmitNewProductFailure(message: 'Upload failure'));
-      }
+      print(response);
+      emit(SubmitNewProductSuccess());
     } catch (e) {
       emit(SubmitNewProductFailure(message: e.toString()));
     }

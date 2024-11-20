@@ -3,13 +3,14 @@ import 'package:injectable/injectable.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
+import 'package:secondhand_ecommerce/data/entities/product_detail_models/product_detail_models.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 
 class MakeOfferWidget extends StatelessWidget {
   final TextEditingController priceController;
   final Function(String val) onSelectedPrice;
   final Function() onSubmitOffer;
-  final ProductData? productData;
+  final ProductDetailModels? productData;
   MakeOfferWidget({
     super.key,
     required this.priceController,
@@ -65,8 +66,8 @@ class MakeOfferWidget extends StatelessWidget {
                 ),
                 Text(
                   productData != null
-                      ? CurrencyFormatter.formatCurrency.format(
-                          int.parse(productData!.price.split('.').first))
+                      ? CurrencyFormatter.formatCurrency.format(int.parse(
+                          productData!.result.product.price.split('.').first))
                       : 'N/A',
                   style: MainFonts.mainFonts.copyWith(
                     fontSize: 16,
@@ -85,8 +86,8 @@ class MakeOfferWidget extends StatelessWidget {
                 margin: const EdgeInsets.symmetric(vertical: 12),
                 child: Row(
                   children: List.generate(5, (val) {
-                    var originalPrice =
-                        int.parse(productData!.price.split('.').first);
+                    var originalPrice = int.parse(
+                        productData!.result.product.price.split('.').first);
                     var percentage = (5 * val);
                     var minusVal = originalPrice * percentage / 100;
                     var result = originalPrice - minusVal;

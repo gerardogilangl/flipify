@@ -7,6 +7,15 @@ class ProductDetailEvent extends Equatable {
   List<Object> get props => [];
 }
 
-class OnChatSeller extends ProductDetailEvent {}
+class OnChatSeller extends ProductDetailEvent {
+  final String productId;
+
+  const OnChatSeller({
+    required this.productId,
+  });
+
+  @override
+  List<Object> get props => [productId];
+}
 
 class FetchProductDetailResource extends ProductDetailEvent {}

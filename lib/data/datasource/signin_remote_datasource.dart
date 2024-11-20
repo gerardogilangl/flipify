@@ -29,19 +29,13 @@ class SigninRemoteDatasourceImpl implements SigninRemoteDatasource {
         },
         body: json.encode(
           {
-            "email": email,
+            "username": email,
             "password": password,
           },
         ),
       );
 
-      print(response.body);
-
-      if (response.statusCode == 200) {
-        return json.decode(response.body);
-      } else {
-        throw const RemoteException(message: 'Client Exception');
-      }
+      return json.decode(response.body);
     } on SocketException {
       throw const RemoteException(message: 'Timeout');
     } catch (e) {

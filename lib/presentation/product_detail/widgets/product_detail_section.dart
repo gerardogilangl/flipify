@@ -30,28 +30,28 @@ class ProductDetailSection extends StatelessWidget {
           ),
           ProductDetailSectionItem(
             title: 'Category',
-            value: '${product.categoryId ?? '-'}',
+            value: product.categoryName ?? '-',
           ),
           ProductDetailSectionItem(
             title: 'Size (W x L x H)',
             value:
-                '${product.dimensionWidth} x ${product.dimensionLength} x ${product.dimensionHeight} cm',
+                '${product.width ?? 0} x ${product.length ?? 0} x ${product.height ?? 0} cm',
           ),
           ProductDetailSectionItem(
             title: 'Weight',
-            value: '${product.dimensionWeight} kg',
+            value: '${product.weight ?? '0'} kg',
           ),
           ProductDetailSectionItem(
             title: 'Brand',
-            value: product.brand,
+            value: product.brandName ?? '',
           ),
           ProductDetailSectionItem(
             title: 'Material',
-            value: product.material,
+            value: product.materialName ?? '',
           ),
           ProductDetailSectionItem(
             title: 'Stock',
-            value: product.sku,
+            value: product.sku?.toString() ?? '',
           ),
         ],
       ),

@@ -8,6 +8,8 @@ part of 'category_models.dart';
 
 _$CategoryModelsImpl _$$CategoryModelsImplFromJson(Map<String, dynamic> json) =>
     _$CategoryModelsImpl(
+      status: json['status'] as bool,
+      message: json['message'] as String,
       result: (json['result'] as List<dynamic>)
           .map((e) => CategoryData.fromJson(e as Map<String, dynamic>))
           .toList(),
@@ -16,21 +18,21 @@ _$CategoryModelsImpl _$$CategoryModelsImplFromJson(Map<String, dynamic> json) =>
 Map<String, dynamic> _$$CategoryModelsImplToJson(
         _$CategoryModelsImpl instance) =>
     <String, dynamic>{
+      'status': instance.status,
+      'message': instance.message,
       'result': instance.result,
     };
 
 _$CategoryDataImpl _$$CategoryDataImplFromJson(Map<String, dynamic> json) =>
     _$CategoryDataImpl(
-      id: (json['id'] as num).toInt(),
+      id: json['id'] as String,
       name: json['name'] as String,
-      child: (json['child'] as List<dynamic>?)
-          ?.map((e) => CategoryData.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      code: json['code'] as String,
     );
 
 Map<String, dynamic> _$$CategoryDataImplToJson(_$CategoryDataImpl instance) =>
     <String, dynamic>{
       'id': instance.id,
       'name': instance.name,
-      'child': instance.child,
+      'code': instance.code,
     };

@@ -6,6 +6,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/core/utils/api_clients.dart';
 import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
 import 'package:secondhand_ecommerce/data/datasource/message_datasource.dart';
 import 'package:secondhand_ecommerce/data/entities/chat_dummies/chat_dummies.dart';
@@ -44,6 +45,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
   VideoPlayerController? videoController;
   MessageDatasource messageDatasource = sl<MessageDatasource>();
   LoginModels? login;
+  ProductModels? productModels;
 
   @override
   void initState() {
@@ -69,13 +71,12 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
           if (state is OnChatSellerSuccess) {
             context.push('/chat-detail', extra: {
               'chatId':
-                  '${login!.pid}:${widget.productDetail.seller.sellerPid}:${widget.productDetail.id}',
-              'secondId': widget.productDetail.seller.sellerPid,
+                  '${login!.user.id}:${widget.productDetail.userId}:${widget.productDetail.id}',
+              'secondId': widget.productDetail.userId,
               'productId': widget.productDetail.id.toString(),
               'secondUsername':
-                  '${widget.productDetail.seller.firstName} ${widget.productDetail.seller.lastName}',
-              'productSeller': widget.productDetail.seller,
-              'productData': widget.productDetail,
+                  '${widget.productDetail.sellerFirstName} ${widget.productDetail.sellerLastName}',
+              'productData': state.productDetail,
             });
           }
           if (state is OnChatSellerFailure) {
@@ -108,7 +109,7 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
               ),
               actions: [
                 if (login != null &&
-                    login!.pid == widget.productDetail.seller.sellerPid)
+                    login!.user.id == widget.productDetail.userId)
                   Container(
                     margin: const EdgeInsets.only(right: 16),
                     child: InkWell(
@@ -130,64 +131,69 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   CarouselSlider.builder(
-                      itemCount: 4,
+                      itemCount: widget.productDetail.image.length,
                       itemBuilder: (context, index, realIdx) {
+                        var e = widget.productDetail.image[index];
                         if (videoController != null) {
                           return AspectRatio(
                             aspectRatio: videoController!.value.aspectRatio,
                             child: VideoPlayer(videoController!),
                           );
                         }
-                        return Container(
-                          padding: const EdgeInsets.all(16),
-                          width: MediaQuery.of(context).size.width,
-                          height: MediaQuery.of(context).size.height / 2.5,
-                          decoration: const BoxDecoration(
-                            image: DecorationImage(
-                              image: AssetImage(
-                                'assets/shop/example-1.png',
-                              ),
-                              fit: BoxFit.cover,
-                            ),
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const SizedBox(),
-                              PlayButtonWidget(
-                                onTap: () {
-                                  setState(() {
-                                    videoController =
-                                        VideoPlayerController.networkUrl(
-                                      Uri.parse(
-                                          'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4'),
-                                      videoPlayerOptions: VideoPlayerOptions(),
-                                    )..initialize().then((_) {
-                                            setState(() {});
-                                          });
-                                    videoController!.play();
-                                  });
-                                },
-                              ),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 8, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: MainColors.gray500.withOpacity(.6),
-                                  borderRadius: BorderRadius.circular(200),
+                        if (e != null) {
+                          return Container(
+                            padding: const EdgeInsets.all(16),
+                            width: MediaQuery.of(context).size.width,
+                            height: MediaQuery.of(context).size.height / 2.5,
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: NetworkImage(
+                                  '${ApiClients.mediaUrl}/$e',
                                 ),
-                                child: Text(
-                                  '${(index + 1)}/4',
-                                  style: MainFonts.mainFonts.copyWith(
-                                    fontSize: 12,
-                                    color: Colors.white,
+                                fit: BoxFit.cover,
+                              ),
+                            ),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const SizedBox(),
+                                PlayButtonWidget(
+                                  onTap: () {
+                                    setState(() {
+                                      videoController =
+                                          VideoPlayerController.networkUrl(
+                                        Uri.parse(
+                                            'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4'),
+                                        videoPlayerOptions:
+                                            VideoPlayerOptions(),
+                                      )..initialize().then((_) {
+                                              setState(() {});
+                                            });
+                                      videoController!.play();
+                                    });
+                                  },
+                                ),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 8, vertical: 4),
+                                  decoration: BoxDecoration(
+                                    color: MainColors.gray500.withOpacity(.6),
+                                    borderRadius: BorderRadius.circular(200),
+                                  ),
+                                  child: Text(
+                                    '${(index + 1)}/${widget.productDetail.image.length}',
+                                    style: MainFonts.mainFonts.copyWith(
+                                      fontSize: 12,
+                                      color: Colors.white,
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        );
+                              ],
+                            ),
+                          );
+                        }
+                        return Container();
                       },
                       options: CarouselOptions(
                         aspectRatio: 1,
@@ -224,41 +230,42 @@ class _ProductDetailPageState extends State<ProductDetailPage> {
                 ],
               ),
             ),
-            bottomNavigationBar: login != null &&
-                    login!.pid == widget.productDetail.seller.sellerPid
-                ? Container(
-                    width: MediaQuery.of(context).size.width,
-                    height: 100,
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 35),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(8),
-                        topRight: Radius.circular(8),
+            bottomNavigationBar:
+                login != null && login!.user.id == widget.productDetail.userId
+                    ? Container(
+                        width: MediaQuery.of(context).size.width,
+                        height: 100,
+                        padding: const EdgeInsets.fromLTRB(16, 16, 16, 35),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: const BorderRadius.only(
+                            topLeft: Radius.circular(8),
+                            topRight: Radius.circular(8),
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              offset: const Offset(0, -2),
+                              blurRadius: 10,
+                              color: Colors.black.withOpacity(.12),
+                            )
+                          ],
+                        ),
+                        child: MainSubmitButton(
+                            isEnabled: true,
+                            title: 'View insights',
+                            onPressed: () {
+                              context.push('/view-insight', extra: {
+                                'product': widget.productDetail,
+                              });
+                            }),
+                      )
+                    : ProductDetailBottomNavbar(
+                        onAddcartTap: () {},
+                        onChatTap: () {
+                          productDetailBloc.add(
+                              OnChatSeller(productId: widget.productDetail.id));
+                        },
                       ),
-                      boxShadow: [
-                        BoxShadow(
-                          offset: const Offset(0, -2),
-                          blurRadius: 10,
-                          color: Colors.black.withOpacity(.12),
-                        )
-                      ],
-                    ),
-                    child: MainSubmitButton(
-                        isEnabled: true,
-                        title: 'View insights',
-                        onPressed: () {
-                          context.push('/view-insight', extra: {
-                            'product': widget.productDetail,
-                          });
-                        }),
-                  )
-                : ProductDetailBottomNavbar(
-                    onAddcartTap: () {},
-                    onChatTap: () {
-                      productDetailBloc.add(OnChatSeller());
-                    },
-                  ),
           );
         },
       ),

@@ -39,7 +39,7 @@ class FetchChatDetailResourcesFailure extends ChatDetailState {
 
 class FetchChatDetailResourcesSuccess extends ChatDetailState {
   final LoginModels? login;
-  final ProductData? productData;
+  final ProductDetailModels? productData;
   final OfferingModels? offeringModels;
 
   const FetchChatDetailResourcesSuccess({

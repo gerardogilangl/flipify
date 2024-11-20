@@ -10,6 +10,8 @@ import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/data/entities/category_models/category_models.dart';
+import 'package:secondhand_ecommerce/data/entities/condition_models/condition_models.dart';
+import 'package:secondhand_ecommerce/data/entities/material_models/material_models.dart';
 import 'package:secondhand_ecommerce/data/entities/product_condition/product_condition.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/blocs/add_product_bloc.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/widgets/add_product_bottom_navbar.dart';
@@ -52,17 +54,22 @@ class _AddProductPageState extends State<AddProductPage> {
   TextEditingController titleController = TextEditingController();
   TextEditingController descriptionController = TextEditingController();
   TextEditingController priceController = TextEditingController();
-  TextEditingController widthController = TextEditingController();
-  TextEditingController heightController = TextEditingController();
-  TextEditingController lengthController = TextEditingController();
-  TextEditingController weightController = TextEditingController();
+  TextEditingController widthController = TextEditingController(text: '0');
+  TextEditingController heightController = TextEditingController(text: '0');
+  TextEditingController lengthController = TextEditingController(text: '0');
+  TextEditingController weightController = TextEditingController(text: '0');
 
   TextEditingController categoryController = TextEditingController();
   TextEditingController brandController = TextEditingController();
   TextEditingController materialController = TextEditingController();
+  TextEditingController stockController = TextEditingController();
 
   CategoryModels? category;
   CategoryData? selectedCategory;
+  ConditionModels? condition;
+  ConditionData? selectedCondition;
+  MaterialModels? material;
+  MaterialData? selectedMaterial;
 
   @override
   Widget build(BuildContext context) {
@@ -100,6 +107,8 @@ class _AddProductPageState extends State<AddProductPage> {
           if (state is FetchAddProductResourceSuccess) {
             setState(() {
               category = state.category;
+              condition = state.conditon;
+              material = state.material;
             });
           }
         },
@@ -224,6 +233,7 @@ class _AddProductPageState extends State<AddProductPage> {
                               SubCategoryBottomSheet.showSubCategoryBottomSheet(
                                 context,
                                 onCategorySelected: (val) {
+                                  print(val);
                                   setState(() {
                                     categoryController.text = val.name;
                                     selectedCategory = val;
@@ -267,71 +277,77 @@ class _AddProductPageState extends State<AddProductPage> {
                           maxLines: 3,
                           controller: descriptionController,
                         ),
-                        Container(
-                          margin: const EdgeInsets.only(bottom: 8, top: 8),
-                          child: Row(
+                        if (condition != null)
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text(
-                                'Product Condition',
-                                style: MainFonts.mainFonts.copyWith(
-                                  fontSize: 14,
-                                  color: MainColors.gray900,
-                                  fontWeight: FontWeight.w500,
+                              Container(
+                                margin:
+                                    const EdgeInsets.only(bottom: 8, top: 8),
+                                child: Row(
+                                  children: [
+                                    Text(
+                                      'Product Condition',
+                                      style: MainFonts.mainFonts.copyWith(
+                                        fontSize: 14,
+                                        color: MainColors.gray900,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                    Container(
+                                      margin: const EdgeInsets.only(left: 8),
+                                      child: InkWell(
+                                        onTap: () {
+                                          ProductConditionInformationBottomSheet
+                                              .showProductConditionInformationBottomSheet(
+                                                  context);
+                                        },
+                                        child: const Icon(
+                                          Icons.info_outline,
+                                          size: 20,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ),
-                              Container(
-                                margin: const EdgeInsets.only(left: 8),
-                                child: InkWell(
-                                  onTap: () {
-                                    ProductConditionInformationBottomSheet
-                                        .showProductConditionInformationBottomSheet(
-                                            context);
-                                  },
-                                  child: const Icon(
-                                    Icons.info_outline,
-                                    size: 20,
-                                  ),
-                                ),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: condition!.result.map((e) {
+                                  return InkWell(
+                                    onTap: () {
+                                      setState(() {
+                                        selectedCondition = e;
+                                      });
+                                    },
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 16, vertical: 8),
+                                      decoration: BoxDecoration(
+                                        color: selectedCondition == e
+                                            ? MainColors.purple50
+                                            : Colors.white,
+                                        borderRadius: BorderRadius.circular(8),
+                                        border: Border.all(
+                                            color: selectedCondition == e
+                                                ? MainColors.purple700
+                                                : Colors.black),
+                                      ),
+                                      child: Text(
+                                        e.title,
+                                        style: MainFonts.mainFonts.copyWith(
+                                          fontSize: 12,
+                                          color: MainColors.gray700,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                }).toList(),
                               ),
                             ],
                           ),
-                        ),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children:
-                              ProductCondition.fetchProductCondition().map((e) {
-                            return InkWell(
-                              onTap: () {
-                                setState(() {
-                                  selectedProductCondition = e;
-                                });
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 16, vertical: 8),
-                                decoration: BoxDecoration(
-                                  color: selectedProductCondition == e
-                                      ? MainColors.purple50
-                                      : Colors.white,
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(
-                                      color: selectedProductCondition == e
-                                          ? MainColors.purple700
-                                          : Colors.black),
-                                ),
-                                child: Text(
-                                  e.name,
-                                  style: MainFonts.mainFonts.copyWith(
-                                    fontSize: 12,
-                                    color: MainColors.gray700,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ),
-                            );
-                          }).toList(),
-                        ),
                         Container(
                           margin: const EdgeInsets.only(bottom: 8, top: 16),
                           child: Text(
@@ -529,26 +545,26 @@ class _AddProductPageState extends State<AddProductPage> {
                                 child: MainDropdownFormField(
                                   title: '- Choose brand of the item -',
                                   onTap: () {
-                                    List<String> listBrand = [
-                                      'Adidas',
-                                      'Asics',
-                                      'Bancroft',
-                                      'Dunlop',
-                                      'Head',
-                                      'Nike',
-                                      'Prince',
-                                      'Tecnifibre',
-                                      'Under Armour',
-                                      'Volki',
-                                      'Wilson',
-                                      'Yonex',
-                                    ];
-                                    MoreDetailBottomSheet
-                                        .showMoreDetailBottomSheet(
-                                      context,
-                                      title: 'Brand',
-                                      list: listBrand,
-                                    );
+                                    // List<String> listBrand = [
+                                    //   'Adidas',
+                                    //   'Asics',
+                                    //   'Bancroft',
+                                    //   'Dunlop',
+                                    //   'Head',
+                                    //   'Nike',
+                                    //   'Prince',
+                                    //   'Tecnifibre',
+                                    //   'Under Armour',
+                                    //   'Volki',
+                                    //   'Wilson',
+                                    //   'Yonex',
+                                    // ];
+                                    // MoreDetailBottomSheet
+                                    //     .showMoreDetailBottomSheet(
+                                    //   context,
+                                    //   title: 'Brand',
+                                    //   list: listBrand,
+                                    // );
                                   },
                                   controller: brandController,
                                 ),
@@ -565,20 +581,19 @@ class _AddProductPageState extends State<AddProductPage> {
                                 child: MainDropdownFormField(
                                   title: '- Choose material -',
                                   onTap: () {
-                                    MoreDetailBottomSheet
-                                        .showMoreDetailBottomSheet(context,
-                                            title: 'Material',
-                                            list: [
-                                          'Denim',
-                                          'Fabric',
-                                          'Faux leather',
-                                          'Genuine leather',
-                                          'Nylon',
-                                          'Polyester',
-                                          'Suede',
-                                          'Wool',
-                                          'Others',
-                                        ]);
+                                    if (material != null) {
+                                      MoreDetailBottomSheet
+                                          .showMoreDetailBottomSheet(context,
+                                              title: 'Material',
+                                              list: material!,
+                                              onSelected: (MaterialData data) {
+                                        setState(() {
+                                          selectedMaterial = data;
+                                          materialController.text = data.name;
+                                        });
+                                        Navigator.pop(context);
+                                      });
+                                    }
                                   },
                                   controller: materialController,
                                 ),
@@ -593,7 +608,7 @@ class _AddProductPageState extends State<AddProductPage> {
                               MainFormfieldWidget(
                                 label: 'Input stock',
                                 type: TextInputType.number,
-                                controller: TextEditingController(),
+                                controller: stockController,
                               ),
                             ],
                           ),
@@ -743,9 +758,9 @@ class _AddProductPageState extends State<AddProductPage> {
             ),
             bottomNavigationBar: AddProductBottomNavbar(
               onCreateTap: () {
-                if (selectedProductCondition != null &&
-                    selectedCategory != null) {
+                if (selectedCondition != null && selectedCategory != null) {
                   addProductBloc.add(SubmitNewProduct(
+                    stock: stockController.text,
                     title: titleController.text,
                     category: selectedCategory!.id.toString(),
                     description: descriptionController.text,
@@ -755,8 +770,9 @@ class _AddProductPageState extends State<AddProductPage> {
                     dimensionLength: int.parse(lengthController.text),
                     dimensionWeight: int.parse(weightController.text),
                     brand: brandController.text,
-                    material: materialController.text,
-                    condition: selectedProductCondition!.code,
+                    material:
+                        selectedMaterial != null ? selectedMaterial!.id : '',
+                    condition: selectedCondition!.id,
                     file: selectedFiles,
                   ));
                 } else {

@@ -27,12 +27,14 @@ class _ProfileTopWidgetState extends State<ProfileTopWidget> {
               margin: const EdgeInsets.only(right: 30),
               width: 48,
               height: 48,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: MainColors.gray300,
                 image: DecorationImage(
-                  image: NetworkImage(
-                      'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=3387&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'),
+                  image: widget.login != null
+                      ? NetworkImage(widget.login!.user.profilePicture)
+                      : const NetworkImage(
+                          'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=3387&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'),
                   fit: BoxFit.cover,
                 ),
               ),

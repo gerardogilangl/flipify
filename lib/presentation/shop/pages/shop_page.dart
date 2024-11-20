@@ -63,7 +63,6 @@ class _ShopPageState extends State<ShopPage> {
       create: (context) => shopBloc,
       child: BlocConsumer<ShopBloc, ShopState>(
         listener: (context, state) {
-          print(state);
           if (state is FetchShopResourcesSuccess) {
             setState(() {
               login = state.login;
@@ -94,7 +93,6 @@ class _ShopPageState extends State<ShopPage> {
                             : ShopHeader(
                                 location: state.location,
                                 onFilterCondition: (String val) {
-                                  print(val);
                                   setState(() {
                                     selectedCondition = val;
                                   });
@@ -128,23 +126,23 @@ class _ShopPageState extends State<ShopPage> {
                             clipBehavior: Clip.antiAliasWithSaveLayer,
                             spacing: 16,
                             runSpacing: 16,
-                            children: state.products.products.reversed
+                            children: state.products.result.reversed
                                 .toList()
                                 .map((e) {
                               return ProductCard(
                                 productData: e,
-                                onWishlistTap: login != null &&
-                                        e.seller.sellerPid == login!.pid
-                                    ? null
-                                    : () {
-                                        context
-                                            .read<ShopBloc>()
-                                            .add(AddWishlist(
-                                              id: e.id.toString(),
-                                              location: state.location,
-                                              products: state.products,
-                                            ));
-                                      },
+                                onWishlistTap:
+                                    login != null && e.userId == login!.user.id
+                                        ? null
+                                        : () {
+                                            context
+                                                .read<ShopBloc>()
+                                                .add(AddWishlist(
+                                                  id: e.id.toString(),
+                                                  location: state.location,
+                                                  products: state.products,
+                                                ));
+                                          },
                               );
                             }).toList(),
                           ),

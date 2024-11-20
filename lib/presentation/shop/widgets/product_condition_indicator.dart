@@ -16,27 +16,27 @@ class ProductConditionIndicator extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         border: Border.all(
-          color: productData!.condition == 'BrandNew'
+          color: productData!.conditionId == 'BrandNew'
               ? MainColors.teal700
-              : productData!.condition == 'LikeNew'
+              : productData!.conditionId == 'LikeNew'
                   ? MainColors.blue700
                   : MainColors.green700,
         ),
         borderRadius: BorderRadius.circular(5),
-        color: productData!.condition == 'BrandNew'
+        color: productData!.conditionId == 'BrandNew'
             ? MainColors.teal100
-            : productData!.condition == 'LikeNew'
+            : productData!.conditionId == 'LikeNew'
                 ? MainColors.blue100
                 : MainColors.green100,
       ),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
       child: Text(
-        productData!.condition,
+        productData!.conditionName ?? 'N/A',
         style: MainFonts.mainFonts.copyWith(
           fontSize: 12,
-          color: productData!.condition == 'BrandNew'
+          color: productData!.conditionId == 'BrandNew'
               ? MainColors.teal700
-              : productData!.condition == 'LikeNew'
+              : productData!.conditionId == 'LikeNew'
                   ? MainColors.blue700
                   : MainColors.green700,
         ),

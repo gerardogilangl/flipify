@@ -16,6 +16,10 @@ class LocalDatasource {
       Hive.registerAdapter(LoginModelsImplAdapter());
     }
 
+    if (!Hive.isAdapterRegistered(1)) {
+      Hive.registerAdapter(LoginUserDataImplAdapter());
+    }
+
     if (Hive.isBoxOpen('login')) {
       login = Hive.box('login');
     } else {
@@ -29,11 +33,11 @@ class LocalDatasource {
   bool get loginDataIsEmpty => login.isEmpty;
 
   Future<void> insertLoginData(LoginModels logind) async {
-    try {
-      await login.add(logind);
-    } catch (e) {
-      throw RemoteException(message: e.toString());
-    }
+    // try {
+    await login.add(logind);
+    // } catch (e) {
+    //   throw RemoteException(message: e.toString());
+    // }
   }
 
   Future<void> deleteLoginData() async {

@@ -30,7 +30,7 @@ class ChatBubbleWidget extends StatelessWidget {
                 ? Colors.white
                 : e['offer'] != null && e['offerStatus'] == null
                     ? MainColors.purple500
-                    : e['offerStatus'].toString() == 'Declined'
+                    : e['offerStatus'].toString() == '1'
                         ? MainColors.red500
                         : MainColors.green500,
           ),
@@ -46,9 +46,11 @@ class ChatBubbleWidget extends StatelessWidget {
                     Text(
                       e['secondId'] == userId && e['offerStatus'] == null
                           ? 'OFFER'
-                          : e['offerStatus'] != null
-                              ? '${e['offerStatus']}'
-                              : 'YOUR OFFER',
+                          : e['offerStatus'] == '1'
+                              ? 'Rejected'
+                              : e['offerStatus'] == '2'
+                                  ? 'Accepted'
+                                  : 'YOUR OFFER',
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,

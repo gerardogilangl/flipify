@@ -8,7 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:secondhand_ecommerce/data/datasource/local_datasource.dart';
 
 abstract class ProductRemoteDatasource {
-  Future<List<dynamic>> fetchProducts({String? condition});
+  Future<Map<String, dynamic>> fetchProducts({String? condition});
 
   Future<Map<String, dynamic>> createProduct({
     required String title,
@@ -22,6 +22,8 @@ abstract class ProductRemoteDatasource {
     required String brand,
     required String material,
     required String condition,
+    required List<File> assets,
+    required String stock,
   });
 
   Future<Map<String, dynamic>> uploadImage({
@@ -40,31 +42,30 @@ abstract class ProductRemoteDatasource {
 
   Future<List<dynamic>> fetchWishlist();
 
-  Future<List<dynamic>> fetchCategory();
+  Future<Map<String, dynamic>> fetchCategory();
+
+  Future<Map<String, dynamic>> fetchCondition();
+
+  Future<Map<String, dynamic>> fetchMaterial();
 }
 
 class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
   LocalDatasource localDatasource = LocalDatasource();
   @override
-  Future<List<dynamic>> fetchProducts({String? condition}) async {
+  Future<Map<String, dynamic>> fetchProducts({String? condition}) async {
     try {
       var token = !localDatasource.loginDataIsEmpty
           ? localDatasource.loginData!.token
           : '';
-      var conditionFilter = '';
 
-      if (condition != null && condition.isNotEmpty) {
-        conditionFilter = '?condition=$condition';
-      }
+      final response =
+          await http.get(Uri.parse(ApiClients.productUrl), headers: {
+        HttpHeaders.contentTypeHeader: 'application/json',
+        HttpHeaders.authorizationHeader:
+            condition != null ? 'Bearer $token' : '',
+      });
 
-      print('${ApiClients.productsUrl}$conditionFilter');
-      final response = await http.get(
-          Uri.parse('${ApiClients.productsUrl}$conditionFilter'),
-          headers: {
-            HttpHeaders.contentTypeHeader: 'application/json',
-          });
-
-      return json.decode(response.body) as List<dynamic>;
+      return json.decode(response.body);
     } catch (e) {
       throw RemoteException(message: e.toString());
     }
@@ -83,35 +84,43 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
     required String brand,
     required String material,
     required String condition,
+    required List<File> assets,
+    required String stock,
   }) async {
     try {
       var token = !localDatasource.loginDataIsEmpty
           ? localDatasource.loginData!.token
           : '';
+      var request =
+          http.MultipartRequest('POST', Uri.parse(ApiClients.productUrl));
 
-      final response = await http.post(Uri.parse(ApiClients.newProductUrl),
-          headers: {
-            HttpHeaders.authorizationHeader: "Bearer $token",
-            HttpHeaders.contentTypeHeader: 'application/json',
-          },
-          body: json.encode({
-            "title": title,
-            "category_id": int.parse(category),
-            "description": description,
-            "price": price,
-            "dimension_width": dimensionWidth,
-            "dimension_height": dimensionHeight,
-            "dimension_length": dimensionLength,
-            "dimension_weight": dimensionWeight,
-            "brand": brand,
-            "material": material,
-            "stock": 3,
-            "sku": "12899944",
-            "condition": condition,
-            "tags": ["ok", "yes"]
-          }));
+      request.headers['Authorization'] = 'Bearer $token';
+      request.headers['Accept'] = 'application/json';
+      request.headers['Content-Type'] = 'multipart/form-data';
+      for (var e in assets) {
+        var fileBytes = await e.readAsBytes();
+        var files = http.MultipartFile.fromBytes('assets', fileBytes,
+            filename: 'mobileup.${e.path.split('.').last}');
+        request.files.add(files);
+      }
 
-      return json.decode(response.body) as Map<String, dynamic>;
+      request.fields['title'] = title;
+      request.fields['category_id'] = category;
+      request.fields['condition_id'] = condition;
+      request.fields['brand_id'] = brand;
+      request.fields['material_id'] = material;
+      request.fields['description'] = description;
+      request.fields['price'] = price.toString();
+      request.fields['width'] = dimensionWidth.toString();
+      request.fields['length'] = dimensionLength.toString();
+      request.fields['height'] = dimensionHeight.toString();
+      request.fields['weight'] = dimensionWeight.toString();
+      request.fields['sku'] = stock;
+
+      final response = await request.send();
+      final respStr = await response.stream.bytesToString();
+
+      return json.decode(respStr) as Map<String, dynamic>;
     } catch (e) {
       throw RemoteException(message: e.toString());
     }
@@ -144,14 +153,12 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
       var sendRequest = await request.send();
       var body = await http.Response.fromStream(sendRequest);
 
-      print(body.body);
       if (sendRequest.statusCode == 200) {
         return {'message': 'UPLOADED'};
       } else {
         return {'message': 'FAILURE'};
       }
     } catch (e) {
-      print(e);
       throw RemoteException(message: e.toString());
     }
   }
@@ -163,10 +170,8 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
   }) async {
     try {
       final response = await http.get(
-        Uri.parse(ApiClients.productDetaiUrl(id: productId, buyerId: buyerId)),
+        Uri.parse(ApiClients.productDetaiUrl(id: productId)),
       );
-
-      print(response.body);
 
       return json.decode(response.body) as Map<String, dynamic>;
     } catch (e) {
@@ -193,10 +198,6 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
             },
           ));
 
-      print({
-        "product_id": int.parse(productId),
-      });
-
       if (response.statusCode == 200) {
         return {'status': true};
       }
@@ -213,6 +214,7 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
       var token = localDatasource.loginData != null
           ? localDatasource.loginData!.token
           : '';
+
       final response = await http.get(Uri.parse(ApiClients.wishlistUrl),
           headers: {HttpHeaders.authorizationHeader: 'Bearer $token'});
 
@@ -223,9 +225,31 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
   }
 
   @override
-  Future<List> fetchCategory() async {
+  Future<Map<String, dynamic>> fetchCategory() async {
     try {
       final response = await http.get(Uri.parse(ApiClients.categoriesUrl));
+
+      return json.decode(response.body);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<Map<String, dynamic>> fetchCondition() async {
+    try {
+      final response = await http.get(Uri.parse(ApiClients.conditionUrl));
+
+      return json.decode(response.body);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<Map<String, dynamic>> fetchMaterial() async {
+    try {
+      final response = await http.get(Uri.parse(ApiClients.materialUrl));
 
       return json.decode(response.body);
     } catch (e) {

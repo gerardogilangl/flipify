@@ -4,6 +4,7 @@ import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
 import 'package:secondhand_ecommerce/data/entities/offering_models/offering_models.dart';
+import 'package:secondhand_ecommerce/data/entities/product_detail_models/product_detail_models.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/accept_offer_bottom_sheet.dart';
 import 'package:secondhand_ecommerce/presentation/chat_detail/widgets/chat_write_form_widget.dart';
@@ -16,7 +17,7 @@ class ReceiveOfferBottomSheet extends StatefulWidget {
   final Function() onSendMessageTap;
   final Function(String val) onResponseOffer;
   final OfferingModels? offering;
-  final ProductData? productDetail;
+  final ProductDetailModels? productDetail;
   const ReceiveOfferBottomSheet({
     super.key,
     required this.index,
@@ -41,11 +42,16 @@ class _ReceiveOfferBottomSheetState extends State<ReceiveOfferBottomSheet> {
     super.initState();
 
     Future.delayed(const Duration(seconds: 1)).then((e) {
-      if (widget.productDetail != null && widget.offering != null) {
+      if (widget.productDetail != null &&
+          widget.offering != null &&
+          widget.offering!.result != null) {
         setState(() {
-          priceDifference =
-              int.parse(widget.productDetail!.price.split('.').first) -
-                  int.parse(widget.offering!.offer_price.split('.').first);
+          priceDifference = int.parse(
+                  widget.productDetail!.result.product.price.split('.').first) -
+              int.parse(widget.offering!.result!.first.value
+                  .toString()
+                  .split('.')
+                  .first);
         });
       }
     });
@@ -124,7 +130,9 @@ class _ReceiveOfferBottomSheetState extends State<ReceiveOfferBottomSheet> {
                       Text(
                         widget.productDetail != null
                             ? CurrencyFormatter.formatCurrency.format(int.parse(
-                                widget.productDetail!.price.split('.').first))
+                                widget.productDetail!.result.product.price
+                                    .split('.')
+                                    .first))
                             : 'N/A',
                         style: MainFonts.mainFonts.copyWith(
                           fontSize: 16,
@@ -168,8 +176,9 @@ class _ReceiveOfferBottomSheetState extends State<ReceiveOfferBottomSheet> {
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             Text(
-                              widget.offering != null
-                                  ? widget.offering!.offer_price
+                              widget.offering != null &&
+                                      widget.offering!.result != null
+                                  ? widget.offering!.result!.first.value
                                       .toString()
                                       .split('.')
                                       .first
@@ -207,9 +216,11 @@ class _ReceiveOfferBottomSheetState extends State<ReceiveOfferBottomSheet> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         ElevatedButton(
-                          onPressed: widget.offering != null
+                          onPressed: widget.offering != null &&
+                                  widget.offering!.result != null &&
+                                  widget.offering!.result!.first.status == 0
                               ? () {
-                                  widget.onResponseOffer('Declined');
+                                  widget.onResponseOffer('1');
                                 }
                               : null,
                           style: ElevatedButton.styleFrom(
@@ -231,12 +242,14 @@ class _ReceiveOfferBottomSheetState extends State<ReceiveOfferBottomSheet> {
                           ),
                         ),
                         ElevatedButton(
-                          onPressed: widget.offering != null
+                          onPressed: widget.offering != null &&
+                                  widget.offering!.result != null &&
+                                  widget.offering!.result!.first.status == 0
                               ? () {
                                   AcceptOfferBottomSheet
                                       .showAcceptOfferBottomSheet(context,
                                           onConfirm: () {
-                                    widget.onResponseOffer('Accepted');
+                                    widget.onResponseOffer('2');
                                     context.pop();
                                   });
                                 }

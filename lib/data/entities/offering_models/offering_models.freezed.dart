@@ -20,11 +20,9 @@ OfferingModels _$OfferingModelsFromJson(Map<String, dynamic> json) {
 
 /// @nodoc
 mixin _$OfferingModels {
-  int get id => throw _privateConstructorUsedError;
-  String get offer_price => throw _privateConstructorUsedError;
-  String get status => throw _privateConstructorUsedError;
-  String get firebase_id => throw _privateConstructorUsedError;
-  int get product_id => throw _privateConstructorUsedError;
+  bool get status => throw _privateConstructorUsedError;
+  String get message => throw _privateConstructorUsedError;
+  List<OfferingData>? get result => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -38,12 +36,7 @@ abstract class $OfferingModelsCopyWith<$Res> {
           OfferingModels value, $Res Function(OfferingModels) then) =
       _$OfferingModelsCopyWithImpl<$Res, OfferingModels>;
   @useResult
-  $Res call(
-      {int id,
-      String offer_price,
-      String status,
-      String firebase_id,
-      int product_id});
+  $Res call({bool status, String message, List<OfferingData>? result});
 }
 
 /// @nodoc
@@ -59,33 +52,23 @@ class _$OfferingModelsCopyWithImpl<$Res, $Val extends OfferingModels>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
-    Object? offer_price = null,
     Object? status = null,
-    Object? firebase_id = null,
-    Object? product_id = null,
+    Object? message = null,
+    Object? result = freezed,
   }) {
     return _then(_value.copyWith(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      offer_price: null == offer_price
-          ? _value.offer_price
-          : offer_price // ignore: cast_nullable_to_non_nullable
-              as String,
       status: null == status
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
+              as bool,
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
               as String,
-      firebase_id: null == firebase_id
-          ? _value.firebase_id
-          : firebase_id // ignore: cast_nullable_to_non_nullable
-              as String,
-      product_id: null == product_id
-          ? _value.product_id
-          : product_id // ignore: cast_nullable_to_non_nullable
-              as int,
+      result: freezed == result
+          ? _value.result
+          : result // ignore: cast_nullable_to_non_nullable
+              as List<OfferingData>?,
     ) as $Val);
   }
 }
@@ -98,12 +81,7 @@ abstract class _$$OfferingModelsImplCopyWith<$Res>
       __$$OfferingModelsImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call(
-      {int id,
-      String offer_price,
-      String status,
-      String firebase_id,
-      int product_id});
+  $Res call({bool status, String message, List<OfferingData>? result});
 }
 
 /// @nodoc
@@ -117,33 +95,23 @@ class __$$OfferingModelsImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? id = null,
-    Object? offer_price = null,
     Object? status = null,
-    Object? firebase_id = null,
-    Object? product_id = null,
+    Object? message = null,
+    Object? result = freezed,
   }) {
     return _then(_$OfferingModelsImpl(
-      id: null == id
-          ? _value.id
-          : id // ignore: cast_nullable_to_non_nullable
-              as int,
-      offer_price: null == offer_price
-          ? _value.offer_price
-          : offer_price // ignore: cast_nullable_to_non_nullable
-              as String,
       status: null == status
           ? _value.status
           : status // ignore: cast_nullable_to_non_nullable
+              as bool,
+      message: null == message
+          ? _value.message
+          : message // ignore: cast_nullable_to_non_nullable
               as String,
-      firebase_id: null == firebase_id
-          ? _value.firebase_id
-          : firebase_id // ignore: cast_nullable_to_non_nullable
-              as String,
-      product_id: null == product_id
-          ? _value.product_id
-          : product_id // ignore: cast_nullable_to_non_nullable
-              as int,
+      result: freezed == result
+          ? _value._result
+          : result // ignore: cast_nullable_to_non_nullable
+              as List<OfferingData>?,
     ));
   }
 }
@@ -152,29 +120,31 @@ class __$$OfferingModelsImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$OfferingModelsImpl implements _OfferingModels {
   _$OfferingModelsImpl(
-      {required this.id,
-      required this.offer_price,
-      required this.status,
-      required this.firebase_id,
-      required this.product_id});
+      {required this.status,
+      required this.message,
+      required final List<OfferingData>? result})
+      : _result = result;
 
   factory _$OfferingModelsImpl.fromJson(Map<String, dynamic> json) =>
       _$$OfferingModelsImplFromJson(json);
 
   @override
-  final int id;
+  final bool status;
   @override
-  final String offer_price;
+  final String message;
+  final List<OfferingData>? _result;
   @override
-  final String status;
-  @override
-  final String firebase_id;
-  @override
-  final int product_id;
+  List<OfferingData>? get result {
+    final value = _result;
+    if (value == null) return null;
+    if (_result is EqualUnmodifiableListView) return _result;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(value);
+  }
 
   @override
   String toString() {
-    return 'OfferingModels(id: $id, offer_price: $offer_price, status: $status, firebase_id: $firebase_id, product_id: $product_id)';
+    return 'OfferingModels(status: $status, message: $message, result: $result)';
   }
 
   @override
@@ -182,20 +152,15 @@ class _$OfferingModelsImpl implements _OfferingModels {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$OfferingModelsImpl &&
-            (identical(other.id, id) || other.id == id) &&
-            (identical(other.offer_price, offer_price) ||
-                other.offer_price == offer_price) &&
             (identical(other.status, status) || other.status == status) &&
-            (identical(other.firebase_id, firebase_id) ||
-                other.firebase_id == firebase_id) &&
-            (identical(other.product_id, product_id) ||
-                other.product_id == product_id));
+            (identical(other.message, message) || other.message == message) &&
+            const DeepCollectionEquality().equals(other._result, _result));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, id, offer_price, status, firebase_id, product_id);
+  int get hashCode => Object.hash(runtimeType, status, message,
+      const DeepCollectionEquality().hash(_result));
 
   @JsonKey(ignore: true)
   @override
@@ -214,27 +179,285 @@ class _$OfferingModelsImpl implements _OfferingModels {
 
 abstract class _OfferingModels implements OfferingModels {
   factory _OfferingModels(
-      {required final int id,
-      required final String offer_price,
-      required final String status,
-      required final String firebase_id,
-      required final int product_id}) = _$OfferingModelsImpl;
+      {required final bool status,
+      required final String message,
+      required final List<OfferingData>? result}) = _$OfferingModelsImpl;
 
   factory _OfferingModels.fromJson(Map<String, dynamic> json) =
       _$OfferingModelsImpl.fromJson;
 
   @override
-  int get id;
+  bool get status;
   @override
-  String get offer_price;
+  String get message;
   @override
-  String get status;
-  @override
-  String get firebase_id;
-  @override
-  int get product_id;
+  List<OfferingData>? get result;
   @override
   @JsonKey(ignore: true)
   _$$OfferingModelsImplCopyWith<_$OfferingModelsImpl> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+OfferingData _$OfferingDataFromJson(Map<String, dynamic> json) {
+  return _OfferingData.fromJson(json);
+}
+
+/// @nodoc
+mixin _$OfferingData {
+  String get id => throw _privateConstructorUsedError;
+  String get chat_id => throw _privateConstructorUsedError;
+  int get value => throw _privateConstructorUsedError;
+  String get buyer_id => throw _privateConstructorUsedError;
+  int get status => throw _privateConstructorUsedError;
+  String get product_id => throw _privateConstructorUsedError;
+  String get created_at => throw _privateConstructorUsedError;
+
+  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
+  @JsonKey(ignore: true)
+  $OfferingDataCopyWith<OfferingData> get copyWith =>
+      throw _privateConstructorUsedError;
+}
+
+/// @nodoc
+abstract class $OfferingDataCopyWith<$Res> {
+  factory $OfferingDataCopyWith(
+          OfferingData value, $Res Function(OfferingData) then) =
+      _$OfferingDataCopyWithImpl<$Res, OfferingData>;
+  @useResult
+  $Res call(
+      {String id,
+      String chat_id,
+      int value,
+      String buyer_id,
+      int status,
+      String product_id,
+      String created_at});
+}
+
+/// @nodoc
+class _$OfferingDataCopyWithImpl<$Res, $Val extends OfferingData>
+    implements $OfferingDataCopyWith<$Res> {
+  _$OfferingDataCopyWithImpl(this._value, this._then);
+
+  // ignore: unused_field
+  final $Val _value;
+  // ignore: unused_field
+  final $Res Function($Val) _then;
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? chat_id = null,
+    Object? value = null,
+    Object? buyer_id = null,
+    Object? status = null,
+    Object? product_id = null,
+    Object? created_at = null,
+  }) {
+    return _then(_value.copyWith(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      chat_id: null == chat_id
+          ? _value.chat_id
+          : chat_id // ignore: cast_nullable_to_non_nullable
+              as String,
+      value: null == value
+          ? _value.value
+          : value // ignore: cast_nullable_to_non_nullable
+              as int,
+      buyer_id: null == buyer_id
+          ? _value.buyer_id
+          : buyer_id // ignore: cast_nullable_to_non_nullable
+              as String,
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as int,
+      product_id: null == product_id
+          ? _value.product_id
+          : product_id // ignore: cast_nullable_to_non_nullable
+              as String,
+      created_at: null == created_at
+          ? _value.created_at
+          : created_at // ignore: cast_nullable_to_non_nullable
+              as String,
+    ) as $Val);
+  }
+}
+
+/// @nodoc
+abstract class _$$OfferingDataImplCopyWith<$Res>
+    implements $OfferingDataCopyWith<$Res> {
+  factory _$$OfferingDataImplCopyWith(
+          _$OfferingDataImpl value, $Res Function(_$OfferingDataImpl) then) =
+      __$$OfferingDataImplCopyWithImpl<$Res>;
+  @override
+  @useResult
+  $Res call(
+      {String id,
+      String chat_id,
+      int value,
+      String buyer_id,
+      int status,
+      String product_id,
+      String created_at});
+}
+
+/// @nodoc
+class __$$OfferingDataImplCopyWithImpl<$Res>
+    extends _$OfferingDataCopyWithImpl<$Res, _$OfferingDataImpl>
+    implements _$$OfferingDataImplCopyWith<$Res> {
+  __$$OfferingDataImplCopyWithImpl(
+      _$OfferingDataImpl _value, $Res Function(_$OfferingDataImpl) _then)
+      : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? id = null,
+    Object? chat_id = null,
+    Object? value = null,
+    Object? buyer_id = null,
+    Object? status = null,
+    Object? product_id = null,
+    Object? created_at = null,
+  }) {
+    return _then(_$OfferingDataImpl(
+      id: null == id
+          ? _value.id
+          : id // ignore: cast_nullable_to_non_nullable
+              as String,
+      chat_id: null == chat_id
+          ? _value.chat_id
+          : chat_id // ignore: cast_nullable_to_non_nullable
+              as String,
+      value: null == value
+          ? _value.value
+          : value // ignore: cast_nullable_to_non_nullable
+              as int,
+      buyer_id: null == buyer_id
+          ? _value.buyer_id
+          : buyer_id // ignore: cast_nullable_to_non_nullable
+              as String,
+      status: null == status
+          ? _value.status
+          : status // ignore: cast_nullable_to_non_nullable
+              as int,
+      product_id: null == product_id
+          ? _value.product_id
+          : product_id // ignore: cast_nullable_to_non_nullable
+              as String,
+      created_at: null == created_at
+          ? _value.created_at
+          : created_at // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
+  }
+}
+
+/// @nodoc
+@JsonSerializable()
+class _$OfferingDataImpl implements _OfferingData {
+  _$OfferingDataImpl(
+      {required this.id,
+      required this.chat_id,
+      required this.value,
+      required this.buyer_id,
+      required this.status,
+      required this.product_id,
+      required this.created_at});
+
+  factory _$OfferingDataImpl.fromJson(Map<String, dynamic> json) =>
+      _$$OfferingDataImplFromJson(json);
+
+  @override
+  final String id;
+  @override
+  final String chat_id;
+  @override
+  final int value;
+  @override
+  final String buyer_id;
+  @override
+  final int status;
+  @override
+  final String product_id;
+  @override
+  final String created_at;
+
+  @override
+  String toString() {
+    return 'OfferingData(id: $id, chat_id: $chat_id, value: $value, buyer_id: $buyer_id, status: $status, product_id: $product_id, created_at: $created_at)';
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is _$OfferingDataImpl &&
+            (identical(other.id, id) || other.id == id) &&
+            (identical(other.chat_id, chat_id) || other.chat_id == chat_id) &&
+            (identical(other.value, value) || other.value == value) &&
+            (identical(other.buyer_id, buyer_id) ||
+                other.buyer_id == buyer_id) &&
+            (identical(other.status, status) || other.status == status) &&
+            (identical(other.product_id, product_id) ||
+                other.product_id == product_id) &&
+            (identical(other.created_at, created_at) ||
+                other.created_at == created_at));
+  }
+
+  @JsonKey(ignore: true)
+  @override
+  int get hashCode => Object.hash(runtimeType, id, chat_id, value, buyer_id,
+      status, product_id, created_at);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$OfferingDataImplCopyWith<_$OfferingDataImpl> get copyWith =>
+      __$$OfferingDataImplCopyWithImpl<_$OfferingDataImpl>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$$OfferingDataImplToJson(
+      this,
+    );
+  }
+}
+
+abstract class _OfferingData implements OfferingData {
+  factory _OfferingData(
+      {required final String id,
+      required final String chat_id,
+      required final int value,
+      required final String buyer_id,
+      required final int status,
+      required final String product_id,
+      required final String created_at}) = _$OfferingDataImpl;
+
+  factory _OfferingData.fromJson(Map<String, dynamic> json) =
+      _$OfferingDataImpl.fromJson;
+
+  @override
+  String get id;
+  @override
+  String get chat_id;
+  @override
+  int get value;
+  @override
+  String get buyer_id;
+  @override
+  int get status;
+  @override
+  String get product_id;
+  @override
+  String get created_at;
+  @override
+  @JsonKey(ignore: true)
+  _$$OfferingDataImplCopyWith<_$OfferingDataImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

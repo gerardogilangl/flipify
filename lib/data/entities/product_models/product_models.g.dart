@@ -17,16 +17,22 @@ class ProductModelsImplAdapter extends TypeAdapter<_$ProductModelsImpl> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return _$ProductModelsImpl(
-      products: (fields[0] as List).cast<ProductData>(),
+      status: fields[0] as bool,
+      message: fields[1] as String,
+      result: (fields[2] as List).cast<ProductData>(),
     );
   }
 
   @override
   void write(BinaryWriter writer, _$ProductModelsImpl obj) {
     writer
-      ..writeByte(1)
+      ..writeByte(3)
       ..writeByte(0)
-      ..write(obj.products);
+      ..write(obj.status)
+      ..writeByte(1)
+      ..write(obj.message)
+      ..writeByte(2)
+      ..write(obj.result);
   }
 
   @override
@@ -51,32 +57,39 @@ class ProductDataImplAdapter extends TypeAdapter<_$ProductDataImpl> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return _$ProductDataImpl(
-      id: fields[0] as int,
-      categoryId: fields[1] as int?,
+      id: fields[0] as String,
+      categoryId: fields[1] as String,
       title: fields[2] as String,
       description: fields[3] as String,
       price: fields[4] as String,
-      dimensionWidth: fields[5] as num,
-      dimensionHeight: fields[6] as num,
-      dimensionLength: fields[7] as num,
-      dimensionWeight: fields[8] as num,
-      brand: fields[9] as String,
-      material: fields[10] as String,
-      stock: fields[11] as int,
-      sku: fields[12] as String,
-      tags: (fields[13] as List).cast<String>(),
-      condition: fields[14] as String,
-      seller: fields[15] as ProductSeller,
-      createdAt: fields[16] as String,
-      images: (fields[17] as List).cast<ProductImage>(),
-      priceDeal: fields[18] as String?,
+      width: fields[5] as String?,
+      height: fields[6] as String?,
+      length: fields[7] as String?,
+      weight: fields[8] as String?,
+      brandId: fields[9] as String?,
+      materialId: fields[10] as String?,
+      sku: fields[12] as int?,
+      createdAt: fields[13] as String?,
+      deletedAt: fields[14] as String?,
+      updatedAt: fields[15] as String?,
+      conditionId: fields[16] as String,
+      image: (fields[17] as List).cast<String?>(),
+      userId: fields[18] as String,
+      categoryName: fields[19] as String?,
+      conditionName: fields[20] as String?,
+      conditionCode: fields[21] as String?,
+      sellerFirstName: fields[22] as String?,
+      sellerLastName: fields[23] as String?,
+      sellerJoindate: fields[24] as String?,
+      brandName: fields[25] as String?,
+      materialName: fields[26] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, _$ProductDataImpl obj) {
     writer
-      ..writeByte(19)
+      ..writeByte(26)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -88,33 +101,47 @@ class ProductDataImplAdapter extends TypeAdapter<_$ProductDataImpl> {
       ..writeByte(4)
       ..write(obj.price)
       ..writeByte(5)
-      ..write(obj.dimensionWidth)
+      ..write(obj.width)
       ..writeByte(6)
-      ..write(obj.dimensionHeight)
+      ..write(obj.height)
       ..writeByte(7)
-      ..write(obj.dimensionLength)
+      ..write(obj.length)
       ..writeByte(8)
-      ..write(obj.dimensionWeight)
+      ..write(obj.weight)
       ..writeByte(9)
-      ..write(obj.brand)
+      ..write(obj.brandId)
       ..writeByte(10)
-      ..write(obj.material)
-      ..writeByte(11)
-      ..write(obj.stock)
+      ..write(obj.materialId)
       ..writeByte(12)
       ..write(obj.sku)
-      ..writeByte(14)
-      ..write(obj.condition)
-      ..writeByte(15)
-      ..write(obj.seller)
-      ..writeByte(16)
-      ..write(obj.createdAt)
-      ..writeByte(18)
-      ..write(obj.priceDeal)
       ..writeByte(13)
-      ..write(obj.tags)
+      ..write(obj.createdAt)
+      ..writeByte(14)
+      ..write(obj.deletedAt)
+      ..writeByte(15)
+      ..write(obj.updatedAt)
+      ..writeByte(16)
+      ..write(obj.conditionId)
+      ..writeByte(18)
+      ..write(obj.userId)
+      ..writeByte(19)
+      ..write(obj.categoryName)
+      ..writeByte(20)
+      ..write(obj.conditionName)
+      ..writeByte(21)
+      ..write(obj.conditionCode)
+      ..writeByte(22)
+      ..write(obj.sellerFirstName)
+      ..writeByte(23)
+      ..write(obj.sellerLastName)
+      ..writeByte(24)
+      ..write(obj.sellerJoindate)
+      ..writeByte(25)
+      ..write(obj.brandName)
+      ..writeByte(26)
+      ..write(obj.materialName)
       ..writeByte(17)
-      ..write(obj.images);
+      ..write(obj.image);
   }
 
   @override
@@ -128,128 +155,54 @@ class ProductDataImplAdapter extends TypeAdapter<_$ProductDataImpl> {
           typeId == other.typeId;
 }
 
-class ProductImageImplAdapter extends TypeAdapter<_$ProductImageImpl> {
-  @override
-  final int typeId = 3;
-
-  @override
-  _$ProductImageImpl read(BinaryReader reader) {
-    final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
-    return _$ProductImageImpl(
-      id: fields[0] as int,
-      image: fields[2] as String,
-    );
-  }
-
-  @override
-  void write(BinaryWriter writer, _$ProductImageImpl obj) {
-    writer
-      ..writeByte(2)
-      ..writeByte(0)
-      ..write(obj.id)
-      ..writeByte(2)
-      ..write(obj.image);
-  }
-
-  @override
-  int get hashCode => typeId.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ProductImageImplAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
-}
-
-class ProductSellerImplAdapter extends TypeAdapter<_$ProductSellerImpl> {
-  @override
-  final int typeId = 4;
-
-  @override
-  _$ProductSellerImpl read(BinaryReader reader) {
-    final numOfFields = reader.readByte();
-    final fields = <int, dynamic>{
-      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
-    };
-    return _$ProductSellerImpl(
-      sellerPid: fields[0] as String,
-      firstName: fields[1] as String,
-      lastName: fields[2] as String,
-      joinedDate: fields[3] as String,
-      location: fields[4] as String?,
-    );
-  }
-
-  @override
-  void write(BinaryWriter writer, _$ProductSellerImpl obj) {
-    writer
-      ..writeByte(5)
-      ..writeByte(0)
-      ..write(obj.sellerPid)
-      ..writeByte(1)
-      ..write(obj.firstName)
-      ..writeByte(2)
-      ..write(obj.lastName)
-      ..writeByte(3)
-      ..write(obj.joinedDate)
-      ..writeByte(4)
-      ..write(obj.location);
-  }
-
-  @override
-  int get hashCode => typeId.hashCode;
-
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      other is ProductSellerImplAdapter &&
-          runtimeType == other.runtimeType &&
-          typeId == other.typeId;
-}
-
 // **************************************************************************
 // JsonSerializableGenerator
 // **************************************************************************
 
 _$ProductModelsImpl _$$ProductModelsImplFromJson(Map<String, dynamic> json) =>
     _$ProductModelsImpl(
-      products: (json['products'] as List<dynamic>)
+      status: json['status'] as bool,
+      message: json['message'] as String,
+      result: (json['result'] as List<dynamic>)
           .map((e) => ProductData.fromJson(e as Map<String, dynamic>))
           .toList(),
     );
 
 Map<String, dynamic> _$$ProductModelsImplToJson(_$ProductModelsImpl instance) =>
     <String, dynamic>{
-      'products': instance.products,
+      'status': instance.status,
+      'message': instance.message,
+      'result': instance.result,
     };
 
 _$ProductDataImpl _$$ProductDataImplFromJson(Map<String, dynamic> json) =>
     _$ProductDataImpl(
-      id: (json['id'] as num).toInt(),
-      categoryId: (json['category_id'] as num?)?.toInt(),
+      id: json['id'] as String,
+      categoryId: json['category_id'] as String,
       title: json['title'] as String,
       description: json['description'] as String,
       price: json['price'] as String,
-      dimensionWidth: json['dimension_width'] as num,
-      dimensionHeight: json['dimension_height'] as num,
-      dimensionLength: json['dimension_length'] as num,
-      dimensionWeight: json['dimension_weight'] as num,
-      brand: json['brand'] as String,
-      material: json['material'] as String,
-      stock: (json['stock'] as num).toInt(),
-      sku: json['sku'] as String,
-      tags: (json['tags'] as List<dynamic>).map((e) => e as String).toList(),
-      condition: json['condition'] as String,
-      seller: ProductSeller.fromJson(json['seller'] as Map<String, dynamic>),
-      createdAt: json['created_at'] as String,
-      images: (json['images'] as List<dynamic>)
-          .map((e) => ProductImage.fromJson(e as Map<String, dynamic>))
-          .toList(),
-      priceDeal: json['price_deal'] as String?,
+      width: json['width'] as String?,
+      height: json['height'] as String?,
+      length: json['length'] as String?,
+      weight: json['weight'] as String?,
+      brandId: json['brand_id'] as String?,
+      materialId: json['material_id'] as String?,
+      sku: (json['sku'] as num?)?.toInt(),
+      createdAt: json['created_at'] as String?,
+      deletedAt: json['deleted_at'] as String?,
+      updatedAt: json['updated_at'] as String?,
+      conditionId: json['condition_id'] as String,
+      image: (json['image'] as List<dynamic>).map((e) => e as String?).toList(),
+      userId: json['user_id'] as String,
+      categoryName: json['category_name'] as String?,
+      conditionName: json['condition_name'] as String?,
+      conditionCode: json['condition_code'] as String?,
+      sellerFirstName: json['seller_firstname'] as String?,
+      sellerLastName: json['seller_lastname'] as String?,
+      sellerJoindate: json['seller_joindate'] as String?,
+      brandName: json['brand_name'] as String?,
+      materialName: json['material_name'] as String?,
     );
 
 Map<String, dynamic> _$$ProductDataImplToJson(_$ProductDataImpl instance) =>
@@ -259,48 +212,25 @@ Map<String, dynamic> _$$ProductDataImplToJson(_$ProductDataImpl instance) =>
       'title': instance.title,
       'description': instance.description,
       'price': instance.price,
-      'dimension_width': instance.dimensionWidth,
-      'dimension_height': instance.dimensionHeight,
-      'dimension_length': instance.dimensionLength,
-      'dimension_weight': instance.dimensionWeight,
-      'brand': instance.brand,
-      'material': instance.material,
-      'stock': instance.stock,
+      'width': instance.width,
+      'height': instance.height,
+      'length': instance.length,
+      'weight': instance.weight,
+      'brand_id': instance.brandId,
+      'material_id': instance.materialId,
       'sku': instance.sku,
-      'tags': instance.tags,
-      'condition': instance.condition,
-      'seller': instance.seller,
       'created_at': instance.createdAt,
-      'images': instance.images,
-      'price_deal': instance.priceDeal,
-    };
-
-_$ProductImageImpl _$$ProductImageImplFromJson(Map<String, dynamic> json) =>
-    _$ProductImageImpl(
-      id: (json['id'] as num).toInt(),
-      image: json['image'] as String,
-    );
-
-Map<String, dynamic> _$$ProductImageImplToJson(_$ProductImageImpl instance) =>
-    <String, dynamic>{
-      'id': instance.id,
+      'deleted_at': instance.deletedAt,
+      'updated_at': instance.updatedAt,
+      'condition_id': instance.conditionId,
       'image': instance.image,
-    };
-
-_$ProductSellerImpl _$$ProductSellerImplFromJson(Map<String, dynamic> json) =>
-    _$ProductSellerImpl(
-      sellerPid: json['pid'] as String,
-      firstName: json['first_name'] as String,
-      lastName: json['last_name'] as String,
-      joinedDate: json['joined_date'] as String,
-      location: json['location'] as String?,
-    );
-
-Map<String, dynamic> _$$ProductSellerImplToJson(_$ProductSellerImpl instance) =>
-    <String, dynamic>{
-      'pid': instance.sellerPid,
-      'first_name': instance.firstName,
-      'last_name': instance.lastName,
-      'joined_date': instance.joinedDate,
-      'location': instance.location,
+      'user_id': instance.userId,
+      'category_name': instance.categoryName,
+      'condition_name': instance.conditionName,
+      'condition_code': instance.conditionCode,
+      'seller_firstname': instance.sellerFirstName,
+      'seller_lastname': instance.sellerLastName,
+      'seller_joindate': instance.sellerJoindate,
+      'brand_name': instance.brandName,
+      'material_name': instance.materialName,
     };

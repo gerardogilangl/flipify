@@ -90,7 +90,7 @@ class ChatCardWidget extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            chat['firstId'] == login.pid
+                            chat['firstId'] == login.user.id
                                 ? chat['secondUsername']
                                 : chat['firstUsername'],
                             style: MainFonts.mainFonts.copyWith(
@@ -132,6 +132,7 @@ class ChatCardWidget extends StatelessWidget {
                     ],
                   ),
                   Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       Text(
                         DateFormat('HH:mm').format(
@@ -141,6 +142,17 @@ class ChatCardWidget extends StatelessWidget {
                           fontSize: 14,
                         ),
                       ),
+                      if (login.user.id == chat['secondId'] &&
+                          chat['isRead'] == 0)
+                        Container(
+                          width: 15,
+                          height: 15,
+                          margin: const EdgeInsets.only(top: 10),
+                          decoration: const BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: MainColors.green400,
+                          ),
+                        ),
                       Container(
                         margin: const EdgeInsets.only(top: 8),
                         child: Image.network(

@@ -67,8 +67,10 @@ class _ProfilePageState extends State<ProfilePage> {
                     IndexedStack(
                       index: currentIndex,
                       children: [
-                        ProfileListingTab(),
-                        ProfileTransactionTab(),
+                        ProfileListingTab(
+                          products: state.products,
+                        ),
+                        const ProfileTransactionTab(),
                       ],
                     ),
                   ],

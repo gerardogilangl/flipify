@@ -31,7 +31,7 @@ class ProductInformationSection extends StatelessWidget {
               ),
             ),
             child: Text(
-              product.condition,
+              product.conditionName ?? '',
               style: MainFonts.mainFonts.copyWith(
                 fontSize: 12,
                 color: MainColors.green700,
@@ -82,7 +82,7 @@ class ProductInformationSection extends StatelessWidget {
               children: <TextSpan>[
                 TextSpan(
                   text: DateFormat('dd MMMM yyyy')
-                      .format(DateTime.parse(product.createdAt)),
+                      .format(DateTime.parse(product.createdAt ?? '')),
                   style: MainFonts.mainFonts.copyWith(
                     fontSize: 14,
                     color: Colors.black,
