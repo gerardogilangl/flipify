@@ -2,14 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
+import 'package:secondhand_ecommerce/data/entities/product_detail_models/product_detail_models.dart';
 import 'package:secondhand_ecommerce/data/entities/product_dummies/product_dummies.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/radio_button_widget.dart';
 import 'package:secondhand_ecommerce/presentation/shop/widgets/product_condition_indicator.dart';
 
 class CheckoutBottomSheet {
   static void showCheckoutBottomSheet(
-    BuildContext context,
-  ) {
+    BuildContext context, {
+    required ProductDetailModels? productDetail,
+  }) {
     List<String> listProduct = [
       'assets/shop/nb.jpg',
       'assets/shop/product-1.png',
@@ -79,9 +82,15 @@ class CheckoutBottomSheet {
                     const SizedBox(
                       height: 16,
                     ),
-                    ProductConditionIndicator(),
+                    // ProductConditionIndicator(
+                    //   productData: productDetail,
+                    // ),
                     Text(
-                      'Rp 5.000.000',
+                      CurrencyFormatter.formatCurrency.format(
+                          productDetail!.result.offeringValue ??
+                              int.parse(productDetail!.result.product.price
+                                  .split('.')
+                                  .first)),
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 22,
                         fontWeight: FontWeight.w700,
@@ -89,7 +98,7 @@ class CheckoutBottomSheet {
                       ),
                     ),
                     Text(
-                      'Product name',
+                      productDetail!.result.product.title,
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 20,
                         color: Colors.black,
@@ -159,9 +168,13 @@ class CheckoutBottomSheet {
                     ElevatedButton(
                       onPressed: () {
                         if (selectedMethod == 'mu') {
-                          context.push('/checkout');
+                          context.push('/checkout', extra: {
+                            'productDetail': [productDetail.result],
+                          });
                         } else {
-                          context.push('/delivery-address');
+                          context.push('/delivery-address', extra: {
+                            'productDetail': productDetail,
+                          });
                         }
                       },
                       style: ElevatedButton.styleFrom(

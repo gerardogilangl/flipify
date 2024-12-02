@@ -77,7 +77,6 @@ class _AddProductPageState extends State<AddProductPage> {
       create: (context) => addProductBloc..add(FetchAddProductResource()),
       child: BlocConsumer<AddProductBloc, AddProductState>(
         listener: (context, state) {
-          print(state);
           if (state is OpenGalleryFailure) {
             FailureSnackbar.showFailureSnackbar(context, title: state.message);
           }

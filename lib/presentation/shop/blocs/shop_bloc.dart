@@ -79,7 +79,7 @@ class ShopBloc extends Bloc<ShopEvent, ShopState> {
   }
 
   void mapAddWishlistToState(AddWishlist event, emit) async {
-    // emit(AddWishlistLoading());
+    emit(AddWishlistLoading());
     try {
       final response =
           await productRemoteDatasource.wishlistNew(productId: event.id);

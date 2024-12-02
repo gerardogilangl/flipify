@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:secondhand_ecommerce/data/entities/chat_dummies/chat_dummies.dart';
+
+import 'package:secondhand_ecommerce/data/entities/delivery_address_models/delivery_address_models.dart';
 import 'package:secondhand_ecommerce/data/entities/order_dummies/order_dummies.dart';
 import 'package:secondhand_ecommerce/data/entities/product_detail_models/product_detail_models.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
@@ -135,7 +136,13 @@ final GoRouter router = GoRouter(
         GoRoute(
           path: 'delivery-address',
           builder: (BuildContext context, GoRouterState state) {
-            return const DeliveryAddressPage();
+            var extra = state.extra as Map<String, dynamic>?;
+            var productDetail = extra != null
+                ? extra['productDetail'] as ProductDetailModels?
+                : null;
+            return DeliveryAddressPage(
+              productDetail: productDetail,
+            );
           },
         ),
         GoRoute(
@@ -171,7 +178,14 @@ final GoRouter router = GoRouter(
         GoRoute(
           path: 'checkout',
           builder: (BuildContext context, GoRouterState state) {
-            return const CheckoutPage();
+            var extra = state.extra as Map<String, dynamic>;
+            var productDetail =
+                extra['productDetail'] as List<ProductDetailResult>?;
+            var addressData = extra['addressData'] as DeliveryAddressData?;
+            return CheckoutPage(
+              productDetail: productDetail,
+              deliveryAddressData: addressData,
+            );
           },
         ),
         GoRoute(
@@ -183,7 +197,11 @@ final GoRouter router = GoRouter(
         GoRoute(
           path: 'how-to-pay',
           builder: (BuildContext context, GoRouterState state) {
-            return const HowToPayPage();
+            var extra = state.extra as Map<String, dynamic>;
+            var orderId = extra['orderId'] as String;
+            return HowToPayPage(
+              orderId: orderId,
+            );
           },
         ),
         GoRoute(

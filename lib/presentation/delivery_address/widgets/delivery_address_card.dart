@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/data/entities/delivery_address_dummies/delivery_address_dummies.dart';
+import 'package:secondhand_ecommerce/data/entities/delivery_address_models/delivery_address_models.dart';
 
 class DeliveryAddressCard extends StatelessWidget {
-  final DeliveryAddressDummies data;
-  final DeliveryAddressDummies selectedAddress;
-  final Function(DeliveryAddressDummies val) onAddressSelected;
+  final DeliveryAddressData data;
+  final DeliveryAddressData? selectedAddress;
+  final Function(DeliveryAddressData val) onAddressSelected;
   const DeliveryAddressCard({
     super.key,
     required this.data,
@@ -98,7 +99,7 @@ class DeliveryAddressCard extends StatelessWidget {
                   Container(
                     margin: const EdgeInsets.symmetric(vertical: 4),
                     child: Text(
-                      data.address,
+                      data.address ?? '',
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 14,
                         fontWeight: FontWeight.w400,
@@ -109,7 +110,7 @@ class DeliveryAddressCard extends StatelessWidget {
                   Container(
                     margin: const EdgeInsets.only(top: 4),
                     child: Text(
-                      data.note,
+                      data.notes ?? '',
                       style: MainFonts.mainFonts.copyWith(
                         fontSize: 14,
                         fontWeight: FontWeight.w400,

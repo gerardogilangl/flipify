@@ -210,6 +210,8 @@ ProductDetailResult _$ProductDetailResultFromJson(Map<String, dynamic> json) {
 mixin _$ProductDetailResult {
   ProductDetailData get product => throw _privateConstructorUsedError;
   List<ProductImage> get image => throw _privateConstructorUsedError;
+  @JsonKey(name: 'offering_value')
+  int? get offeringValue => throw _privateConstructorUsedError;
 
   Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
   @JsonKey(ignore: true)
@@ -223,7 +225,10 @@ abstract class $ProductDetailResultCopyWith<$Res> {
           ProductDetailResult value, $Res Function(ProductDetailResult) then) =
       _$ProductDetailResultCopyWithImpl<$Res, ProductDetailResult>;
   @useResult
-  $Res call({ProductDetailData product, List<ProductImage> image});
+  $Res call(
+      {ProductDetailData product,
+      List<ProductImage> image,
+      @JsonKey(name: 'offering_value') int? offeringValue});
 
   $ProductDetailDataCopyWith<$Res> get product;
 }
@@ -243,6 +248,7 @@ class _$ProductDetailResultCopyWithImpl<$Res, $Val extends ProductDetailResult>
   $Res call({
     Object? product = null,
     Object? image = null,
+    Object? offeringValue = freezed,
   }) {
     return _then(_value.copyWith(
       product: null == product
@@ -253,6 +259,10 @@ class _$ProductDetailResultCopyWithImpl<$Res, $Val extends ProductDetailResult>
           ? _value.image
           : image // ignore: cast_nullable_to_non_nullable
               as List<ProductImage>,
+      offeringValue: freezed == offeringValue
+          ? _value.offeringValue
+          : offeringValue // ignore: cast_nullable_to_non_nullable
+              as int?,
     ) as $Val);
   }
 
@@ -273,7 +283,10 @@ abstract class _$$ProductDetailResultImplCopyWith<$Res>
       __$$ProductDetailResultImplCopyWithImpl<$Res>;
   @override
   @useResult
-  $Res call({ProductDetailData product, List<ProductImage> image});
+  $Res call(
+      {ProductDetailData product,
+      List<ProductImage> image,
+      @JsonKey(name: 'offering_value') int? offeringValue});
 
   @override
   $ProductDetailDataCopyWith<$Res> get product;
@@ -292,6 +305,7 @@ class __$$ProductDetailResultImplCopyWithImpl<$Res>
   $Res call({
     Object? product = null,
     Object? image = null,
+    Object? offeringValue = freezed,
   }) {
     return _then(_$ProductDetailResultImpl(
       product: null == product
@@ -302,6 +316,10 @@ class __$$ProductDetailResultImplCopyWithImpl<$Res>
           ? _value._image
           : image // ignore: cast_nullable_to_non_nullable
               as List<ProductImage>,
+      offeringValue: freezed == offeringValue
+          ? _value.offeringValue
+          : offeringValue // ignore: cast_nullable_to_non_nullable
+              as int?,
     ));
   }
 }
@@ -310,7 +328,9 @@ class __$$ProductDetailResultImplCopyWithImpl<$Res>
 @JsonSerializable()
 class _$ProductDetailResultImpl extends _ProductDetailResult {
   _$ProductDetailResultImpl(
-      {required this.product, required final List<ProductImage> image})
+      {required this.product,
+      required final List<ProductImage> image,
+      @JsonKey(name: 'offering_value') required this.offeringValue})
       : _image = image,
         super._();
 
@@ -328,8 +348,12 @@ class _$ProductDetailResultImpl extends _ProductDetailResult {
   }
 
   @override
+  @JsonKey(name: 'offering_value')
+  final int? offeringValue;
+
+  @override
   String toString() {
-    return 'ProductDetailResult(product: $product, image: $image)';
+    return 'ProductDetailResult(product: $product, image: $image, offeringValue: $offeringValue)';
   }
 
   @override
@@ -338,13 +362,15 @@ class _$ProductDetailResultImpl extends _ProductDetailResult {
         (other.runtimeType == runtimeType &&
             other is _$ProductDetailResultImpl &&
             (identical(other.product, product) || other.product == product) &&
-            const DeepCollectionEquality().equals(other._image, _image));
+            const DeepCollectionEquality().equals(other._image, _image) &&
+            (identical(other.offeringValue, offeringValue) ||
+                other.offeringValue == offeringValue));
   }
 
   @JsonKey(ignore: true)
   @override
-  int get hashCode => Object.hash(
-      runtimeType, product, const DeepCollectionEquality().hash(_image));
+  int get hashCode => Object.hash(runtimeType, product,
+      const DeepCollectionEquality().hash(_image), offeringValue);
 
   @JsonKey(ignore: true)
   @override
@@ -363,8 +389,10 @@ class _$ProductDetailResultImpl extends _ProductDetailResult {
 
 abstract class _ProductDetailResult extends ProductDetailResult {
   factory _ProductDetailResult(
-      {required final ProductDetailData product,
-      required final List<ProductImage> image}) = _$ProductDetailResultImpl;
+          {required final ProductDetailData product,
+          required final List<ProductImage> image,
+          @JsonKey(name: 'offering_value') required final int? offeringValue}) =
+      _$ProductDetailResultImpl;
   _ProductDetailResult._() : super._();
 
   factory _ProductDetailResult.fromJson(Map<String, dynamic> json) =
@@ -374,6 +402,9 @@ abstract class _ProductDetailResult extends ProductDetailResult {
   ProductDetailData get product;
   @override
   List<ProductImage> get image;
+  @override
+  @JsonKey(name: 'offering_value')
+  int? get offeringValue;
   @override
   @JsonKey(ignore: true)
   _$$ProductDetailResultImplCopyWith<_$ProductDetailResultImpl> get copyWith =>

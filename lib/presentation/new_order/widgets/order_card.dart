@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/core/utils/api_clients.dart';
+import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
 import 'package:secondhand_ecommerce/data/entities/order_dummies/order_dummies.dart';
+import 'package:secondhand_ecommerce/data/entities/order_models/order_models.dart';
 
 class OrderCard extends StatelessWidget {
-  final OrderDummies data;
+  final OrderData data;
   final Function() onTap;
   const OrderCard({
     super.key,
@@ -60,7 +63,7 @@ class OrderCard extends StatelessWidget {
                         ],
                       ),
                       Text(
-                        data.statusName,
+                        data.status,
                         style: MainFonts.mainFonts.copyWith(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
@@ -79,17 +82,26 @@ class OrderCard extends StatelessWidget {
                           children: [
                             Container(
                               margin: const EdgeInsets.only(right: 16),
-                              child: Image.asset(
-                                data.productImage,
+                              child: Image.network(
+                                '${ApiClients.mediaUrl}/${data.product_image.first}',
                                 width: 60,
                                 height: 60,
+                                errorBuilder: (context, error, stackTrace) {
+                                  return Image.asset(
+                                    'assets/shop/product-1.png',
+                                    width: 60,
+                                    height: 60,
+                                  );
+                                },
                               ),
                             ),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  data.total,
+                                  CurrencyFormatter.formatCurrency.format(
+                                      int.parse(
+                                          data.subtotal.split('.').first)),
                                   style: MainFonts.mainFonts.copyWith(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w700,
@@ -103,7 +115,7 @@ class OrderCard extends StatelessWidget {
                                   width:
                                       MediaQuery.of(context).size.width / 1.5,
                                   child: Text(
-                                    data.productName,
+                                    data.title,
                                     style: MainFonts.mainFonts.copyWith(
                                       fontSize: 14,
                                       color: Colors.black,
@@ -134,7 +146,8 @@ class OrderCard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        data.total,
+                        CurrencyFormatter.formatCurrency
+                            .format(int.parse(data.subtotal.split('.').first)),
                         style: MainFonts.mainFonts.copyWith(
                           fontSize: 14,
                           color: Colors.black,

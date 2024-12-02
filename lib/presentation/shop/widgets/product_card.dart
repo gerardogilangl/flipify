@@ -41,17 +41,22 @@ class _ProductCardState extends State<ProductCard> {
     super.initState();
     if (widget.productData != null && widget.productData!.image.isNotEmpty) {
       setState(() {
-        mediaType = widget.productData!.image.first != null
+        mediaType = widget.productData!.image.isNotEmpty &&
+                widget.productData!.image.first != null
             ? lookupMimeType(widget.productData!.image.first!) ?? ''
             : '';
+
         // if (mediaType.contains('video')) {
+        //   print('${ApiClients.mediaUrl}/${widget.productData!.image.first}');
         //   videoPlayerController = VideoPlayerController.networkUrl(
         //     Uri.parse(
-        //         '${ApiClients.mediaUrl}/${widget.productData!.images.first.image}'),
+        //         '${ApiClients.mediaUrl}/${widget.productData!.image.first}'),
         //     videoPlayerOptions: VideoPlayerOptions(),
         //   )..initialize().then((_) {
         //       setState(() {});
-        //     }).catchError((e) {});
+        //     }).catchError((e) {
+        //       print(e);
+        //     });
         //   videoPlayerController!.play();
         // }
       });
@@ -96,7 +101,8 @@ class _ProductCardState extends State<ProductCard> {
                     image: errorImage ??
                         NetworkImage(
                           widget.productData != null &&
-                                  widget.productData!.image.isNotEmpty
+                                  widget.productData!.image.isNotEmpty &&
+                                  widget.productData!.image.first != null
                               ? '${ApiClients.mediaUrl}/${widget.productData!.image.first}'
                               : 'https://images.tokopedia.net/img/cache/700/VqbcmM/2023/11/7/8effe035-c2e0-4785-8f60-60079ff785ab.jpg',
                         ),
@@ -196,8 +202,8 @@ class _ProductCardState extends State<ProductCard> {
                     widget.product != null
                         ? widget.product!.title
                         : widget.wishlistData != null &&
-                                widget.wishlistData!.productDetail != null
-                            ? widget.wishlistData!.productDetail!.title
+                                widget.wishlistData!.product.title != null
+                            ? widget.wishlistData!.product.title
                             : widget.productData != null
                                 ? widget.productData!.title
                                 : '',
@@ -213,10 +219,9 @@ class _ProductCardState extends State<ProductCard> {
                       widget.product != null
                           ? widget.product!.price
                           : widget.wishlistData != null &&
-                                  widget.wishlistData!.productDetail != null
+                                  widget.wishlistData != null
                               ? CurrencyFormatter.formatCurrency.format(
-                                  int.parse(widget
-                                      .wishlistData!.productDetail!.price
+                                  int.parse(widget.wishlistData!.product.price
                                       .toString()
                                       .split('.')
                                       .first))

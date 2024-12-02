@@ -129,10 +129,14 @@ class _ReceiveOfferBottomSheetState extends State<ReceiveOfferBottomSheet> {
                       ),
                       Text(
                         widget.productDetail != null
-                            ? CurrencyFormatter.formatCurrency.format(int.parse(
-                                widget.productDetail!.result.product.price
-                                    .split('.')
-                                    .first))
+                            ? widget.productDetail!.result.offeringValue != null
+                                ? CurrencyFormatter.formatCurrency.format(
+                                    widget.productDetail!.result.offeringValue!)
+                                : CurrencyFormatter.formatCurrency.format(
+                                    int.parse(widget
+                                        .productDetail!.result.product.price
+                                        .split('.')
+                                        .first))
                             : 'N/A',
                         style: MainFonts.mainFonts.copyWith(
                           fontSize: 16,
@@ -251,7 +255,16 @@ class _ReceiveOfferBottomSheetState extends State<ReceiveOfferBottomSheet> {
                                           onConfirm: () {
                                     widget.onResponseOffer('2');
                                     context.pop();
-                                  });
+                                  },
+                                          currentPrice: int.parse(widget
+                                              .productDetail!
+                                              .result
+                                              .product
+                                              .price
+                                              .split('.')
+                                              .first),
+                                          buyerOfferPrice: widget
+                                              .offering!.result!.first.value);
                                 }
                               : null,
                           style: ElevatedButton.styleFrom(

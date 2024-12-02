@@ -95,12 +95,11 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
             secondName: widget.secondUsername,
             isSeller: productDetail != null &&
                 login != null &&
-                productDetail!.result.product.userId != login!.user.id,
+                productDetail!.result.product.userId == login!.user.id,
             productDetail: productDetail,
           ),
           body: BlocConsumer<ChatDetailBloc, ChatDetailState>(
             listener: (context, state) {
-              print(state);
               if (state is FetchChatDetailResourcesSuccess) {
                 setState(() {
                   login = state.login;
@@ -234,7 +233,6 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
             },
           ),
           bottomNavigationBar: productDetail != null &&
-                  login != null &&
                   productDetail!.result.product.userId != login!.user.id
               ? Padding(
                   padding: MediaQuery.of(context).viewInsets,
@@ -285,36 +283,38 @@ class _ChatDetailPageState extends State<ChatDetailPage> {
                     },
                   ),
                 )
-              : ReceiveOfferBottomSheet(
-                  index: bottomIndex,
-                  onTabChanged: (val) {
-                    setState(() {
-                      bottomIndex = val;
-                    });
-                  },
-                  productDetail: widget.productData,
-                  messageController: messageController,
-                  onSendMessageTap: () {
-                    chatDetailBloc!.add(
-                      SendChatMessage(
-                          chatId: widget.chatId,
-                          secondId: widget.secondId,
-                          message: messageController.text,
-                          productId:
-                              widget.productData!.result.product.id.toString(),
-                          secondUsername: widget.secondUsername,
-                          isCreateOffer: false),
-                    );
-                  },
-                  focusNode: chatFocusNode,
-                  offering: offering,
-                  onResponseOffer: (String val) {
-                    chatDetailBloc!.add(ResponseOffer(
-                      action: val,
-                      id: offering!.result!.first.id,
-                    ));
-                  },
-                ),
+              : productDetail != null
+                  ? ReceiveOfferBottomSheet(
+                      index: bottomIndex,
+                      onTabChanged: (val) {
+                        setState(() {
+                          bottomIndex = val;
+                        });
+                      },
+                      productDetail: productDetail,
+                      messageController: messageController,
+                      onSendMessageTap: () {
+                        chatDetailBloc!.add(
+                          SendChatMessage(
+                              chatId: widget.chatId,
+                              secondId: widget.secondId,
+                              message: messageController.text,
+                              productId: widget.productData!.result.product.id
+                                  .toString(),
+                              secondUsername: widget.secondUsername,
+                              isCreateOffer: false),
+                        );
+                      },
+                      focusNode: chatFocusNode,
+                      offering: offering,
+                      onResponseOffer: (String val) {
+                        chatDetailBloc!.add(ResponseOffer(
+                          action: val,
+                          id: offering!.result!.first.id,
+                        ));
+                      },
+                    )
+                  : const SizedBox(),
         ),
       ),
     );

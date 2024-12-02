@@ -50,8 +50,8 @@ class _OrderDetailPageState extends State<OrderDetailPage> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            OrderDetailProductSection(),
-            OrderDetailPaymentSection(),
+            // OrderDetailProductSection(),
+            // OrderDetailPaymentSection(),
             Container(
               margin: const EdgeInsets.only(bottom: 16),
               padding: const EdgeInsets.all(16),

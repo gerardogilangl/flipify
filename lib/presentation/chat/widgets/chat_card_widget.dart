@@ -26,6 +26,9 @@ class ChatCardWidget extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: Container(
+        color: login.user.id == chat['secondId'] && chat['isRead'] == 0
+            ? Colors.green[100]
+            : Colors.white,
         margin: const EdgeInsets.only(top: 12),
         child: Column(
           children: [
@@ -142,17 +145,17 @@ class ChatCardWidget extends StatelessWidget {
                           fontSize: 14,
                         ),
                       ),
-                      if (login.user.id == chat['secondId'] &&
-                          chat['isRead'] == 0)
-                        Container(
-                          width: 15,
-                          height: 15,
-                          margin: const EdgeInsets.only(top: 10),
-                          decoration: const BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: MainColors.green400,
-                          ),
-                        ),
+                      // if (login.user.id == chat['secondId'] &&
+                      //     chat['isRead'] == 0)
+                      //   Container(
+                      //     width: 15,
+                      //     height: 15,
+                      //     margin: const EdgeInsets.only(top: 10),
+                      //     decoration: const BoxDecoration(
+                      //       shape: BoxShape.circle,
+                      //       color: MainColors.green400,
+                      //     ),
+                      //   ),
                       Container(
                         margin: const EdgeInsets.only(top: 8),
                         child: Image.network(

@@ -126,9 +126,7 @@ class _ShopPageState extends State<ShopPage> {
                             clipBehavior: Clip.antiAliasWithSaveLayer,
                             spacing: 16,
                             runSpacing: 16,
-                            children: state.products.result.reversed
-                                .toList()
-                                .map((e) {
+                            children: state.products.result.toList().map((e) {
                               return ProductCard(
                                 productData: e,
                                 onWishlistTap:

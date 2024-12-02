@@ -31,6 +31,7 @@ _$ProductDetailResultImpl _$$ProductDetailResultImplFromJson(
       image: (json['image'] as List<dynamic>)
           .map((e) => ProductImage.fromJson(e as Map<String, dynamic>))
           .toList(),
+      offeringValue: (json['offering_value'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$$ProductDetailResultImplToJson(
@@ -38,6 +39,7 @@ Map<String, dynamic> _$$ProductDetailResultImplToJson(
     <String, dynamic>{
       'product': instance.product,
       'image': instance.image,
+      'offering_value': instance.offeringValue,
     };
 
 _$ProductImageImpl _$$ProductImageImplFromJson(Map<String, dynamic> json) =>

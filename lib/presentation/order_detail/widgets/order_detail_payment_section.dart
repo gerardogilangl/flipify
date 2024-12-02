@@ -1,9 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
+import 'package:secondhand_ecommerce/data/entities/order_detail_models/order_detail_models.dart';
+import 'package:secondhand_ecommerce/data/entities/payment_dummies/payment_dummies.dart';
 
 class OrderDetailPaymentSection extends StatelessWidget {
-  const OrderDetailPaymentSection({super.key});
+  final OrderDetailModels orderDetail;
+  const OrderDetailPaymentSection({
+    super.key,
+    required this.orderDetail,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +29,10 @@ class OrderDetailPaymentSection extends StatelessWidget {
                 height: 20,
               ),
               Text(
-                'BCA Virtual Account',
+                PaymentDummies.paymentList()
+                    .where((e) => e.code == orderDetail.result.payment_method)
+                    .first
+                    .name,
                 style: MainFonts.mainFonts.copyWith(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -85,7 +95,8 @@ class OrderDetailPaymentSection extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'Rp903.000',
+                    CurrencyFormatter.formatCurrency
+                        .format(int.parse(orderDetail.result.subtotal)),
                     style: MainFonts.mainFonts.copyWith(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,

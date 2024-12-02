@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:intl/intl.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_form_field.dart';
 import 'package:secondhand_ecommerce/presentation/meetup_location/widgets/meetup_location_header.dart';
+import 'package:video_trimmer/video_trimmer.dart';
 
 class MeetupLocationPage extends StatefulWidget {
   const MeetupLocationPage({super.key});
@@ -13,6 +15,12 @@ class MeetupLocationPage extends StatefulWidget {
 }
 
 class _MeetupLocationPageState extends State<MeetupLocationPage> {
+  TextEditingController dateController = TextEditingController();
+  TextEditingController timeController = TextEditingController();
+  TextEditingController cityController = TextEditingController();
+  TextEditingController postalCodeController = TextEditingController();
+  TextEditingController addressController = TextEditingController();
+  TextEditingController notesController = TextEditingController();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -39,8 +47,21 @@ class _MeetupLocationPageState extends State<MeetupLocationPage> {
                     ),
                     MainFormfieldWidget(
                       label: 'DD/MM/YYYY',
+                      onTap: () {
+                        showDatePicker(
+                                context: context,
+                                firstDate: DateTime.now(),
+                                lastDate: DateTime.now()
+                                    .add(const Duration(days: 30)))
+                            .then((e) {
+                          setState(() {
+                            dateController.text =
+                                DateFormat('dd/MM/yyyy').format(e!);
+                          });
+                        });
+                      },
                       type: TextInputType.datetime,
-                      controller: TextEditingController(),
+                      controller: dateController,
                       suffixIcon: Container(
                         margin: const EdgeInsets.symmetric(
                           horizontal: 16,
@@ -70,8 +91,18 @@ class _MeetupLocationPageState extends State<MeetupLocationPage> {
                     ),
                     MainFormfieldWidget(
                       label: 'HH:MM',
+                      onTap: () {
+                        showTimePicker(
+                                context: context, initialTime: TimeOfDay.now())
+                            .then((e) {
+                          setState(() {
+                            timeController.text =
+                                '${e!.hour.toString()}:${e.minute.toString()}';
+                          });
+                        });
+                      },
                       type: TextInputType.datetime,
-                      controller: TextEditingController(),
+                      controller: timeController,
                     ),
                   ],
                 ),
@@ -96,7 +127,7 @@ class _MeetupLocationPageState extends State<MeetupLocationPage> {
                         Icons.search,
                         color: MainColors.primaryGray,
                       ),
-                      controller: TextEditingController(),
+                      controller: cityController,
                     ),
                   ],
                 ),
@@ -121,7 +152,7 @@ class _MeetupLocationPageState extends State<MeetupLocationPage> {
                         Icons.keyboard_arrow_down,
                         color: MainColors.primaryGray,
                       ),
-                      controller: TextEditingController(),
+                      controller: postalCodeController,
                     ),
                   ],
                 ),
@@ -143,7 +174,7 @@ class _MeetupLocationPageState extends State<MeetupLocationPage> {
                       label: 'Input your delivery address',
                       type: TextInputType.name,
                       maxLines: 2,
-                      controller: TextEditingController(),
+                      controller: addressController,
                     ),
                   ],
                 ),
@@ -165,7 +196,7 @@ class _MeetupLocationPageState extends State<MeetupLocationPage> {
                       label: 'Input notes for courier',
                       type: TextInputType.name,
                       maxLines: 2,
-                      controller: TextEditingController(),
+                      controller: notesController,
                     ),
                   ],
                 ),

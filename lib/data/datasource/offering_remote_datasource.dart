@@ -98,10 +98,6 @@ class OfferingRemoteDatasourceImpl implements OfferingRemoteDatasource {
           ? localDatasource.loginData!.token
           : '';
 
-      print(json.encode({
-        "status": int.parse(status),
-      }));
-
       final response = await http.put(
         Uri.parse('${ApiClients.offeringUrl}/$id'),
         headers: {

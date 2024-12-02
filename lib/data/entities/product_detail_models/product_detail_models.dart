@@ -1,3 +1,5 @@
+// ignore_for_file: invalid_annotation_target
+
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:secondhand_ecommerce/data/entities/product_models/product_models.dart';
 
@@ -24,6 +26,7 @@ class ProductDetailResult with _$ProductDetailResult {
   factory ProductDetailResult({
     required ProductDetailData product,
     required List<ProductImage> image,
+    @JsonKey(name: 'offering_value') required int? offeringValue,
   }) = _ProductDetailResult;
 
   factory ProductDetailResult.fromJson(Map<String, dynamic> json) =>

@@ -70,10 +70,16 @@ class _ChatPageState extends State<ChatPage> {
                   // Filter('firstId', isEqualTo: login!.user.id),
                   // Filter('secondId', isEqualTo: login!.user.id)))
                   if (snapshot.connectionState == ConnectionState.active) {
-                    var data = snapshot.data!.docs;
-                    data.where((e) =>
-                        e.data()['firstId'] == login!.user.id ||
-                        e.data()['secondId'] == login!.user.id);
+                    var data = snapshot.data!.docs
+                        .where((e) =>
+                            e.data()['firstId'] == login!.user.id ||
+                            e.data()['secondId'] == login!.user.id)
+                        .toList();
+
+                    if (data.isEmpty) {
+                      return Center(child: Text('No chat data recorded'));
+                    }
+
                     return SmartRefresher(
                       controller: refreshController,
                       onRefresh: () {

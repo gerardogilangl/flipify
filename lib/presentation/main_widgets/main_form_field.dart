@@ -9,6 +9,7 @@ class MainFormfieldWidget extends StatelessWidget {
   final Function()? onObscureTap;
   final Function(String val)? onChanged;
   final TextEditingController controller;
+  final Function()? onTap;
   final int? maxLines;
   final Widget? prefixIcon;
   final Widget? suffixIcon;
@@ -17,6 +18,7 @@ class MainFormfieldWidget extends StatelessWidget {
     super.key,
     required this.label,
     required this.type,
+    this.onTap,
     this.isObscure,
     this.onObscureTap,
     required this.controller,
@@ -31,6 +33,8 @@ class MainFormfieldWidget extends StatelessWidget {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 8),
       child: TextFormField(
+        onTap: onTap,
+        readOnly: onTap != null,
         maxLines: maxLines ?? 1,
         controller: controller,
         keyboardType: type,

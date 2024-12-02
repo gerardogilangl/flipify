@@ -3,7 +3,8 @@ import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 
 class DeliveryAddressBottomWidget extends StatelessWidget {
-  const DeliveryAddressBottomWidget({super.key});
+  final Function()? onTap;
+  const DeliveryAddressBottomWidget({super.key, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +30,7 @@ class DeliveryAddressBottomWidget extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           ElevatedButton(
-            onPressed: () {},
+            onPressed: onTap,
             style: ElevatedButton.styleFrom(
               minimumSize: Size(MediaQuery.of(context).size.width, 45),
               backgroundColor: MainColors.primaryPurple,

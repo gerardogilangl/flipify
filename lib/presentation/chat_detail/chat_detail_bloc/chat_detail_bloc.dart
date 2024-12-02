@@ -91,7 +91,9 @@ class ChatDetailBloc extends Bloc<ChatDetailEvent, ChatDetailState> {
       Map<String, dynamic> productResponse = {};
 
       productResponse = await productRemoteDatasource.fetchProductDetail(
-          productId: event.productId, buyerId: event.buyerId);
+          productId: event.productId,
+          buyerId: event.buyerId,
+          chatId: event.chatId);
 
       final offeringResponse = await offeringRemoteDatasource.fetchOffer(
         chatId: event.chatId.toString(),

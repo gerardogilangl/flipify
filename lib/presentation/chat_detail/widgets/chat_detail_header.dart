@@ -189,9 +189,13 @@ class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
                                     ),
                                   )
                                 : Text(
-                                    CurrencyFormatter.formatCurrency.format(
-                                        double.parse(productDetail!
-                                            .result.product.price)),
+                                    productDetail!.result.offeringValue != null
+                                        ? CurrencyFormatter.formatCurrency
+                                            .format(productDetail!
+                                                .result.offeringValue!)
+                                        : CurrencyFormatter.formatCurrency
+                                            .format(double.parse(productDetail!
+                                                .result.product.price)),
                                     style: MainFonts.mainFonts.copyWith(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w600,
@@ -201,31 +205,32 @@ class ChatDetailHeader extends StatelessWidget implements PreferredSizeWidget {
                         ),
                       ],
                     ),
-                    // if (chat.type == 'make-offer')
-                    //   ElevatedButton(
-                    //     onPressed: () {
-                    //       CheckoutBottomSheet.showCheckoutBottomSheet(context);
-                    //     },
-                    //     style: ElevatedButton.styleFrom(
-                    //       minimumSize: const Size(75, 32),
-                    //       shadowColor: Colors.transparent,
-                    //       backgroundColor: Colors.white,
-                    //       shape: RoundedRectangleBorder(
-                    //         borderRadius: BorderRadius.circular(100),
-                    //         side: const BorderSide(
-                    //           color: Colors.black,
-                    //         ),
-                    //       ),
-                    //     ),
-                    //     child: Text(
-                    //       'Buy Now',
-                    //       style: MainFonts.mainFonts.copyWith(
-                    //         fontSize: 12,
-                    //         color: Colors.black,
-                    //         fontWeight: FontWeight.w500,
-                    //       ),
-                    //     ),
-                    //   ),
+                    if (!isSeller && productDetail != null)
+                      ElevatedButton(
+                        onPressed: () {
+                          CheckoutBottomSheet.showCheckoutBottomSheet(context,
+                              productDetail: productDetail);
+                        },
+                        style: ElevatedButton.styleFrom(
+                          minimumSize: const Size(75, 32),
+                          shadowColor: Colors.transparent,
+                          backgroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(100),
+                            side: const BorderSide(
+                              color: Color(0xFFE2E2E2),
+                            ),
+                          ),
+                        ),
+                        child: Text(
+                          'Buy Now',
+                          style: MainFonts.mainFonts.copyWith(
+                            fontSize: 12,
+                            color: Colors.black,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
                   ],
                 ),
               ),

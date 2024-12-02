@@ -34,13 +34,14 @@ abstract class ProductRemoteDatasource {
   Future<Map<String, dynamic>> fetchProductDetail({
     required String productId,
     required String? buyerId,
+    String? chatId,
   });
 
   Future<Map<String, dynamic>> wishlistNew({
     required String productId,
   });
 
-  Future<List<dynamic>> fetchWishlist();
+  Future<Map<String, dynamic>> fetchWishlist();
 
   Future<Map<String, dynamic>> fetchCategory();
 
@@ -167,11 +168,14 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
   Future<Map<String, dynamic>> fetchProductDetail({
     required String productId,
     required String? buyerId,
+    String? chatId,
   }) async {
     try {
       final response = await http.get(
-        Uri.parse(ApiClients.productDetaiUrl(id: productId)),
+        Uri.parse(ApiClients.productDetaiUrl(id: productId, chatId: chatId)),
       );
+
+      print(response.body);
 
       return json.decode(response.body) as Map<String, dynamic>;
     } catch (e) {
@@ -185,8 +189,8 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
       var token = localDatasource.loginData != null
           ? localDatasource.loginData!.token
           : '';
-
-      final response = await http.post(Uri.parse(ApiClients.wishlistNewUrl),
+      print(ApiClients.wishlistUrl);
+      final response = await http.post(Uri.parse(ApiClients.wishlistUrl),
           headers: {
             HttpHeaders.authorizationHeader: 'Bearer $token',
             HttpHeaders.contentTypeHeader: 'application/json',
@@ -194,7 +198,7 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
           },
           body: json.encode(
             {
-              "product_id": int.parse(productId),
+              "product_id": productId,
             },
           ));
 
@@ -209,7 +213,7 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
   }
 
   @override
-  Future<List<dynamic>> fetchWishlist() async {
+  Future<Map<String, dynamic>> fetchWishlist() async {
     try {
       var token = localDatasource.loginData != null
           ? localDatasource.loginData!.token

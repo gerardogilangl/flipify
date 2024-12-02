@@ -1,9 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
+import 'package:secondhand_ecommerce/data/entities/order_detail_models/order_detail_models.dart';
 
 class OrderDetailProductSection extends StatelessWidget {
-  const OrderDetailProductSection({super.key});
+  final OrderDetailModels orderDetail;
+  const OrderDetailProductSection({
+    super.key,
+    required this.orderDetail,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +38,8 @@ class OrderDetailProductSection extends StatelessWidget {
               Container(
                 margin: const EdgeInsets.symmetric(vertical: 4),
                 child: Text(
-                  'Rp 5.000.000',
+                  CurrencyFormatter.formatCurrency
+                      .format(int.parse(orderDetail.result.subtotal)),
                   style: MainFonts.mainFonts.copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,

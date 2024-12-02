@@ -35,14 +35,15 @@ class _NewOrderPageState extends State<NewOrderPage> {
           padding: const EdgeInsets.symmetric(vertical: 12),
           itemBuilder: (context, index) {
             var data = OrderDummies.listOrderDummies()[index];
-            return OrderCard(
-              data: data,
-              onTap: () {
-                context.push('/order-detail', extra: {
-                  'order': data,
-                });
-              },
-            );
+            return Text('s');
+            // return OrderCard(
+            //   data: data,
+            //   onTap: () {
+            //     context.push('/order-detail', extra: {
+            //       'order': data,
+            //     });
+            //   },
+            // );
           },
         ),
       ),

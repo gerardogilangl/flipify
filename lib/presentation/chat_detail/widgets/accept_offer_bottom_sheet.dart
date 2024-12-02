@@ -2,12 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
+import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
 
 class AcceptOfferBottomSheet {
   static void showAcceptOfferBottomSheet(
     BuildContext context, {
+    required int currentPrice,
+    required int buyerOfferPrice,
     required Function() onConfirm,
   }) {
+    int priceDifference = currentPrice - buyerOfferPrice;
     showModalBottomSheet(
         context: context,
         backgroundColor: Colors.white,
@@ -95,7 +99,8 @@ class AcceptOfferBottomSheet {
                               ),
                             ),
                             Text(
-                              'Rp5.000.000',
+                              CurrencyFormatter.formatCurrency
+                                  .format(currentPrice),
                               style: MainFonts.mainFonts.copyWith(
                                 fontSize: 16,
                                 color: Colors.black,
@@ -135,7 +140,9 @@ class AcceptOfferBottomSheet {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Text(
-                                    '4.950.000',
+                                    CurrencyFormatter.formatCurrency
+                                        .format(buyerOfferPrice)
+                                        .replaceAll('Rp', ''),
                                     style: MainFonts.mainFonts.copyWith(
                                       fontSize: 24,
                                       fontWeight: FontWeight.w700,
@@ -158,7 +165,7 @@ class AcceptOfferBottomSheet {
                         Container(
                           margin: const EdgeInsets.only(bottom: 8),
                           child: Text(
-                            'Price difference: - Rp50.000',
+                            'Price difference: - ${CurrencyFormatter.formatCurrency.format(priceDifference)}',
                             style: MainFonts.mainFonts.copyWith(
                               fontSize: 16,
                               fontWeight: FontWeight.w300,
