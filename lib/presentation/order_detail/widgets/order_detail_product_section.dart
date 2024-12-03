@@ -39,7 +39,7 @@ class OrderDetailProductSection extends StatelessWidget {
                 margin: const EdgeInsets.symmetric(vertical: 4),
                 child: Text(
                   CurrencyFormatter.formatCurrency
-                      .format(int.parse(orderDetail.result.subtotal)),
+                      .format(int.parse(orderDetail.result.data.subtotal)),
                   style: MainFonts.mainFonts.copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,

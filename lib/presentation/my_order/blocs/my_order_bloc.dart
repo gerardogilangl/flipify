@@ -16,13 +16,13 @@ class MyOrderBloc extends Bloc<MyOrderEvent, MyOrderState> {
 
   void mapFetchMyOrderResourcesToState(
       FetchMyOrderResources event, emit) async {
-    emit(FetchMyOrderResourcesLoading());
-    try {
-      final response = await checkoutRemoteDatasource.fetchMyOrder();
+    // emit(FetchMyOrderResourcesLoading());
+    // try {
+    final response = await checkoutRemoteDatasource.fetchMyOrder();
 
-      emit(FetchMyOrderResourcesSuccess(order: OrderModels.fromJson(response)));
-    } catch (e) {
-      emit(FetchMyOrderResourcesFailure(message: e.toString()));
-    }
+    emit(FetchMyOrderResourcesSuccess(order: OrderModels.fromJson(response)));
+    // } catch (e) {
+    //   emit(FetchMyOrderResourcesFailure(message: e.toString()));
+    // }
   }
 }

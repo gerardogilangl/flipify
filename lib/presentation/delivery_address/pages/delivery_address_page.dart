@@ -31,11 +31,12 @@ class _DeliveryAddressPageState extends State<DeliveryAddressPage> {
       create: (context) => deliveryAddressBloc..add(FetchDeliveryAddress()),
       child: BlocConsumer<DeliveryAddressBloc, DeliveryAddressState>(
         listener: (context, state) {
+          print(state);
           if (state is FetchDeliveryAddressSuccess) {
             setState(() {
               deliveryAddress = state.data;
               selectedAddress =
-                  state.data.result.where((e) => e.is_primary).first;
+                  state.data.result.where((e) => e.is_primary).firstOrNull;
             });
           }
         },

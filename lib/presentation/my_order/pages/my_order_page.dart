@@ -103,6 +103,7 @@ class _MyOrderPageState extends State<MyOrderPage> {
                   itemBuilder: (context, index) {
                     var data = state.order.result[index];
                     return OrderCard(
+                      sellerOrder: null,
                       data: data,
                       onTap: () {
                         context.push('/order-detail', extra: {

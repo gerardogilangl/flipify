@@ -6,14 +6,17 @@ import 'package:secondhand_ecommerce/core/utils/api_clients.dart';
 import 'package:secondhand_ecommerce/core/utils/currency_formatter.dart';
 import 'package:secondhand_ecommerce/data/entities/order_dummies/order_dummies.dart';
 import 'package:secondhand_ecommerce/data/entities/order_models/order_models.dart';
+import 'package:secondhand_ecommerce/data/entities/seller_order_models/seller_order_models.dart';
 
 class OrderCard extends StatelessWidget {
-  final OrderData data;
+  final OrderResult? data;
+  final SellerOrderResult? sellerOrder;
   final Function() onTap;
   const OrderCard({
     super.key,
     required this.data,
     required this.onTap,
+    this.sellerOrder,
   });
 
   @override
@@ -36,34 +39,35 @@ class OrderCard extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Row(
-                        children: [
-                          Container(
-                            margin: const EdgeInsets.only(right: 4),
-                            width: 20,
-                            height: 20,
-                            decoration: const BoxDecoration(
-                              shape: BoxShape.circle,
-                              color: MainColors.gray50,
-                              image: DecorationImage(
-                                image: NetworkImage(
-                                    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=3387&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'),
-                                fit: BoxFit.cover,
+                      if (sellerOrder != null)
+                        Row(
+                          children: [
+                            Container(
+                              margin: const EdgeInsets.only(right: 4),
+                              width: 20,
+                              height: 20,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: MainColors.gray50,
+                                image: DecorationImage(
+                                  image: NetworkImage(
+                                      '${sellerOrder!.buyer.profile_picture}'),
+                                  fit: BoxFit.cover,
+                                ),
                               ),
                             ),
-                          ),
-                          Text(
-                            'Ben',
-                            style: MainFonts.mainFonts.copyWith(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w600,
-                              color: Colors.black,
+                            Text(
+                              '${sellerOrder!.buyer.first_name} ${sellerOrder!.buyer.last_name}',
+                              style: MainFonts.mainFonts.copyWith(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.black,
+                              ),
                             ),
-                          ),
-                        ],
-                      ),
+                          ],
+                        ),
                       Text(
-                        data.status,
+                        data?.order.status ?? sellerOrder!.order.status,
                         style: MainFonts.mainFonts.copyWith(
                           fontSize: 14,
                           fontWeight: FontWeight.w700,
@@ -72,68 +76,140 @@ class OrderCard extends StatelessWidget {
                       ),
                     ],
                   ),
-                  Container(
-                    margin: const EdgeInsets.symmetric(vertical: 8),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Row(
-                          children: [
-                            Container(
-                              margin: const EdgeInsets.only(right: 16),
-                              child: Image.network(
-                                '${ApiClients.mediaUrl}/${data.product_image.first}',
-                                width: 60,
-                                height: 60,
-                                errorBuilder: (context, error, stackTrace) {
-                                  return Image.asset(
-                                    'assets/shop/product-1.png',
-                                    width: 60,
-                                    height: 60,
-                                  );
-                                },
-                              ),
-                            ),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  CurrencyFormatter.formatCurrency.format(
-                                      int.parse(
-                                          data.subtotal.split('.').first)),
-                                  style: MainFonts.mainFonts.copyWith(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
-                                    color: Colors.black,
+                  if (data != null)
+                    Column(
+                      children: data!.product.map((e) {
+                        return Container(
+                          margin: const EdgeInsets.symmetric(vertical: 8),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Row(
+                                children: [
+                                  Container(
+                                    margin: const EdgeInsets.only(right: 16),
+                                    child: Image.network(
+                                      '${ApiClients.mediaUrl}/${e.product_image.first}',
+                                      width: 60,
+                                      height: 60,
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                        return Image.asset(
+                                          'assets/shop/product-1.png',
+                                          width: 60,
+                                          height: 60,
+                                        );
+                                      },
+                                    ),
                                   ),
+                                  Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        CurrencyFormatter.formatCurrency.format(
+                                            int.parse(
+                                                e.price.split('.').first)),
+                                        style: MainFonts.mainFonts.copyWith(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w700,
+                                          color: Colors.black,
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        height: 5,
+                                      ),
+                                      SizedBox(
+                                        width:
+                                            MediaQuery.of(context).size.width /
+                                                1.5,
+                                        child: Text(
+                                          e.title,
+                                          style: MainFonts.mainFonts.copyWith(
+                                            fontSize: 14,
+                                            color: Colors.black,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                              const Icon(
+                                Icons.arrow_forward_ios,
+                                size: 18,
+                                color: Colors.black,
+                              ),
+                            ],
+                          ),
+                        );
+                      }).toList(),
+                    )
+                  else
+                    Container(
+                      margin: const EdgeInsets.symmetric(vertical: 8),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Row(
+                            children: [
+                              Container(
+                                margin: const EdgeInsets.only(right: 16),
+                                child: Image.network(
+                                  '${ApiClients.mediaUrl}/${sellerOrder!.order.product_image.where((e) => !e.contains('mp4')).first}',
+                                  width: 60,
+                                  height: 60,
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return Image.asset(
+                                      'assets/shop/product-1.png',
+                                      width: 60,
+                                      height: 60,
+                                    );
+                                  },
                                 ),
-                                const SizedBox(
-                                  height: 5,
-                                ),
-                                SizedBox(
-                                  width:
-                                      MediaQuery.of(context).size.width / 1.5,
-                                  child: Text(
-                                    data.title,
+                              ),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    CurrencyFormatter.formatCurrency.format(
+                                        int.parse(sellerOrder!.order.price
+                                            .split('.')
+                                            .first)),
                                     style: MainFonts.mainFonts.copyWith(
-                                      fontSize: 14,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.w700,
                                       color: Colors.black,
                                     ),
                                   ),
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        const Icon(
-                          Icons.arrow_forward_ios,
-                          size: 18,
-                          color: Colors.black,
-                        ),
-                      ],
+                                  const SizedBox(
+                                    height: 5,
+                                  ),
+                                  SizedBox(
+                                    width:
+                                        MediaQuery.of(context).size.width / 1.5,
+                                    child: Text(
+                                      sellerOrder!.order.title,
+                                      style: MainFonts.mainFonts.copyWith(
+                                        fontSize: 14,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                          const Icon(
+                            Icons.arrow_forward_ios,
+                            size: 18,
+                            color: Colors.black,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -146,8 +222,11 @@ class OrderCard extends StatelessWidget {
                         ),
                       ),
                       Text(
-                        CurrencyFormatter.formatCurrency
-                            .format(int.parse(data.subtotal.split('.').first)),
+                        data != null
+                            ? CurrencyFormatter.formatCurrency.format(int.parse(
+                                data!.order.subtotal.split('.').first))
+                            : CurrencyFormatter.formatCurrency.format(int.parse(
+                                sellerOrder!.order.price.split('.').first)),
                         style: MainFonts.mainFonts.copyWith(
                           fontSize: 14,
                           color: Colors.black,
@@ -165,7 +244,7 @@ class OrderCard extends StatelessWidget {
               height: 1,
               color: MainColors.gray60,
             ),
-            if (data.status == 'CFRM')
+            if (sellerOrder != null && sellerOrder!.order.status == 'PAID')
               Container(
                 margin: const EdgeInsets.symmetric(horizontal: 16),
                 child: RichText(
@@ -208,9 +287,11 @@ class OrderCard extends StatelessWidget {
                   shadowColor: Colors.transparent,
                 ),
                 child: Text(
-                  data.status == 'CFRM'
+                  sellerOrder != null && sellerOrder!.order.status == 'CFRM'
                       ? 'Input Tracking Number'
-                      : 'Confirm Order',
+                      : data != null && data!.order.status == 'UNPAID'
+                          ? 'Pay'
+                          : 'Confirm Order',
                   style: MainFonts.mainFonts.copyWith(
                     fontSize: 16,
                     fontWeight: FontWeight.w700,

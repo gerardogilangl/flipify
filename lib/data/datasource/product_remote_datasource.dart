@@ -48,6 +48,8 @@ abstract class ProductRemoteDatasource {
   Future<Map<String, dynamic>> fetchCondition();
 
   Future<Map<String, dynamic>> fetchMaterial();
+
+  Future<Map<String, dynamic>> fetchOrderSeller();
 }
 
 class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
@@ -256,6 +258,23 @@ class ProductRemoteDatasourceImpl implements ProductRemoteDatasource {
       final response = await http.get(Uri.parse(ApiClients.materialUrl));
 
       return json.decode(response.body);
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  @override
+  Future<Map<String, dynamic>> fetchOrderSeller() async {
+    try {
+      var token = localDatasource.loginData != null
+          ? localDatasource.loginData!.token
+          : '';
+      final response =
+          await http.get(Uri.parse(ApiClients.orderSellerUrl), headers: {
+        HttpHeaders.authorizationHeader: "Bearer $token",
+      });
+
+      return json.decode(response.body) as Map<String, dynamic>;
     } catch (e) {
       rethrow;
     }

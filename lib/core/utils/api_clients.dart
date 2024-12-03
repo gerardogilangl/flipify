@@ -19,6 +19,7 @@ class ApiClients {
   static String productUrl = '$apiBaseUrl/product';
   static String uploadUrl = '$apiBaseUrl/upload';
   static String orderUrl = '$apiBaseUrl/orders';
+  static String orderSellerUrl = '$orderUrl/seller-list';
   static String orderListUrl = '$orderUrl/list';
   static String productDetaiUrl({required String id, String? chatId}) {
     var chatQuery = '';

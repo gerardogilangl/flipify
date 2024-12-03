@@ -30,7 +30,8 @@ class OrderDetailPaymentSection extends StatelessWidget {
               ),
               Text(
                 PaymentDummies.paymentList()
-                    .where((e) => e.code == orderDetail.result.payment_method)
+                    .where(
+                        (e) => e.code == orderDetail.result.data.payment_method)
                     .first
                     .name,
                 style: MainFonts.mainFonts.copyWith(
@@ -96,7 +97,7 @@ class OrderDetailPaymentSection extends StatelessWidget {
                 children: [
                   Text(
                     CurrencyFormatter.formatCurrency
-                        .format(int.parse(orderDetail.result.subtotal)),
+                        .format(int.parse(orderDetail.result.data.subtotal)),
                     style: MainFonts.mainFonts.copyWith(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
