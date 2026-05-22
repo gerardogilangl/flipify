@@ -29,8 +29,10 @@ if (flutterVersionName == null) {
 
 android {
     namespace = "com.example.secondhand_ecommerce"
-    compileSdk = flutter.compileSdkVersion
-    ndkVersion = flutter.ndkVersion
+    compileSdk = 36
+    ndkVersion = "27.0.12077973"
+    // compileSdk = flutter.compileSdkVersion
+    // ndkVersion = flutter.ndkVersion
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_1_8
@@ -41,7 +43,8 @@ android {
         applicationId = "com.example.secondhand_ecommerce"
 
         minSdk = 24
-        targetSdk = flutter.targetSdkVersion
+        targetSdk = 36
+        // targetSdk = flutter.targetSdkVersion
         versionCode = flutterVersionCode.toInteger()
         versionName = flutterVersionName
     }

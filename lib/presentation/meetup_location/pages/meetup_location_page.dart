@@ -5,7 +5,7 @@ import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_form_field.dart';
 import 'package:secondhand_ecommerce/presentation/meetup_location/widgets/meetup_location_header.dart';
-import 'package:video_trimmer/video_trimmer.dart';
+// import 'package:video_trimmer/video_trimmer.dart';
 
 class MeetupLocationPage extends StatefulWidget {
   const MeetupLocationPage({super.key});

@@ -31,7 +31,7 @@ import 'package:secondhand_ecommerce/presentation/main_widgets/main_dropdown_for
 import 'package:secondhand_ecommerce/presentation/main_widgets/main_form_field.dart';
 import 'package:secondhand_ecommerce/presentation/main_widgets/switch_button_widget.dart';
 import 'package:secondhand_ecommerce/presentation/widgets/snackbars/failure_snackbar.dart';
-import 'package:video_trimmer/video_trimmer.dart';
+// import 'package:video_trimmer/video_trimmer.dart';
 
 class AddProductPage extends StatefulWidget {
   const AddProductPage({super.key});

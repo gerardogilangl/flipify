@@ -5,8 +5,8 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:secondhand_ecommerce/core/theme/main_colors.dart';
 import 'package:secondhand_ecommerce/core/theme/main_fonts.dart';
 import 'package:secondhand_ecommerce/presentation/add_product/blocs/add_product_bloc.dart';
-import 'package:video_compress/video_compress.dart';
-import 'package:video_trimmer/video_trimmer.dart';
+// import 'package:video_compress/video_compress.dart';
+// import 'package:video_trimmer/video_trimmer.dart';
 
 class VideoTrimmerPage extends StatefulWidget {
   final Uri file;
@@ -22,7 +22,7 @@ class VideoTrimmerPage extends StatefulWidget {
 }
 
 class _VideoTrimmerPageState extends State<VideoTrimmerPage> {
-  final Trimmer videoTrimmer = Trimmer();
+  // final Trimmer videoTrimmer = Trimmer();
   double startValue = 0;
   double endValue = 0;
   bool isPlaying = false;
@@ -35,14 +35,14 @@ class _VideoTrimmerPageState extends State<VideoTrimmerPage> {
     super.initState();
     setState(() {
       initSelectedVideo();
-      videoTrimmer.loadVideo(videoFile: File.fromUri(widget.file));
+      // videoTrimmer.loadVideo(videoFile: File.fromUri(widget.file));
     });
   }
 
   @override
   void dispose() {
     super.dispose();
-    videoTrimmer.dispose();
+    // videoTrimmer.dispose();
   }
 
   @override
@@ -78,43 +78,44 @@ class _VideoTrimmerPageState extends State<VideoTrimmerPage> {
               InkWell(
                 onTap: () {
                   if (!isPlaying) {
-                    videoTrimmer.videoPlaybackControl(
-                        startValue: startValue, endValue: endValue);
+                    // videoTrimmer.videoPlaybackControl(
+                    //     startValue: startValue, endValue: endValue);
                   } else {
-                    videoTrimmer.videoPlayerController!.pause();
+                    // videoTrimmer.videoPlayerController!.pause();
                   }
                 },
                 child: SizedBox(
-                    width: MediaQuery.of(context).size.width,
-                    height: MediaQuery.of(context).size.height / 1.5,
-                    child: VideoViewer(trimmer: videoTrimmer)),
-              ),
-              TrimViewer(
-                trimmer: videoTrimmer,
-                viewerHeight: 50.0,
-                showDuration: false,
-                viewerWidth: MediaQuery.of(context).size.width,
-                maxVideoLength: const Duration(seconds: 10),
-                onChangeStart: (value) {
-                  setState(() {
-                    startValue = value;
-                  });
-                },
-                onChangeEnd: (value) {
-                  setState(() {
-                    endValue = value;
-                  });
-                },
-                onChangePlaybackState: (value) {
-                  setState(() {
-                    isPlaying = value;
-                  });
-                },
-                editorProperties: const TrimEditorProperties(
-                  borderPaintColor: Colors.green,
-                  scrubberPaintColor: Colors.red,
+                  width: MediaQuery.of(context).size.width,
+                  height: MediaQuery.of(context).size.height / 1.5,
+                  // child: VideoViewer(trimmer: videoTrimmer)
                 ),
               ),
+              // TrimViewer(
+              //   trimmer: videoTrimmer,
+              //   viewerHeight: 50.0,
+              //   showDuration: false,
+              //   viewerWidth: MediaQuery.of(context).size.width,
+              //   maxVideoLength: const Duration(seconds: 10),
+              //   onChangeStart: (value) {
+              //     setState(() {
+              //       startValue = value;
+              //     });
+              //   },
+              //   onChangeEnd: (value) {
+              //     setState(() {
+              //       endValue = value;
+              //     });
+              //   },
+              //   onChangePlaybackState: (value) {
+              //     setState(() {
+              //       isPlaying = value;
+              //     });
+              //   },
+              //   editorProperties: const TrimEditorProperties(
+              //     borderPaintColor: Colors.green,
+              //     scrubberPaintColor: Colors.red,
+              //   ),
+              // ),
               const SizedBox(
                 height: 16,
               ),
@@ -130,43 +131,43 @@ class _VideoTrimmerPageState extends State<VideoTrimmerPage> {
                               .firstOrNull;
 
                           if (check != null) {
-                            videoTrimmer.saveTrimmedVideo(
-                                startValue: startValue,
-                                endValue: endValue,
-                                onSave: (val) async {
-                                  setState(() {
-                                    isCompressing = true;
-                                  });
-                                  if (val != null) {
-                                    var mediaInfo =
-                                        await VideoCompress.compressVideo(
-                                      val,
-                                      quality: VideoQuality.LowQuality,
-                                      deleteOrigin: false,
-                                    );
-                                    if (mediaInfo != null) {
-                                      setState(() {
-                                        selectedFiles.firstWhere((e) =>
-                                            e['file'].path.toString() ==
-                                            widget.file
-                                                .toString())['uploaded'] = true;
+                            // videoTrimmer.saveTrimmedVideo(
+                            //     startValue: startValue,
+                            //     endValue: endValue,
+                            //     onSave: (val) async {
+                            //       setState(() {
+                            //         isCompressing = true;
+                            //       });
+                            //       if (val != null) {
+                            //         // var mediaInfo =
+                            //         //     await VideoCompress.compressVideo(
+                            //         //   val,
+                            //         //   quality: VideoQuality.LowQuality,
+                            //         //   deleteOrigin: false,
+                            //         // );
+                            //         // if (mediaInfo != null) {
+                            //         //   setState(() {
+                            //         //     selectedFiles.firstWhere((e) =>
+                            //         //         e['file'].path.toString() ==
+                            //         //         widget.file
+                            //         //             .toString())['uploaded'] = true;
 
-                                        selectedFiles.firstWhere((e) =>
-                                                e['file'].path.toString() ==
-                                                widget.file
-                                                    .toString())['file'] =
-                                            File.fromUri(Uri.parse(
-                                                mediaInfo!.file!.path));
-                                        context.read<AddProductBloc>().add(
-                                              CompleteGalleryPicker(
-                                                  selectedPicture:
-                                                      selectedFiles),
-                                            );
-                                        isCompressing = false;
-                                      });
-                                    }
-                                  }
-                                });
+                            //         //     selectedFiles.firstWhere((e) =>
+                            //         //             e['file'].path.toString() ==
+                            //         //             widget.file
+                            //         //                 .toString())['file'] =
+                            //         //         File.fromUri(Uri.parse(
+                            //         //             mediaInfo!.file!.path));
+                            //         //     context.read<AddProductBloc>().add(
+                            //         //           CompleteGalleryPicker(
+                            //         //               selectedPicture:
+                            //         //                   selectedFiles),
+                            //         //         );
+                            //         //     isCompressing = false;
+                            //         //   });
+                            //         // }
+                            //       }
+                            //     });
                           }
                         });
                       }
